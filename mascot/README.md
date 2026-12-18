@@ -1,6 +1,6 @@
-# Croq’ Monsieur — bibliothèque d’assets de la mascotte 3D
+# Gaufre Monsieur — bibliothèque d’assets de la mascotte 3D
 
-Mascotte croque-monsieur originale : pain de mie toasté à deux lobes, marques carrées de gaufrier peu profondes, jambon rose et fromage fondu, gants crème et baskets orange. Tous les assets sortent du **même modèle 3D procédural** (Three.js), avec le même éclairage et la même caméra : la cohérence est garantie par construction, pas par retouche.
+Mascotte gaufre monsieur originale : deux gaufres épaisses à bord festonné et alvéoles profondes (grille 4 × 4), jambon rose et fromage fondu, gants crème et baskets orange. Pensée pour tourner au-dessus d’un food-truck, elle reste lisible de face, de profil et de dos. Tous les assets sortent du **même modèle 3D procédural** (Three.js), avec le même éclairage et la même caméra : la cohérence est garantie par construction, pas par retouche.
 
 ![Planche de personnage](concept/character_sheet.png)
 
@@ -12,7 +12,7 @@ python3 -m http.server 8080 --directory mascot
 # Ouvrir http://localhost:8080/exports/web/index.html
 ```
 
-Le showroom web (autonome) contient : galerie d’expressions et de poses avec lightbox et téléchargements, lecteur de spritesheets 2D, viewer 3D interactif du GLB (orbite, zoom, 9 clips), kit SVG et palette de la direction artistique. La direction artistique reprend la palette crème `#FFF6E9`, brun grillé `#5C3317`, fromage doré `#F5A623` et ketchup `#E5484D`, avec des cartes façon menu de food-truck et des apparitions au scroll. Le GLB de 10,9 Mo n’est chargé qu’à l’approche de la section 3D (ou sur clic) pour ne pas bloquer le premier affichage. Il faut le servir en HTTP (les navigateurs bloquent `fetch` et les modules 3D en `file://`).
+Le showroom web (autonome) contient : galerie d’expressions et de poses avec lightbox et téléchargements, lecteur de spritesheets 2D, viewer 3D interactif du GLB (orbite, zoom, 9 clips), kit SVG et palette de la direction artistique. La direction artistique reprend la palette crème `#FFF6E9`, brun grillé `#5C3317`, fromage doré `#F5A623` et ketchup `#E5484D`, avec des cartes façon menu de food-truck et des apparitions au scroll. Le GLB (9 clips d’animation) n’est chargé qu’à l’approche de la section 3D (ou sur clic) pour ne pas bloquer le premier affichage ; la rotation automatique permet de contrôler la mascotte sur 360°. Il faut le servir en HTTP (les navigateurs bloquent `fetch` et les modules 3D en `file://`).
 
 ## Arborescence
 
@@ -43,7 +43,7 @@ mascot/
 │   ├── dancing.png               En train de danser
 │   ├── thumbs_up.png             Pouce levé
 │   ├── sleeping.png              En train de dormir
-│   ├── presenting.png            Présente un croque-monsieur
+│   ├── presenting.png            Présente une gaufre
 │   └── eating.png                En train de manger
 ├── animations/
 │   ├── idle/                     frame_00.png … frame_31.png + metadata.json (32 i, 16 i/s, 2,0 s)
@@ -57,10 +57,10 @@ mascot/
 │   └── surprised/                16 images, 16 i/s, 1,0 s
 └── exports/
     ├── manifest.json             catalogue complet (fichiers, tailles, formats, rôles)
-    ├── 3d/croq_monsieur.glb      modèle + 9 clips d’animation (glTF 2.0 binaire, 10,9 Mo)
+    ├── 3d/gaufre_monsieur.glb    modèle + 9 clips d’animation (glTF 2.0 binaire)
     ├── spritesheets/             <id>.png + <id>.webp + <id>.json (cellules 256 px)
     ├── sheets/                   planches légendées : expressions, poses, animations (PNG + WebP)
-    ├── svg/                      mascot_flat, mascot_icon, badge_croq, logo_horizontal, palette, pattern_gaufrier
+    ├── svg/                      mascot_flat, mascot_icon, badge_gaufre, logo_horizontal, palette, pattern_gaufrier
     └── web/                      viewer autonome + dérivés web
         ├── index.html · viewer.css · viewer.js
         ├── concept/              main_character (PNG/WebP 1024, WebP 512) + vues 640/512
@@ -79,7 +79,7 @@ Toutes les frames d’animation font **512 × 512 px** sur fond transparent. Cha
 | Web & mobile | WebP (+ PNG de secours) | 512 (expressions, poses), 1024 / 640 / 512 (concept) | 25–120 Ko / image |
 | Animations 2D | PNG transparent en séquence | 512 × 512 | ~55–150 Ko / image, 212 images |
 | Spritesheets 2D | PNG + WebP + JSON | cellules 256 × 256 ; grille 8 colonnes (6 pour `blink`) | 150 Ko – 1,1 Mo / animation (selon la longueur) |
-| 3D | glTF 2.0 binaire (.glb) | 1 scène, 344 nœuds, 9 clips, 141 maillages, 8 textures 512 px | 10,9 Mo |
+| 3D | glTF 2.0 binaire (.glb) | 1 scène, 9 clips, maillages et textures 512 px | ~13 Mo |
 | Vectoriel | SVG | icône 512, badge 512, logo 1000 × 280, palette 1120 × 460, motif 360, mascotte plate 600 × 740 | 10–200 Ko |
 | Planches | PNG 2400–2560 px + WebP 1800 px | 4 planches | 1,1–1,9 Mo |
 | Documentation | Markdown + JSON | — | — |
@@ -91,7 +91,7 @@ Les PNG sont optimisés **sans perte** (compression maximale, RGBA conservé) : 
 ### 1. Images dans une page web
 
 ```html
-<img src="exports/web/expressions/happy.webp" width="512" height="512" alt="Croq’ Monsieur heureux">
+<img src="exports/web/expressions/happy.webp" width="512" height="512" alt="Gaufre Monsieur heureux">
 <!-- PNG 1024 pour la production : expressions/happy.png -->
 ```
 
@@ -117,7 +117,7 @@ setInterval(() => {
 
 ```js
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-const gltf = await new GLTFLoader().loadAsync('exports/3d/croq_monsieur.glb');
+const gltf = await new GLTFLoader().loadAsync('exports/3d/gaufre_monsieur.glb');
 scene.add(gltf.scene);
 const mixer = new THREE.AnimationMixer(gltf.scene);
 mixer.clipAction(gltf.animations.find((c) => c.name === 'dance')).play();
@@ -128,12 +128,12 @@ Clips intégrés : `idle`, `walk`, `run`, `jump`, `dance`, `celebrate`, `blink`,
 
 ### 4. SVG
 
-Les 6 fichiers de `exports/svg/` sont prêts pour le web, les réseaux et la papeterie : `mascot_icon.svg` (favicon / icône d’app), `badge_croq.svg` (sceau rond), `logo_horizontal.svg` (marque + signature), `palette.svg` (8 couleurs), `pattern_gaufrier.svg` (motif sans couture) et `mascot_flat.svg` (mascotte plate complète). Les textes sont **convertis en tracés** : aucun fichier de police requis, rendu identique partout.
+Les 6 fichiers de `exports/svg/` sont prêts pour le web, les réseaux et la papeterie : `mascot_icon.svg` (favicon / icône d’app), `badge_gaufre.svg` (sceau rond), `logo_horizontal.svg` (marque + signature), `palette.svg` (8 couleurs), `pattern_gaufrier.svg` (motif sans couture) et `mascot_flat.svg` (mascotte plate complète). Les textes sont **convertis en tracés** : aucun fichier de police requis, rendu identique partout.
 
 ## Limites et alternatives
 
 - **Pas de fichier `.blend` ni de personnage skinné** : le modèle est construit en code (Three.js) et le GLB est une hiérarchie d’objets avec transformations cuites image par image. Pour un rig éditable, importer le GLB dans Blender puis créer squelette et poids.
-- **Taille du GLB (10,9 Mo)** : les 9 clips (5 040 clés d’animation), les 141 maillages et 8 textures 512 px embarquées pèsent surtout en géométrie et en clés ; les textures sont déjà limitées à 512 px à l’export. Pour un web très léger, préférer les spritesheets ; pour alléger le GLB, appliquer Draco/KTX2 ou retirer les accessoires.
+- **Taille du GLB (~13 Mo)** : les 9 clips, les maillages (gaufres, grilles en relief, garniture, visage, membres, accessoires) et les textures pèsent surtout en géométrie et en clés ; les textures sont déjà limitées à 512 px à l’export. Pour un web très léger, préférer les spritesheets ; pour alléger le GLB, appliquer Draco/KTX2 ou retirer les accessoires.
 - **Expressions et poses hors GLB** : les 9 expressions et 8 poses sont livrées en images ; le GLB ne contient que les 9 clips d’animation (le visage y est animé). Pour les avoir en 3D, générer un clip d’une image par état avec `src/state.js`.
 - **Visibilité dans le GLB** : remplacée par des échelles 0 → échelle réelle. Compatible glTF 2.0 standard.
 - **Pas de GIF/APNG/WebM** : les séquences PNG 512 et les spritesheets PNG/WebP + JSON couvrent les usages web, mobiles et jeux ; un GIF/WebM peut être dérivé en quelques lignes (ffmpeg, gifski) depuis les frames.
@@ -178,7 +178,7 @@ node scripts/svg_text_to_paths.js
 
 Scripts de contrôle facultatifs (production uniquement) : `scripts/check_viewer.js` et `scripts/check_3d.js` testent le viewer servi sur `http://127.0.0.1:8123` ; `scripts/preview.js` sert aux aperçus de cadrage. Le dossier `out/` (rendus bruts, captures, pages de planches) est temporaire et peut être supprimé.
 
-Fichiers source : `src/bread.js` (silhouette), `src/textures.js` (matières procédurales), `src/character.js` (modèle, visage, membres, accessoires), `src/state.js` (expressions, poses, animations), `src/stage.js` (lumières, caméras, cadrages), `src/glb.js` (export GLB), `scripts/*` (pipeline).
+Fichiers source : `src/bread.js` (contour festonné et grille 4 × 4), `src/textures.js` (matières procédurales : gaufre, arêtes, croûte, jambon, fromage), `src/character.js` (modèle, grilles en relief, visage, membres, accessoires), `src/state.js` (expressions, poses, animations), `src/stage.js` (lumières, caméras, cadrages), `src/glb.js` (export GLB), `scripts/*` (pipeline).
 
 ## Crédits & licence
 

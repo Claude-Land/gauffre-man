@@ -1,7 +1,7 @@
 {
   "name": "7a6696efbf4bda2eb3b9a815",
   "version": "1.0.0",
-  "description": "Croq’ Monsieur — mascotte 3D, showroom d’assets et présentation mobile",
+  "description": "Gaufre Monsieur — mascotte 3D, showroom d’assets et présentation mobile",
   "main": "index.js",
   "scripts": {
     "build": "node scripts/build.js",

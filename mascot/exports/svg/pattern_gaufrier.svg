@@ -1,34 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360" role="img" aria-labelledby="t">
-  <title id="t">Motif sans couture « gaufrier &amp; pain toasté »</title>
+  <title id="t">Motif gaufrier Gaufre Monsieur</title>
   <defs>
-    <pattern id="tile" width="360" height="360" patternUnits="userSpaceOnUse">
-      <rect width="360" height="360" fill="#fbf0e1"/>
-      <g fill="none" stroke="#f0d6b4" stroke-width="3" opacity="0.9">
-        <path d="M 0 60 H 360 M 0 120 H 360 M 0 180 H 360 M 0 240 H 360 M 0 300 H 360"/>
-        <path d="M 60 0 V 360 M 120 0 V 360 M 180 0 V 360 M 240 0 V 360 M 300 0 V 360"/>
-      </g>
-      <!-- toast squares -->
-      <g transform="translate(150 70) rotate(-8)">
-        <rect x="-34" y="-34" width="68" height="68" rx="18" fill="#f7bf58" stroke="#c06a24" stroke-width="6"/>
-        <path d="M -16 -12 Q 0 4 16 -12" fill="none" stroke="#7a3e1d" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="-12" cy="-18" r="3.5" fill="#3a1c10"/><circle cx="12" cy="-18" r="3.5" fill="#3a1c10"/>
-      </g>
-      <g transform="translate(70 250) rotate(10)">
-        <rect x="-28" y="-28" width="56" height="56" rx="15" fill="#ffc83d" stroke="#dd9820" stroke-width="6"/>
-        <circle cx="-14" cy="-6" r="11" fill="#ff8f97" opacity="0.85"/>
-      </g>
-      <g transform="translate(280 250) rotate(-12)">
-        <rect x="-26" y="-26" width="52" height="52" rx="14" fill="#f58a8f" stroke="#d9656f" stroke-width="6"/>
-        <circle cx="10" cy="-4" r="12" fill="#ffc83d" opacity="0.9"/>
-      </g>
-      <!-- sparkles & dots -->
-      <path d="M 300 96 C 302 82 305 79 318 77 C 305 75 302 72 300 58 C 298 72 295 75 282 77 C 295 79 298 82 300 96 Z" fill="#ffc83d" stroke="#dd9820" stroke-width="3"/>
-      <path d="M 44 112 C 46 100 48 98 60 96 C 48 94 46 92 44 80 C 42 92 40 94 28 96 C 40 98 42 100 44 112 Z" fill="#ffc83d" stroke="#dd9820" stroke-width="3"/>
-      <circle cx="190" cy="316" r="8" fill="#ffc83d"/>
-      <circle cx="336" cy="182" r="7" fill="#f58a8f"/>
-      <circle cx="16" cy="196" r="6" fill="#c06a24" opacity="0.5"/>
+    <linearGradient id="tileGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd47c"/>
+      <stop offset="0.5" stop-color="#f3ac48"/>
+      <stop offset="1" stop-color="#dd8a2e"/>
+    </linearGradient>
+    <linearGradient id="tilePocket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b3510"/>
+      <stop offset="0.55" stop-color="#a64e17"/>
+      <stop offset="1" stop-color="#cf7927"/>
+    </linearGradient>
+    <pattern id="waffleTile" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="120" height="120" fill="url(#tileGold)"/>
+      <rect x="10" y="10" width="100" height="100" rx="22" fill="#e0953a"/>
+      <rect x="24" y="24" width="32" height="32" rx="9" fill="url(#tilePocket)" stroke="#7d3610" stroke-opacity="0.5" stroke-width="2"/>
+      <rect x="64" y="24" width="32" height="32" rx="9" fill="url(#tilePocket)" stroke="#7d3610" stroke-opacity="0.5" stroke-width="2"/>
+      <rect x="24" y="64" width="32" height="32" rx="9" fill="url(#tilePocket)" stroke="#7d3610" stroke-opacity="0.5" stroke-width="2"/>
+      <rect x="64" y="64" width="32" height="32" rx="9" fill="url(#tilePocket)" stroke="#7d3610" stroke-opacity="0.5" stroke-width="2"/>
+      <path d="M 6 60 H 114 M 60 6 V 114" stroke="#ffd88c" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+      <path d="M 22 14 H 98 M 14 22 V 98" stroke="#fff0cf" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
     </pattern>
   </defs>
-  <rect width="360" height="360" fill="url(#tile)"/>
+  <rect width="360" height="360" fill="url(#waffleTile)"/>
+  <g opacity="0.9">
+    <path d="M 58 62 C 60 48 64 44 78 42 C 64 40 60 36 58 22 C 56 36 52 40 38 42 C 52 44 56 48 58 62 Z" fill="#fff6e2" stroke="#b4551f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 300 304 C 302 290 306 286 320 284 C 306 282 302 278 300 264 C 298 278 294 282 280 284 C 294 286 298 290 300 304 Z" fill="#ffc83d" stroke="#b4551f" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="290" cy="78" r="8" fill="#f58a8f" stroke="#b4551f" stroke-width="2.5"/>
+    <circle cx="78" cy="292" r="8" fill="#ffc83d" stroke="#b4551f" stroke-width="2.5"/>
+  </g>
 </svg>

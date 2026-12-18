@@ -2,7 +2,7 @@
   "id": "walk",
   "label": "Walk",
   "labelFr": "Marche",
-  "description": "Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.",
+  "description": "Marche en 3/4 : pas alternés, rebond de la gaufre et balancement des bras.",
   "fps": 16,
   "frames": 24,
   "durationMs": 1500,

@@ -123,7 +123,7 @@ function characterSheet() {
   footer{padding-top:2px;}
   `;
   const palette = [
-    ['#f7bf58', 'Pain doré', 'Bread crumb'],
+    ['#f7bf58', 'Gaufre dorée', 'Golden waffle'],
     ['#c06a24', 'Croûte toastée', 'Crust'],
     ['#ffc83d', 'Fromage fondu', 'Cheese'],
     ['#f58a8f', 'Jambon rose', 'Ham'],
@@ -135,11 +135,11 @@ function characterSheet() {
   const body = `<div class="wrap">
     <header>
       <div>
-        <div class="brandbar" style="justify-content:flex-start;margin-bottom:10px;"><div class="logo"><span class="mark">C</span> CROQ · MASCOTTE 3D</div></div>
-        <h1>Croq’ Monsieur<span>.</span></h1>
-        <p>Un vrai croque-monsieur devenu mascotte : pain de mie toasté, jambon et fromage fondant. Mignon, drôle et immédiatement reconnaissable.</p>
+        <div class="brandbar" style="justify-content:flex-start;margin-bottom:10px;"><div class="logo"><span class="mark">G</span> GAUFRE · MASCOTTE 3D</div></div>
+        <h1>Gaufre Monsieur<span>.</span></h1>
+        <p>Une vraie gaufre monsieur devenue mascotte : deux gaufres épaisses et croustillantes, alvéoles profondes, jambon et fromage fondant. Gourmande, drôle et immédiatement reconnaissable.</p>
       </div>
-      <div class="stamp"><small>Planche de personnage</small>v1.0 · 3D cartoon</div>
+      <div class="stamp"><small>Planche de personnage</small>v2.0 · 3D cartoon</div>
     </header>
     <div class="main">
       <section class="hero card">
@@ -157,9 +157,9 @@ function characterSheet() {
           <div class="panel card">
             <h3>Fiche personnage</h3>
             <div class="traits">
-              <div><span class="dot"></span><span><b>Pain de mie</b> à deux lobes, croûte dorée et mie moelleuse.</span></div>
-              <div><span class="dot"></span><span><b>Marques de gaufrier</b> carrées, nettes mais peu profondes.</span></div>
-              <div><span class="dot"></span><span><b>Jambon &amp; fromage</b> en bordure ondulée + un coulant de fromage.</span></div>
+              <div><span class="dot"></span><span><b>Deux gaufres épaisses</b> à bord festonné, dorées et croustillantes.</span></div>
+              <div><span class="dot"></span><span><b>Alvéoles profondes</b> : grille 4 × 4 en relief sur les deux faces.</span></div>
+              <div><span class="dot"></span><span><b>Jambon &amp; fromage</b> généreux entre les gaufres + un coulant de fromage.</span></div>
               <div><span class="dot"></span><span><b>Visage expressif</b> : grands yeux brillants, sourcils mobiles, 8 bouches.</span></div>
               <div><span class="dot"></span><span><b>Gants crème</b> et <b>baskets orange</b> à lacets et embout crème.</span></div>
             </div>
@@ -207,7 +207,7 @@ function expressionsSheet() {
   `;
   const body = `<div class="wrap">
     <header>
-      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">C</span> CROQ · BIBLIOTHÈQUE D’ASSETS</div>
+      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">G</span> GAUFRE · BIBLIOTHÈQUE D’ASSETS</div>
       <h1>9 expressions<span>.</span></h1><p>Même personnage, même éclairage, même cadrage : seuls le visage et les accessoires changent.</p></div>
       <div class="chip">PNG 1024 × 1024 transparent · WebP 512 · planche 2400 px</div>
     </header>
@@ -228,8 +228,8 @@ function posesSheet() {
     ['dancing', 'En train de danser', 'Déhanché, bras en mouvement et notes de musique.'],
     ['thumbs_up', 'Pouce levé', 'Clin d’œil complice, pouce levé et étincelles.'],
     ['sleeping', 'En train de dormir', 'Appuyé contre un coussin, bulle de sommeil et Zzz.'],
-    ['presenting', 'Présente un croque-monsieur', 'Plateau de service avec mini-croque, vapeur et petit drapeau.'],
-    ['eating', 'En train de manger', 'Mini-croque entamé, fil de fromage et miettes.'],
+    ['presenting', 'Présente une gaufre', 'Plateau de service avec mini-gaufre, vapeur et petit drapeau.'],
+    ['eating', 'En train de manger', 'Mini-gaufre entamée, fil de fromage et miettes.'],
   ];
   const W = 2560, H = 1640;
   const css = `
@@ -248,8 +248,8 @@ function posesSheet() {
   `;
   const body = `<div class="wrap">
     <header>
-      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">C</span> CROQ · BIBLIOTHÈQUE D’ASSETS</div>
-      <h1>8 poses<span>.</span></h1><p>Le même pain, les mêmes gants, les mêmes baskets — mis en scène dans huit situations de marque.</p></div>
+      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">G</span> GAUFRE · BIBLIOTHÈQUE D’ASSETS</div>
+      <h1>8 poses<span>.</span></h1><p>La même gaufre, les mêmes gants, les mêmes baskets — mis en scène dans huit situations de marque.</p></div>
       <div class="chip">PNG 1024 × 1024 transparent · WebP 512 · planche 2560 px</div>
     </header>
     <div class="grid">
@@ -264,7 +264,7 @@ function posesSheet() {
 function animationsSheet() {
   const ANIMS = [
     ['idle', 'Respiration', 'Respiration douce, léger balancement, clignement naturel et étincelles discrètes.', 32, 16, 2000],
-    ['walk', 'Marche', 'Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.', 24, 16, 1500],
+    ['walk', 'Marche', 'Marche en 3/4 : pas alternés, rebond de la gaufre et balancement des bras.', 24, 16, 1500],
     ['run', 'Course', 'Course énergique avec foulée ample, lignes de vitesse et poussière.', 16, 16, 1000],
     ['jump', 'Saut', 'Squash d’appel, impulsion, suspension jambes repliées puis atterrissage amorti.', 24, 16, 1500],
     ['dance', 'Danse', 'Danse joyeuse : déhanché, bras alternés, notes de musique et étincelles.', 32, 16, 2000],
@@ -294,7 +294,7 @@ function animationsSheet() {
   `;
   const body = `<div class="wrap">
     <header>
-      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">C</span> CROQ · BIBLIOTHÈQUE D’ASSETS</div>
+      <div><div class="logo" style="font-size:25px;margin-bottom:8px;"><span class="mark" style="width:44px;height:44px;font-size:23px;border-radius:13px;">G</span> GAUFRE · BIBLIOTHÈQUE D’ASSETS</div>
       <h1>9 animations bouclables<span>.</span></h1><p>Images clés extraites des spritesheets 256 px (6 images par animation). Boucle parfaite : la dernière image relance la première.</p></div>
       <div class="chip">212 images PNG 512 × 512 transparentes · spritesheets PNG + WebP + JSON</div>
     </header>

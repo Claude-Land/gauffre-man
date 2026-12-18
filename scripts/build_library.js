@@ -27,8 +27,8 @@ const POSES = [
   { id: 'dancing', label: 'En train de danser', shot: 'pose', note: 'Déhanché, bras en mouvement et notes de musique.' },
   { id: 'thumbs_up', label: 'Pouce levé', shot: 'pose', note: 'Clinch d’œil, pouce levé et étincelles.' },
   { id: 'sleeping', label: 'En train de dormir', shot: 'poseSleep', note: 'Appuyé contre un coussin, bulle de sommeil et Zzz.' },
-  { id: 'presenting', label: 'Présente un croque-monsieur', shot: 'posePresent', note: 'Plateau de service avec mini-croque, vapeur et drapeau.' },
-  { id: 'eating', label: 'En train de manger', shot: 'pose', note: 'Mini-croque entamé, fil de fromage et miettes.' },
+  { id: 'presenting', label: 'Présente une gaufre', shot: 'posePresent', note: 'Plateau de service avec mini-gaufre, vapeur et drapeau.' },
+  { id: 'eating', label: 'En train de manger', shot: 'pose', note: 'Mini-gaufre entamée, fil de fromage et miettes.' },
 ];
 
 const ANIMS = [
@@ -38,7 +38,7 @@ const ANIMS = [
   },
   {
     id: 'walk', label: 'Walk', labelFr: 'Marche', frames: 24, fps: 16, durationMs: 1500, loop: true, columns: 8,
-    desc: 'Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.',
+    desc: 'Marche en 3/4 : pas alternés, rebond de la gaufre et balancement des bras.',
   },
   {
     id: 'run', label: 'Run', labelFr: 'Course', frames: 16, fps: 16, durationMs: 1000, loop: true, columns: 8,

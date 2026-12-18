@@ -1,10 +1,10 @@
 {
-  "name": "Croq’ Monsieur",
-  "slug": "croq-monsieur",
-  "version": "1.0.0",
-  "generatedAt": "2026-12-18T09:20:34.119Z",
+  "name": "Gaufre Monsieur",
+  "slug": "gaufre-monsieur",
+  "version": "2.0.0",
+  "generatedAt": "2026-12-18T10:09:38.897Z",
   "language": "fr",
-  "summary": "Bibliothèque d’assets d’une mascotte croque-monsieur 3D cartoon : pain de mie toasté à deux lobes, marques de gaufrier peu profondes, jambon et fromage fondant, gants crème et baskets orange. Tous les assets proviennent du même modèle 3D procédural (Three.js).",
+  "summary": "Bibliothèque d’assets d’une mascotte gaufre monsieur 3D cartoon : deux gaufres épaisses à bord festonné et alvéoles profondes (grille 4 × 4), jambon et fromage fondant, gants crème et baskets orange. Tous les assets proviennent du même modèle 3D procédural (Three.js).",
   "pipeline": {
     "model": "Three.js 0.170 — modèle procédural construit en code (src/character.js)",
     "rendering": "Chromium headless (Playwright) + WebGL SwiftShader, tone mapping ACES, alpha transparent",
@@ -13,11 +13,11 @@
     "sourceRoot": "src/, scripts/"
   },
   "character": {
-    "name": "Croq’ Monsieur",
-    "tagline": "Un vrai croque-monsieur devenu mascotte.",
+    "name": "Gaufre Monsieur",
+    "tagline": "Une vraie gaufre monsieur devenue mascotte.",
     "palette": [
       {
-        "role": "Pain doré",
+        "role": "Gaufre dorée",
         "hex": "#F7BF58"
       },
       {
@@ -50,19 +50,19 @@
       }
     ],
     "features": [
-      "Pain de mie à deux lobes, croûte dorée, mie claire et poreuse",
-      "Marques carrées de gaufrier nettes mais peu profondes (quadrillage 4 × 5)",
-      "Jambon rose et fromage fondu visibles entre les deux tranches, bords ondulés",
-      "Un fromage coulant au coin inférieur droit",
+      "Deux gaufres épaisses à bord festonné, dorées et croustillantes",
+      "Alvéoles profondes : grille 4 × 4 en relief sur les deux faces",
+      "Jambon rose et fromage fondu visibles entre les deux gaufres",
+      "Fromage coulant au coin inférieur droit",
       "Grands yeux noirs brillants, sourcils mobiles, joues pêche, 8 bouches",
       "Gants crème à revers et baskets orange à embout crème, lacets et liserés",
-      "Proportions cartoon : pain ≈ 2/3 de la hauteur, jambes courtes, gants et chaussures surdimensionnés"
+      "Proportions cartoon : gaufre ≈ 2/3 de la hauteur, jambes courtes, gants et chaussures surdimensionnés"
     ]
   },
   "concept": {
     "sheet": {
       "path": "concept/character_sheet.png",
-      "bytes": 1544118,
+      "bytes": 1759612,
       "webp": "concept/character_sheet.webp",
       "format": "PNG RGBA",
       "width": 2400,
@@ -71,7 +71,7 @@
     },
     "analysis": {
       "path": "concept/analysis.md",
-      "bytes": 8628,
+      "bytes": 7867,
       "role": "Analyse de la référence, direction artistique, limites"
     },
     "views": [
@@ -80,7 +80,7 @@
         "role": "Personnage principal — pose signature (clin d’œil & pouce levé)",
         "full": {
           "path": "concept/main_character/main_character.png",
-          "bytes": 408622,
+          "bytes": 658552,
           "format": "PNG RGBA transparent",
           "width": 1600,
           "height": 1024
@@ -88,15 +88,15 @@
         "web": {
           "png": {
             "path": "exports/web/concept/main_character_1024.png",
-            "bytes": 201286
+            "bytes": 291484
           },
           "webp": {
             "path": "exports/web/concept/main_character_1024.webp",
-            "bytes": 120726
+            "bytes": 160462
           },
           "webp512": {
             "path": "exports/web/concept/main_character_512.webp",
-            "bytes": 46964
+            "bytes": 54530
           }
         }
       },
@@ -105,7 +105,7 @@
         "role": "Vue de face — pose neutre",
         "full": {
           "path": "concept/front_view/front_view.png",
-          "bytes": 246757,
+          "bytes": 378685,
           "format": "PNG RGBA transparent",
           "width": 1200,
           "height": 640
@@ -113,15 +113,15 @@
         "web": {
           "png": {
             "path": "exports/web/concept/front_view_640.png",
-            "bytes": 90995
+            "bytes": 120322
           },
           "webp": {
             "path": "exports/web/concept/front_view_640.webp",
-            "bytes": 58118
+            "bytes": 72524
           },
           "webp512": {
             "path": "exports/web/concept/front_view_512.webp",
-            "bytes": 40064
+            "bytes": 48236
           }
         }
       },
@@ -130,7 +130,7 @@
         "role": "Vue de profil — pose neutre",
         "full": {
           "path": "concept/side_view/side_view.png",
-          "bytes": 115187,
+          "bytes": 209336,
           "format": "PNG RGBA transparent",
           "width": 1200,
           "height": 640
@@ -138,15 +138,15 @@
         "web": {
           "png": {
             "path": "exports/web/concept/side_view_640.png",
-            "bytes": 42816
+            "bytes": 66973
           },
           "webp": {
             "path": "exports/web/concept/side_view_640.webp",
-            "bytes": 38168
+            "bytes": 46752
           },
           "webp512": {
             "path": "exports/web/concept/side_view_512.webp",
-            "bytes": 26016
+            "bytes": 30696
           }
         }
       },
@@ -155,7 +155,7 @@
         "role": "Vue de dos — pose neutre",
         "full": {
           "path": "concept/back_view/back_view.png",
-          "bytes": 242227,
+          "bytes": 404673,
           "format": "PNG RGBA transparent",
           "width": 1200,
           "height": 640
@@ -163,15 +163,15 @@
         "web": {
           "png": {
             "path": "exports/web/concept/back_view_640.png",
-            "bytes": 86330
+            "bytes": 122641
           },
           "webp": {
             "path": "exports/web/concept/back_view_640.webp",
-            "bytes": 48884
+            "bytes": 64242
           },
           "webp512": {
             "path": "exports/web/concept/back_view_512.webp",
-            "bytes": 35102
+            "bytes": 43368
           }
         }
       }
@@ -183,7 +183,7 @@
       "label": "Heureux",
       "png1024": {
         "path": "expressions/happy.png",
-        "bytes": 180323,
+        "bytes": 276319,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -191,11 +191,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/happy.png",
-          "bytes": 62568
+          "bytes": 78083
         },
         "webp512": {
           "path": "exports/web/expressions/happy.webp",
-          "bytes": 40824
+          "bytes": 49034
         }
       }
     },
@@ -204,7 +204,7 @@
       "label": "Très enthousiaste",
       "png1024": {
         "path": "expressions/very_enthusiastic.png",
-        "bytes": 187734,
+        "bytes": 274237,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -212,11 +212,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/very_enthusiastic.png",
-          "bytes": 65741
+          "bytes": 81014
         },
         "webp512": {
           "path": "exports/web/expressions/very_enthusiastic.webp",
-          "bytes": 51626
+          "bytes": 58606
         }
       }
     },
@@ -225,7 +225,7 @@
       "label": "Surpris",
       "png1024": {
         "path": "expressions/surprised.png",
-        "bytes": 183800,
+        "bytes": 272638,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -233,11 +233,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/surprised.png",
-          "bytes": 63134
+          "bytes": 77460
         },
         "webp512": {
           "path": "exports/web/expressions/surprised.webp",
-          "bytes": 43176
+          "bytes": 50874
         }
       }
     },
@@ -246,7 +246,7 @@
       "label": "En colère",
       "png1024": {
         "path": "expressions/angry.png",
-        "bytes": 187263,
+        "bytes": 271387,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -254,11 +254,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/angry.png",
-          "bytes": 64998
+          "bytes": 78653
         },
         "webp512": {
           "path": "exports/web/expressions/angry.webp",
-          "bytes": 47512
+          "bytes": 54978
         }
       }
     },
@@ -267,7 +267,7 @@
       "label": "Triste",
       "png1024": {
         "path": "expressions/sad.png",
-        "bytes": 184172,
+        "bytes": 268400,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -275,11 +275,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/sad.png",
-          "bytes": 62816
+          "bytes": 77669
         },
         "webp512": {
           "path": "exports/web/expressions/sad.webp",
-          "bytes": 41176
+          "bytes": 49110
         }
       }
     },
@@ -288,7 +288,7 @@
       "label": "Fatigué",
       "png1024": {
         "path": "expressions/tired.png",
-        "bytes": 190936,
+        "bytes": 284569,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -296,11 +296,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/tired.png",
-          "bytes": 65931
+          "bytes": 81958
         },
         "webp512": {
           "path": "exports/web/expressions/tired.webp",
-          "bytes": 45110
+          "bytes": 52882
         }
       }
     },
@@ -309,7 +309,7 @@
       "label": "Fier",
       "png1024": {
         "path": "expressions/proud.png",
-        "bytes": 187244,
+        "bytes": 277568,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -317,11 +317,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/proud.png",
-          "bytes": 65774
+          "bytes": 80526
         },
         "webp512": {
           "path": "exports/web/expressions/proud.webp",
-          "bytes": 45794
+          "bytes": 53956
         }
       }
     },
@@ -330,7 +330,7 @@
       "label": "Amoureux",
       "png1024": {
         "path": "expressions/in_love.png",
-        "bytes": 184213,
+        "bytes": 282613,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -338,11 +338,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/in_love.png",
-          "bytes": 63928
+          "bytes": 79453
         },
         "webp512": {
           "path": "exports/web/expressions/in_love.webp",
-          "bytes": 46792
+          "bytes": 54544
         }
       }
     },
@@ -351,7 +351,7 @@
       "label": "Malicieux",
       "png1024": {
         "path": "expressions/mischievous.png",
-        "bytes": 185828,
+        "bytes": 280970,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -359,11 +359,11 @@
       "web": {
         "png512": {
           "path": "exports/web/expressions/mischievous.png",
-          "bytes": 62619
+          "bytes": 78427
         },
         "webp512": {
           "path": "exports/web/expressions/mischievous.webp",
-          "bytes": 40448
+          "bytes": 48988
         }
       }
     }
@@ -374,7 +374,7 @@
       "label": "Debout, pose neutre",
       "png1024": {
         "path": "poses/neutral.png",
-        "bytes": 169632,
+        "bytes": 255059,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -382,11 +382,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/neutral.png",
-          "bytes": 58448
+          "bytes": 72573
         },
         "webp512": {
           "path": "exports/web/poses/neutral.webp",
-          "bytes": 38168
+          "bytes": 46120
         }
       }
     },
@@ -395,7 +395,7 @@
       "label": "En train de courir",
       "png1024": {
         "path": "poses/running.png",
-        "bytes": 175051,
+        "bytes": 250225,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -403,11 +403,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/running.png",
-          "bytes": 61019
+          "bytes": 73792
         },
         "webp512": {
           "path": "exports/web/poses/running.webp",
-          "bytes": 40872
+          "bytes": 46794
         }
       }
     },
@@ -416,7 +416,7 @@
       "label": "En train de sauter",
       "png1024": {
         "path": "poses/jumping.png",
-        "bytes": 176203,
+        "bytes": 260521,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -424,11 +424,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/jumping.png",
-          "bytes": 62230
+          "bytes": 75766
         },
         "webp512": {
           "path": "exports/web/poses/jumping.webp",
-          "bytes": 45490
+          "bytes": 48874
         }
       }
     },
@@ -437,7 +437,7 @@
       "label": "En train de danser",
       "png1024": {
         "path": "poses/dancing.png",
-        "bytes": 173437,
+        "bytes": 250487,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -445,11 +445,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/dancing.png",
-          "bytes": 61119
+          "bytes": 74463
         },
         "webp512": {
           "path": "exports/web/poses/dancing.webp",
-          "bytes": 47840
+          "bytes": 53202
         }
       }
     },
@@ -458,7 +458,7 @@
       "label": "Pouce levé",
       "png1024": {
         "path": "poses/thumbs_up.png",
-        "bytes": 177554,
+        "bytes": 253711,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -466,11 +466,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/thumbs_up.png",
-          "bytes": 61339
+          "bytes": 75701
         },
         "webp512": {
           "path": "exports/web/poses/thumbs_up.webp",
-          "bytes": 45334
+          "bytes": 52594
         }
       }
     },
@@ -479,7 +479,7 @@
       "label": "En train de dormir",
       "png1024": {
         "path": "poses/sleeping.png",
-        "bytes": 181363,
+        "bytes": 256211,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -487,20 +487,20 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/sleeping.png",
-          "bytes": 65590
+          "bytes": 76590
         },
         "webp512": {
           "path": "exports/web/poses/sleeping.webp",
-          "bytes": 43896
+          "bytes": 52312
         }
       }
     },
     {
       "id": "presenting",
-      "label": "Présente un croque-monsieur",
+      "label": "Présente une gaufre",
       "png1024": {
         "path": "poses/presenting.png",
-        "bytes": 165231,
+        "bytes": 226616,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -508,11 +508,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/presenting.png",
-          "bytes": 59071
+          "bytes": 70198
         },
         "webp512": {
           "path": "exports/web/poses/presenting.webp",
-          "bytes": 45102
+          "bytes": 50206
         }
       }
     },
@@ -521,7 +521,7 @@
       "label": "En train de manger",
       "png1024": {
         "path": "poses/eating.png",
-        "bytes": 176558,
+        "bytes": 253642,
         "format": "PNG RGBA transparent",
         "width": 1024,
         "height": 1024
@@ -529,11 +529,11 @@
       "web": {
         "png512": {
           "path": "exports/web/poses/eating.png",
-          "bytes": 60704
+          "bytes": 72916
         },
         "webp512": {
           "path": "exports/web/poses/eating.webp",
-          "bytes": 42788
+          "bytes": 49332
         }
       }
     }
@@ -553,18 +553,18 @@
       },
       "framesFolder": "animations/idle/",
       "metadata": "animations/idle/metadata.json",
-      "frameBytesTotal": 1793952,
+      "frameBytesTotal": 2260842,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/idle.png",
-          "bytes": 676223,
+          "bytes": 765533,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 1024
         },
         "webp": {
           "path": "exports/spritesheets/idle.webp",
-          "bytes": 465934,
+          "bytes": 560928,
           "format": "WebP alpha",
           "width": 2048,
           "height": 1024
@@ -783,25 +783,25 @@
       "frames": 24,
       "durationMs": 1500,
       "loop": true,
-      "description": "Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.",
+      "description": "Marche en 3/4 : pas alternés, rebond de la gaufre et balancement des bras.",
       "frameSize": {
         "width": 512,
         "height": 512
       },
       "framesFolder": "animations/walk/",
       "metadata": "animations/walk/metadata.json",
-      "frameBytesTotal": 1297937,
+      "frameBytesTotal": 1656604,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/walk.png",
-          "bytes": 493983,
+          "bytes": 563503,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 768
         },
         "webp": {
           "path": "exports/spritesheets/walk.webp",
-          "bytes": 344856,
+          "bytes": 401768,
           "format": "WebP alpha",
           "width": 2048,
           "height": 768
@@ -979,18 +979,18 @@
       },
       "framesFolder": "animations/run/",
       "metadata": "animations/run/metadata.json",
-      "frameBytesTotal": 854314,
+      "frameBytesTotal": 1077935,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/run.png",
-          "bytes": 332164,
+          "bytes": 371684,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 512
         },
         "webp": {
           "path": "exports/spritesheets/run.webp",
-          "bytes": 248670,
+          "bytes": 288018,
           "format": "WebP alpha",
           "width": 2048,
           "height": 512
@@ -1120,18 +1120,18 @@
       },
       "framesFolder": "animations/jump/",
       "metadata": "animations/jump/metadata.json",
-      "frameBytesTotal": 1191603,
+      "frameBytesTotal": 1470656,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/jump.png",
-          "bytes": 466108,
+          "bytes": 522744,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 768
         },
         "webp": {
           "path": "exports/spritesheets/jump.webp",
-          "bytes": 357588,
+          "bytes": 410576,
           "format": "WebP alpha",
           "width": 2048,
           "height": 768
@@ -1309,18 +1309,18 @@
       },
       "framesFolder": "animations/dance/",
       "metadata": "animations/dance/metadata.json",
-      "frameBytesTotal": 1978637,
+      "frameBytesTotal": 2452910,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/dance.png",
-          "bytes": 774034,
+          "bytes": 879743,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 1024
         },
         "webp": {
           "path": "exports/spritesheets/dance.webp",
-          "bytes": 645356,
+          "bytes": 707950,
           "format": "WebP alpha",
           "width": 2048,
           "height": 1024
@@ -1546,18 +1546,18 @@
       },
       "framesFolder": "animations/celebrate/",
       "metadata": "animations/celebrate/metadata.json",
-      "frameBytesTotal": 1814805,
+      "frameBytesTotal": 2241322,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/celebrate.png",
-          "bytes": 716511,
+          "bytes": 804325,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 1024
         },
         "webp": {
           "path": "exports/spritesheets/celebrate.webp",
-          "bytes": 610232,
+          "bytes": 671212,
           "format": "WebP alpha",
           "width": 2048,
           "height": 1024
@@ -1783,18 +1783,18 @@
       },
       "framesFolder": "animations/blink/",
       "metadata": "animations/blink/metadata.json",
-      "frameBytesTotal": 688204,
+      "frameBytesTotal": 865972,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/blink.png",
-          "bytes": 243847,
+          "bytes": 276773,
           "format": "PNG RGBA transparent",
           "width": 1536,
           "height": 512
         },
         "webp": {
           "path": "exports/spritesheets/blink.webp",
-          "bytes": 176288,
+          "bytes": 211516,
           "format": "WebP alpha",
           "width": 1536,
           "height": 512
@@ -1900,18 +1900,18 @@
       },
       "framesFolder": "animations/sad/",
       "metadata": "animations/sad/metadata.json",
-      "frameBytesTotal": 1298284,
+      "frameBytesTotal": 1644744,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/sad.png",
-          "bytes": 485046,
+          "bytes": 551224,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 768
         },
         "webp": {
           "path": "exports/spritesheets/sad.webp",
-          "bytes": 330348,
+          "bytes": 399474,
           "format": "WebP alpha",
           "width": 2048,
           "height": 768
@@ -2089,18 +2089,18 @@
       },
       "framesFolder": "animations/surprised/",
       "metadata": "animations/surprised/metadata.json",
-      "frameBytesTotal": 931956,
+      "frameBytesTotal": 1192303,
       "spritesheet": {
         "png": {
           "path": "exports/spritesheets/surprised.png",
-          "bytes": 367171,
+          "bytes": 424646,
           "format": "PNG RGBA transparent",
           "width": 2048,
           "height": 512
         },
         "webp": {
           "path": "exports/spritesheets/surprised.webp",
-          "bytes": 268628,
+          "bytes": 310636,
           "format": "WebP alpha",
           "width": 2048,
           "height": 512
@@ -2220,43 +2220,43 @@
   "svg": [
     {
       "path": "exports/svg/mascot_flat.svg",
-      "bytes": 9715,
+      "bytes": 7572,
       "role": "Mascotte plate — illustration vectorielle complète",
       "viewBox": "600 × 740",
       "format": "SVG 1.1 (textes en tracés)"
     },
     {
       "path": "exports/svg/mascot_icon.svg",
-      "bytes": 5298,
+      "bytes": 5183,
       "role": "Icône d’application / favicon",
       "viewBox": "512 × 512",
       "format": "SVG 1.1 (textes en tracés)"
     },
     {
-      "path": "exports/svg/badge_croq.svg",
-      "bytes": 20980,
-      "role": "Badge rond « CROQ — CROQUE-MONSIEUR »",
+      "path": "exports/svg/badge_gaufre.svg",
+      "bytes": 17939,
+      "role": "Badge rond « GAUFRE — MONSIEUR »",
       "viewBox": "512 × 512",
       "format": "SVG 1.1 (textes en tracés)"
     },
     {
       "path": "exports/svg/logo_horizontal.svg",
-      "bytes": 42725,
+      "bytes": 47025,
       "role": "Logo horizontal avec signature",
       "viewBox": "1000 × 280",
       "format": "SVG 1.1 (textes en tracés)"
     },
     {
       "path": "exports/svg/palette.svg",
-      "bytes": 200870,
+      "bytes": 218435,
       "role": "Palette des 8 couleurs de la mascotte",
       "viewBox": "1120 × 460",
       "format": "SVG 1.1 (textes en tracés)"
     },
     {
       "path": "exports/svg/pattern_gaufrier.svg",
-      "bytes": 2176,
-      "role": "Motif sans couture gaufrier & pain toasté",
+      "bytes": 2354,
+      "role": "Motif sans couture gaufrier & gaufre toastée",
       "viewBox": "360 × 360",
       "format": "SVG 1.1 (textes en tracés)"
     }
@@ -2264,25 +2264,25 @@
   "sheets": [
     {
       "path": "concept/character_sheet.png",
-      "bytes": 1544118,
+      "bytes": 1759612,
       "webp": "concept/character_sheet.webp",
       "role": "Planche de personnage 2400 × 1600"
     },
     {
       "path": "exports/sheets/expressions_sheet.png",
-      "bytes": 1442349,
+      "bytes": 1531124,
       "webp": "exports/sheets/expressions_sheet.webp",
       "role": "Planche des 9 expressions 2400 × 1900"
     },
     {
       "path": "exports/sheets/poses_sheet.png",
-      "bytes": 1880253,
+      "bytes": 2019067,
       "webp": "exports/sheets/poses_sheet.webp",
       "role": "Planche des 8 poses 2560 × 1640"
     },
     {
       "path": "exports/sheets/animations_sheet.png",
-      "bytes": 1721587,
+      "bytes": 1804269,
       "webp": "exports/sheets/animations_sheet.webp",
       "role": "Planche des 9 animations 2400 × 1900"
     }
@@ -2293,15 +2293,15 @@
     "files": [
       {
         "path": "exports/web/index.html",
-        "bytes": 13996
+        "bytes": 14057
       },
       {
         "path": "exports/web/viewer.css",
-        "bytes": 25317
+        "bytes": 25328
       },
       {
         "path": "exports/web/viewer.js",
-        "bytes": 610684
+        "bytes": 610692
       }
     ],
     "fonts": [
@@ -2339,13 +2339,13 @@
     "serve": "python3 -m http.server 8080 --directory mascot → http://localhost:8080/exports/web/index.html"
   },
   "model3d": {
-    "path": "exports/3d/croq_monsieur.glb",
-    "bytes": 11410932,
+    "path": "exports/3d/gaufre_monsieur.glb",
+    "bytes": 13579440,
     "format": "glTF 2.0 binaire (GLB)",
     "scenes": 1,
-    "nodes": 344,
-    "materials": 44,
-    "embeddedTextures": 8,
+    "nodes": 360,
+    "materials": 45,
+    "embeddedTextures": 9,
     "clips": [
       {
         "name": "idle",
@@ -2444,17 +2444,17 @@
   "documentation": {
     "readme": {
       "path": "README.md",
-      "bytes": 12356
+      "bytes": 12616
     },
     "analysis": {
       "path": "concept/analysis.md",
-      "bytes": 8628
+      "bytes": 7867
     },
     "manifest": "exports/manifest.json"
   },
   "limitations": [
     "Le modèle est procédural (Three.js) : aucun fichier .blend ni rig skinné n’est fourni ; le GLB est une hiérarchie de nœuds avec pistes de transformation cuites.",
-    "Le GLB pèse 10,9 Mo (9 clips, 141 maillages, 8 textures 512 px) : pour un web léger, utiliser les spritesheets ou compresser le GLB (Draco/KTX2).",
+    "Le GLB embarque 9 clips, les maillages et les textures : pour un web léger, utiliser les spritesheets ou compresser le GLB (Draco/KTX2).",
     "Les 9 expressions et 8 poses ne sont pas des clips GLB : elles existent en PNG/WebP et peuvent être régénérées via src/state.js.",
     "glTF n’a pas de piste de visibilité : les accessoires cachés sont à l’échelle 0 et animés en échelle.",
     "Les PNG transparents contiennent une tache de contact douce, pas une ombre portée sur décor.",
@@ -2464,32 +2464,32 @@
   ],
   "totals": {
     "files": 342,
-    "bytes": 46275533,
-    "manifestBytes": 84495,
+    "bytes": 55890112,
+    "manifestBytes": 84485,
     "byFolder": {
       "animations": {
         "files": 221,
-        "bytes": 11856954
+        "bytes": 14870555
       },
       "concept": {
         "files": 7,
-        "bytes": 2680009
+        "bytes": 3549073
       },
       "exports": {
         "files": 95,
-        "bytes": 28575177
+        "bytes": 32878210
       },
       "expressions": {
         "files": 9,
-        "bytes": 1671513
+        "bytes": 2488701
       },
       "poses": {
         "files": 8,
-        "bytes": 1395029
+        "bytes": 2006472
       },
       "(racine)": {
         "files": 1,
-        "bytes": 12356
+        "bytes": 12616
       }
     },
     "imageCounts": {
@@ -2506,51 +2506,51 @@
   "files": [
     {
       "path": "animations/blink/frame_00.png",
-      "bytes": 58190
+      "bytes": 71025
     },
     {
       "path": "animations/blink/frame_01.png",
-      "bytes": 57920
+      "bytes": 72533
     },
     {
       "path": "animations/blink/frame_02.png",
-      "bytes": 57915
+      "bytes": 72075
     },
     {
       "path": "animations/blink/frame_03.png",
-      "bytes": 57399
+      "bytes": 72907
     },
     {
       "path": "animations/blink/frame_04.png",
-      "bytes": 58080
+      "bytes": 73777
     },
     {
       "path": "animations/blink/frame_05.png",
-      "bytes": 57841
+      "bytes": 72077
     },
     {
       "path": "animations/blink/frame_06.png",
-      "bytes": 56413
+      "bytes": 72934
     },
     {
       "path": "animations/blink/frame_07.png",
-      "bytes": 56779
+      "bytes": 70578
     },
     {
       "path": "animations/blink/frame_08.png",
-      "bytes": 56908
+      "bytes": 72239
     },
     {
       "path": "animations/blink/frame_09.png",
-      "bytes": 56732
+      "bytes": 72502
     },
     {
       "path": "animations/blink/frame_10.png",
-      "bytes": 56908
+      "bytes": 72239
     },
     {
       "path": "animations/blink/frame_11.png",
-      "bytes": 57119
+      "bytes": 71086
     },
     {
       "path": "animations/blink/metadata.json",
@@ -2558,131 +2558,131 @@
     },
     {
       "path": "animations/celebrate/frame_00.png",
-      "bytes": 56036
+      "bytes": 69047
     },
     {
       "path": "animations/celebrate/frame_01.png",
-      "bytes": 57015
+      "bytes": 67977
     },
     {
       "path": "animations/celebrate/frame_02.png",
-      "bytes": 55582
+      "bytes": 67385
     },
     {
       "path": "animations/celebrate/frame_03.png",
-      "bytes": 57192
+      "bytes": 69233
     },
     {
       "path": "animations/celebrate/frame_04.png",
-      "bytes": 57983
+      "bytes": 71531
     },
     {
       "path": "animations/celebrate/frame_05.png",
-      "bytes": 57278
+      "bytes": 71028
     },
     {
       "path": "animations/celebrate/frame_06.png",
-      "bytes": 56447
+      "bytes": 71926
     },
     {
       "path": "animations/celebrate/frame_07.png",
-      "bytes": 56630
+      "bytes": 71030
     },
     {
       "path": "animations/celebrate/frame_08.png",
-      "bytes": 57102
+      "bytes": 72496
     },
     {
       "path": "animations/celebrate/frame_09.png",
-      "bytes": 57048
+      "bytes": 72427
     },
     {
       "path": "animations/celebrate/frame_10.png",
-      "bytes": 57999
+      "bytes": 70763
     },
     {
       "path": "animations/celebrate/frame_11.png",
-      "bytes": 57797
+      "bytes": 70196
     },
     {
       "path": "animations/celebrate/frame_12.png",
-      "bytes": 56807
+      "bytes": 69161
     },
     {
       "path": "animations/celebrate/frame_13.png",
-      "bytes": 56268
+      "bytes": 69313
     },
     {
       "path": "animations/celebrate/frame_14.png",
-      "bytes": 56370
+      "bytes": 67867
     },
     {
       "path": "animations/celebrate/frame_15.png",
-      "bytes": 55947
+      "bytes": 67834
     },
     {
       "path": "animations/celebrate/frame_16.png",
-      "bytes": 55696
+      "bytes": 65474
     },
     {
       "path": "animations/celebrate/frame_17.png",
-      "bytes": 55047
+      "bytes": 67808
     },
     {
       "path": "animations/celebrate/frame_18.png",
-      "bytes": 56400
+      "bytes": 69241
     },
     {
       "path": "animations/celebrate/frame_19.png",
-      "bytes": 55434
+      "bytes": 69299
     },
     {
       "path": "animations/celebrate/frame_20.png",
-      "bytes": 56069
+      "bytes": 70613
     },
     {
       "path": "animations/celebrate/frame_21.png",
-      "bytes": 56212
+      "bytes": 69871
     },
     {
       "path": "animations/celebrate/frame_22.png",
-      "bytes": 56608
+      "bytes": 70989
     },
     {
       "path": "animations/celebrate/frame_23.png",
-      "bytes": 57029
+      "bytes": 72044
     },
     {
       "path": "animations/celebrate/frame_24.png",
-      "bytes": 57522
+      "bytes": 72436
     },
     {
       "path": "animations/celebrate/frame_25.png",
-      "bytes": 57972
+      "bytes": 71756
     },
     {
       "path": "animations/celebrate/frame_26.png",
-      "bytes": 58458
+      "bytes": 71920
     },
     {
       "path": "animations/celebrate/frame_27.png",
-      "bytes": 57781
+      "bytes": 71843
     },
     {
       "path": "animations/celebrate/frame_28.png",
-      "bytes": 57412
+      "bytes": 71588
     },
     {
       "path": "animations/celebrate/frame_29.png",
-      "bytes": 56685
+      "bytes": 69883
     },
     {
       "path": "animations/celebrate/frame_30.png",
-      "bytes": 55629
+      "bytes": 69256
     },
     {
       "path": "animations/celebrate/frame_31.png",
-      "bytes": 55350
+      "bytes": 68087
     },
     {
       "path": "animations/celebrate/metadata.json",
@@ -2690,131 +2690,131 @@
     },
     {
       "path": "animations/dance/frame_00.png",
-      "bytes": 60515
+      "bytes": 74752
     },
     {
       "path": "animations/dance/frame_01.png",
-      "bytes": 61185
+      "bytes": 74542
     },
     {
       "path": "animations/dance/frame_02.png",
-      "bytes": 61262
+      "bytes": 77349
     },
     {
       "path": "animations/dance/frame_03.png",
-      "bytes": 60816
+      "bytes": 75943
     },
     {
       "path": "animations/dance/frame_04.png",
-      "bytes": 61477
+      "bytes": 77203
     },
     {
       "path": "animations/dance/frame_05.png",
-      "bytes": 61870
+      "bytes": 77315
     },
     {
       "path": "animations/dance/frame_06.png",
-      "bytes": 59970
+      "bytes": 76634
     },
     {
       "path": "animations/dance/frame_07.png",
-      "bytes": 59513
+      "bytes": 74626
     },
     {
       "path": "animations/dance/frame_08.png",
-      "bytes": 59962
+      "bytes": 74238
     },
     {
       "path": "animations/dance/frame_09.png",
-      "bytes": 61167
+      "bytes": 75907
     },
     {
       "path": "animations/dance/frame_10.png",
-      "bytes": 60663
+      "bytes": 76763
     },
     {
       "path": "animations/dance/frame_11.png",
-      "bytes": 61677
+      "bytes": 77720
     },
     {
       "path": "animations/dance/frame_12.png",
-      "bytes": 61534
+      "bytes": 77426
     },
     {
       "path": "animations/dance/frame_13.png",
-      "bytes": 61029
+      "bytes": 75988
     },
     {
       "path": "animations/dance/frame_14.png",
-      "bytes": 62024
+      "bytes": 74218
     },
     {
       "path": "animations/dance/frame_15.png",
-      "bytes": 60463
+      "bytes": 76052
     },
     {
       "path": "animations/dance/frame_16.png",
-      "bytes": 59883
+      "bytes": 73881
     },
     {
       "path": "animations/dance/frame_17.png",
-      "bytes": 59721
+      "bytes": 74086
     },
     {
       "path": "animations/dance/frame_18.png",
-      "bytes": 62349
+      "bytes": 77651
     },
     {
       "path": "animations/dance/frame_19.png",
-      "bytes": 63836
+      "bytes": 78873
     },
     {
       "path": "animations/dance/frame_20.png",
-      "bytes": 64732
+      "bytes": 80823
     },
     {
       "path": "animations/dance/frame_21.png",
-      "bytes": 63885
+      "bytes": 78776
     },
     {
       "path": "animations/dance/frame_22.png",
-      "bytes": 63630
+      "bytes": 77294
     },
     {
       "path": "animations/dance/frame_23.png",
-      "bytes": 63203
+      "bytes": 78155
     },
     {
       "path": "animations/dance/frame_24.png",
-      "bytes": 63025
+      "bytes": 77455
     },
     {
       "path": "animations/dance/frame_25.png",
-      "bytes": 63322
+      "bytes": 77840
     },
     {
       "path": "animations/dance/frame_26.png",
-      "bytes": 63025
+      "bytes": 77953
     },
     {
       "path": "animations/dance/frame_27.png",
-      "bytes": 63014
+      "bytes": 77195
     },
     {
       "path": "animations/dance/frame_28.png",
-      "bytes": 63670
+      "bytes": 77606
     },
     {
       "path": "animations/dance/frame_29.png",
-      "bytes": 63370
+      "bytes": 77463
     },
     {
       "path": "animations/dance/frame_30.png",
-      "bytes": 62197
+      "bytes": 76333
     },
     {
       "path": "animations/dance/frame_31.png",
-      "bytes": 60648
+      "bytes": 74850
     },
     {
       "path": "animations/dance/metadata.json",
@@ -2822,131 +2822,131 @@
     },
     {
       "path": "animations/idle/frame_00.png",
-      "bytes": 55446
+      "bytes": 70568
     },
     {
       "path": "animations/idle/frame_01.png",
-      "bytes": 55486
+      "bytes": 70881
     },
     {
       "path": "animations/idle/frame_02.png",
-      "bytes": 56392
+      "bytes": 71778
     },
     {
       "path": "animations/idle/frame_03.png",
-      "bytes": 55596
+      "bytes": 70772
     },
     {
       "path": "animations/idle/frame_04.png",
-      "bytes": 55732
+      "bytes": 71942
     },
     {
       "path": "animations/idle/frame_05.png",
-      "bytes": 56379
+      "bytes": 71791
     },
     {
       "path": "animations/idle/frame_06.png",
-      "bytes": 56236
+      "bytes": 71619
     },
     {
       "path": "animations/idle/frame_07.png",
-      "bytes": 57074
+      "bytes": 69891
     },
     {
       "path": "animations/idle/frame_08.png",
-      "bytes": 55735
+      "bytes": 72270
     },
     {
       "path": "animations/idle/frame_09.png",
-      "bytes": 55891
+      "bytes": 70737
     },
     {
       "path": "animations/idle/frame_10.png",
-      "bytes": 55542
+      "bytes": 71603
     },
     {
       "path": "animations/idle/frame_11.png",
-      "bytes": 55729
+      "bytes": 73207
     },
     {
       "path": "animations/idle/frame_12.png",
-      "bytes": 55948
+      "bytes": 71703
     },
     {
       "path": "animations/idle/frame_13.png",
-      "bytes": 56735
+      "bytes": 71059
     },
     {
       "path": "animations/idle/frame_14.png",
-      "bytes": 55485
+      "bytes": 70991
     },
     {
       "path": "animations/idle/frame_15.png",
-      "bytes": 55859
+      "bytes": 69755
     },
     {
       "path": "animations/idle/frame_16.png",
-      "bytes": 55730
+      "bytes": 70760
     },
     {
       "path": "animations/idle/frame_17.png",
-      "bytes": 55492
+      "bytes": 69197
     },
     {
       "path": "animations/idle/frame_18.png",
-      "bytes": 56814
+      "bytes": 69766
     },
     {
       "path": "animations/idle/frame_19.png",
-      "bytes": 56631
+      "bytes": 69223
     },
     {
       "path": "animations/idle/frame_20.png",
-      "bytes": 57042
+      "bytes": 70634
     },
     {
       "path": "animations/idle/frame_21.png",
-      "bytes": 56034
+      "bytes": 69872
     },
     {
       "path": "animations/idle/frame_22.png",
-      "bytes": 56242
+      "bytes": 70625
     },
     {
       "path": "animations/idle/frame_23.png",
-      "bytes": 55702
+      "bytes": 69294
     },
     {
       "path": "animations/idle/frame_24.png",
-      "bytes": 56611
+      "bytes": 70756
     },
     {
       "path": "animations/idle/frame_25.png",
-      "bytes": 56383
+      "bytes": 69581
     },
     {
       "path": "animations/idle/frame_26.png",
-      "bytes": 55861
+      "bytes": 68829
     },
     {
       "path": "animations/idle/frame_27.png",
-      "bytes": 56833
+      "bytes": 71366
     },
     {
       "path": "animations/idle/frame_28.png",
-      "bytes": 55522
+      "bytes": 71844
     },
     {
       "path": "animations/idle/frame_29.png",
-      "bytes": 55929
+      "bytes": 69414
     },
     {
       "path": "animations/idle/frame_30.png",
-      "bytes": 56180
+      "bytes": 68883
     },
     {
       "path": "animations/idle/frame_31.png",
-      "bytes": 55681
+      "bytes": 70231
     },
     {
       "path": "animations/idle/metadata.json",
@@ -2954,99 +2954,99 @@
     },
     {
       "path": "animations/jump/frame_00.png",
-      "bytes": 48601
+      "bytes": 58767
     },
     {
       "path": "animations/jump/frame_01.png",
-      "bytes": 47578
+      "bytes": 58810
     },
     {
       "path": "animations/jump/frame_02.png",
-      "bytes": 46790
+      "bytes": 57182
     },
     {
       "path": "animations/jump/frame_03.png",
-      "bytes": 46119
+      "bytes": 58224
     },
     {
       "path": "animations/jump/frame_04.png",
-      "bytes": 45287
+      "bytes": 55998
     },
     {
       "path": "animations/jump/frame_05.png",
-      "bytes": 47386
+      "bytes": 58488
     },
     {
       "path": "animations/jump/frame_06.png",
-      "bytes": 51323
+      "bytes": 63654
     },
     {
       "path": "animations/jump/frame_07.png",
-      "bytes": 51616
+      "bytes": 63224
     },
     {
       "path": "animations/jump/frame_08.png",
-      "bytes": 51576
+      "bytes": 63480
     },
     {
       "path": "animations/jump/frame_09.png",
-      "bytes": 50930
+      "bytes": 63587
     },
     {
       "path": "animations/jump/frame_10.png",
-      "bytes": 50936
+      "bytes": 62584
     },
     {
       "path": "animations/jump/frame_11.png",
-      "bytes": 51056
+      "bytes": 61600
     },
     {
       "path": "animations/jump/frame_12.png",
-      "bytes": 50780
+      "bytes": 62265
     },
     {
       "path": "animations/jump/frame_13.png",
-      "bytes": 51376
+      "bytes": 62251
     },
     {
       "path": "animations/jump/frame_14.png",
-      "bytes": 50787
+      "bytes": 63046
     },
     {
       "path": "animations/jump/frame_15.png",
-      "bytes": 51850
+      "bytes": 63556
     },
     {
       "path": "animations/jump/frame_16.png",
-      "bytes": 51782
+      "bytes": 64451
     },
     {
       "path": "animations/jump/frame_17.png",
-      "bytes": 52248
+      "bytes": 65380
     },
     {
       "path": "animations/jump/frame_18.png",
-      "bytes": 52122
+      "bytes": 65174
     },
     {
       "path": "animations/jump/frame_19.png",
-      "bytes": 50028
+      "bytes": 62165
     },
     {
       "path": "animations/jump/frame_20.png",
-      "bytes": 47255
+      "bytes": 58608
     },
     {
       "path": "animations/jump/frame_21.png",
-      "bytes": 46904
+      "bytes": 58611
     },
     {
       "path": "animations/jump/frame_22.png",
-      "bytes": 49079
+      "bytes": 59529
     },
     {
       "path": "animations/jump/frame_23.png",
-      "bytes": 48194
+      "bytes": 60022
     },
     {
       "path": "animations/jump/metadata.json",
@@ -3054,67 +3054,67 @@
     },
     {
       "path": "animations/run/frame_00.png",
-      "bytes": 54995
+      "bytes": 68751
     },
     {
       "path": "animations/run/frame_01.png",
-      "bytes": 52360
+      "bytes": 67901
     },
     {
       "path": "animations/run/frame_02.png",
-      "bytes": 51344
+      "bytes": 64948
     },
     {
       "path": "animations/run/frame_03.png",
-      "bytes": 49940
+      "bytes": 63608
     },
     {
       "path": "animations/run/frame_04.png",
-      "bytes": 47727
+      "bytes": 62062
     },
     {
       "path": "animations/run/frame_05.png",
-      "bytes": 50339
+      "bytes": 64388
     },
     {
       "path": "animations/run/frame_06.png",
-      "bytes": 50079
+      "bytes": 64958
     },
     {
       "path": "animations/run/frame_07.png",
-      "bytes": 52732
+      "bytes": 66753
     },
     {
       "path": "animations/run/frame_08.png",
-      "bytes": 54851
+      "bytes": 69032
     },
     {
       "path": "animations/run/frame_09.png",
-      "bytes": 56336
+      "bytes": 70218
     },
     {
       "path": "animations/run/frame_10.png",
-      "bytes": 56006
+      "bytes": 69270
     },
     {
       "path": "animations/run/frame_11.png",
-      "bytes": 55343
+      "bytes": 67767
     },
     {
       "path": "animations/run/frame_12.png",
-      "bytes": 54696
+      "bytes": 68280
     },
     {
       "path": "animations/run/frame_13.png",
-      "bytes": 54960
+      "bytes": 68381
     },
     {
       "path": "animations/run/frame_14.png",
-      "bytes": 56273
+      "bytes": 71550
     },
     {
       "path": "animations/run/frame_15.png",
-      "bytes": 56333
+      "bytes": 70068
     },
     {
       "path": "animations/run/metadata.json",
@@ -3122,99 +3122,99 @@
     },
     {
       "path": "animations/sad/frame_00.png",
-      "bytes": 54427
+      "bytes": 68695
     },
     {
       "path": "animations/sad/frame_01.png",
-      "bytes": 52857
+      "bytes": 67838
     },
     {
       "path": "animations/sad/frame_02.png",
-      "bytes": 53971
+      "bytes": 68146
     },
     {
       "path": "animations/sad/frame_03.png",
-      "bytes": 53523
+      "bytes": 67948
     },
     {
       "path": "animations/sad/frame_04.png",
-      "bytes": 53305
+      "bytes": 68723
     },
     {
       "path": "animations/sad/frame_05.png",
-      "bytes": 54735
+      "bytes": 67047
     },
     {
       "path": "animations/sad/frame_06.png",
-      "bytes": 54228
+      "bytes": 68457
     },
     {
       "path": "animations/sad/frame_07.png",
-      "bytes": 53541
+      "bytes": 68367
     },
     {
       "path": "animations/sad/frame_08.png",
-      "bytes": 53735
+      "bytes": 67840
     },
     {
       "path": "animations/sad/frame_09.png",
-      "bytes": 54216
+      "bytes": 69160
     },
     {
       "path": "animations/sad/frame_10.png",
-      "bytes": 54340
+      "bytes": 69838
     },
     {
       "path": "animations/sad/frame_11.png",
-      "bytes": 54833
+      "bytes": 66538
     },
     {
       "path": "animations/sad/frame_12.png",
-      "bytes": 54616
+      "bytes": 69654
     },
     {
       "path": "animations/sad/frame_13.png",
-      "bytes": 53880
+      "bytes": 69873
     },
     {
       "path": "animations/sad/frame_14.png",
-      "bytes": 54402
+      "bytes": 70497
     },
     {
       "path": "animations/sad/frame_15.png",
-      "bytes": 55165
+      "bytes": 68425
     },
     {
       "path": "animations/sad/frame_16.png",
-      "bytes": 54357
+      "bytes": 69608
     },
     {
       "path": "animations/sad/frame_17.png",
-      "bytes": 54909
+      "bytes": 69229
     },
     {
       "path": "animations/sad/frame_18.png",
-      "bytes": 54256
+      "bytes": 69165
     },
     {
       "path": "animations/sad/frame_19.png",
-      "bytes": 53883
+      "bytes": 69126
     },
     {
       "path": "animations/sad/frame_20.png",
-      "bytes": 53842
+      "bytes": 68488
     },
     {
       "path": "animations/sad/frame_21.png",
-      "bytes": 54019
+      "bytes": 66798
     },
     {
       "path": "animations/sad/frame_22.png",
-      "bytes": 53611
+      "bytes": 67963
     },
     {
       "path": "animations/sad/frame_23.png",
-      "bytes": 53633
+      "bytes": 67321
     },
     {
       "path": "animations/sad/metadata.json",
@@ -3222,67 +3222,67 @@
     },
     {
       "path": "animations/surprised/frame_00.png",
-      "bytes": 56052
+      "bytes": 71164
     },
     {
       "path": "animations/surprised/frame_01.png",
-      "bytes": 54291
+      "bytes": 69477
     },
     {
       "path": "animations/surprised/frame_02.png",
-      "bytes": 56982
+      "bytes": 71761
     },
     {
       "path": "animations/surprised/frame_03.png",
-      "bytes": 59025
+      "bytes": 77453
     },
     {
       "path": "animations/surprised/frame_04.png",
-      "bytes": 59401
+      "bytes": 76696
     },
     {
       "path": "animations/surprised/frame_05.png",
-      "bytes": 58792
+      "bytes": 75460
     },
     {
       "path": "animations/surprised/frame_06.png",
-      "bytes": 60360
+      "bytes": 75253
     },
     {
       "path": "animations/surprised/frame_07.png",
-      "bytes": 59587
+      "bytes": 75956
     },
     {
       "path": "animations/surprised/frame_08.png",
-      "bytes": 58568
+      "bytes": 76698
     },
     {
       "path": "animations/surprised/frame_09.png",
-      "bytes": 58365
+      "bytes": 74904
     },
     {
       "path": "animations/surprised/frame_10.png",
-      "bytes": 58511
+      "bytes": 75876
     },
     {
       "path": "animations/surprised/frame_11.png",
-      "bytes": 59129
+      "bytes": 76517
     },
     {
       "path": "animations/surprised/frame_12.png",
-      "bytes": 59469
+      "bytes": 75600
     },
     {
       "path": "animations/surprised/frame_13.png",
-      "bytes": 58374
+      "bytes": 73959
     },
     {
       "path": "animations/surprised/frame_14.png",
-      "bytes": 59273
+      "bytes": 73573
     },
     {
       "path": "animations/surprised/frame_15.png",
-      "bytes": 55777
+      "bytes": 71956
     },
     {
       "path": "animations/surprised/metadata.json",
@@ -3290,159 +3290,159 @@
     },
     {
       "path": "animations/walk/frame_00.png",
-      "bytes": 53392
+      "bytes": 69070
     },
     {
       "path": "animations/walk/frame_01.png",
-      "bytes": 54256
+      "bytes": 70517
     },
     {
       "path": "animations/walk/frame_02.png",
-      "bytes": 53043
+      "bytes": 68935
     },
     {
       "path": "animations/walk/frame_03.png",
-      "bytes": 53573
+      "bytes": 68180
     },
     {
       "path": "animations/walk/frame_04.png",
-      "bytes": 53246
+      "bytes": 68334
     },
     {
       "path": "animations/walk/frame_05.png",
-      "bytes": 52106
+      "bytes": 67943
     },
     {
       "path": "animations/walk/frame_06.png",
-      "bytes": 51796
+      "bytes": 67690
     },
     {
       "path": "animations/walk/frame_07.png",
-      "bytes": 53323
+      "bytes": 67389
     },
     {
       "path": "animations/walk/frame_08.png",
-      "bytes": 53267
+      "bytes": 68099
     },
     {
       "path": "animations/walk/frame_09.png",
-      "bytes": 53421
+      "bytes": 69027
     },
     {
       "path": "animations/walk/frame_10.png",
-      "bytes": 53791
+      "bytes": 67671
     },
     {
       "path": "animations/walk/frame_11.png",
-      "bytes": 53084
+      "bytes": 69446
     },
     {
       "path": "animations/walk/frame_12.png",
-      "bytes": 53399
+      "bytes": 68672
     },
     {
       "path": "animations/walk/frame_13.png",
-      "bytes": 55070
+      "bytes": 69199
     },
     {
       "path": "animations/walk/frame_14.png",
-      "bytes": 55333
+      "bytes": 69557
     },
     {
       "path": "animations/walk/frame_15.png",
-      "bytes": 55177
+      "bytes": 69470
     },
     {
       "path": "animations/walk/frame_16.png",
-      "bytes": 54657
+      "bytes": 69179
     },
     {
       "path": "animations/walk/frame_17.png",
-      "bytes": 55611
+      "bytes": 69717
     },
     {
       "path": "animations/walk/frame_18.png",
-      "bytes": 55739
+      "bytes": 69047
     },
     {
       "path": "animations/walk/frame_19.png",
-      "bytes": 55704
+      "bytes": 71193
     },
     {
       "path": "animations/walk/frame_20.png",
-      "bytes": 54261
+      "bytes": 69629
     },
     {
       "path": "animations/walk/frame_21.png",
-      "bytes": 54643
+      "bytes": 68312
     },
     {
       "path": "animations/walk/frame_22.png",
-      "bytes": 54873
+      "bytes": 70641
     },
     {
       "path": "animations/walk/frame_23.png",
-      "bytes": 55172
+      "bytes": 69687
     },
     {
       "path": "animations/walk/metadata.json",
-      "bytes": 805
+      "bytes": 810
     },
     {
       "path": "concept/analysis.md",
-      "bytes": 8628
+      "bytes": 7867
     },
     {
       "path": "concept/back_view/back_view.png",
-      "bytes": 242227
+      "bytes": 404673
     },
     {
       "path": "concept/character_sheet.png",
-      "bytes": 1544118
+      "bytes": 1759612
     },
     {
       "path": "concept/character_sheet.webp",
-      "bytes": 114470
+      "bytes": 130348
     },
     {
       "path": "concept/front_view/front_view.png",
-      "bytes": 246757
+      "bytes": 378685
     },
     {
       "path": "concept/main_character/main_character.png",
-      "bytes": 408622
+      "bytes": 658552
     },
     {
       "path": "concept/side_view/side_view.png",
-      "bytes": 115187
+      "bytes": 209336
     },
     {
-      "path": "exports/3d/croq_monsieur.glb",
-      "bytes": 11410932
+      "path": "exports/3d/gaufre_monsieur.glb",
+      "bytes": 13579440
     },
     {
       "path": "exports/sheets/animations_sheet.png",
-      "bytes": 1721587
+      "bytes": 1804269
     },
     {
       "path": "exports/sheets/animations_sheet.webp",
-      "bytes": 164512
+      "bytes": 180310
     },
     {
       "path": "exports/sheets/expressions_sheet.png",
-      "bytes": 1442349
+      "bytes": 1531124
     },
     {
       "path": "exports/sheets/expressions_sheet.webp",
-      "bytes": 126306
+      "bytes": 137740
     },
     {
       "path": "exports/sheets/poses_sheet.png",
-      "bytes": 1880253
+      "bytes": 2019067
     },
     {
       "path": "exports/sheets/poses_sheet.webp",
-      "bytes": 124418
+      "bytes": 139918
     },
     {
       "path": "exports/spritesheets/blink.json",
@@ -3450,11 +3450,11 @@
     },
     {
       "path": "exports/spritesheets/blink.png",
-      "bytes": 243847
+      "bytes": 276773
     },
     {
       "path": "exports/spritesheets/blink.webp",
-      "bytes": 176288
+      "bytes": 211516
     },
     {
       "path": "exports/spritesheets/celebrate.json",
@@ -3462,11 +3462,11 @@
     },
     {
       "path": "exports/spritesheets/celebrate.png",
-      "bytes": 716511
+      "bytes": 804325
     },
     {
       "path": "exports/spritesheets/celebrate.webp",
-      "bytes": 610232
+      "bytes": 671212
     },
     {
       "path": "exports/spritesheets/dance.json",
@@ -3474,11 +3474,11 @@
     },
     {
       "path": "exports/spritesheets/dance.png",
-      "bytes": 774034
+      "bytes": 879743
     },
     {
       "path": "exports/spritesheets/dance.webp",
-      "bytes": 645356
+      "bytes": 707950
     },
     {
       "path": "exports/spritesheets/idle.json",
@@ -3486,11 +3486,11 @@
     },
     {
       "path": "exports/spritesheets/idle.png",
-      "bytes": 676223
+      "bytes": 765533
     },
     {
       "path": "exports/spritesheets/idle.webp",
-      "bytes": 465934
+      "bytes": 560928
     },
     {
       "path": "exports/spritesheets/jump.json",
@@ -3498,11 +3498,11 @@
     },
     {
       "path": "exports/spritesheets/jump.png",
-      "bytes": 466108
+      "bytes": 522744
     },
     {
       "path": "exports/spritesheets/jump.webp",
-      "bytes": 357588
+      "bytes": 410576
     },
     {
       "path": "exports/spritesheets/run.json",
@@ -3510,11 +3510,11 @@
     },
     {
       "path": "exports/spritesheets/run.png",
-      "bytes": 332164
+      "bytes": 371684
     },
     {
       "path": "exports/spritesheets/run.webp",
-      "bytes": 248670
+      "bytes": 288018
     },
     {
       "path": "exports/spritesheets/sad.json",
@@ -3522,11 +3522,11 @@
     },
     {
       "path": "exports/spritesheets/sad.png",
-      "bytes": 485046
+      "bytes": 551224
     },
     {
       "path": "exports/spritesheets/sad.webp",
-      "bytes": 330348
+      "bytes": 399474
     },
     {
       "path": "exports/spritesheets/surprised.json",
@@ -3534,11 +3534,11 @@
     },
     {
       "path": "exports/spritesheets/surprised.png",
-      "bytes": 367171
+      "bytes": 424646
     },
     {
       "path": "exports/spritesheets/surprised.webp",
-      "bytes": 268628
+      "bytes": 310636
     },
     {
       "path": "exports/spritesheets/walk.json",
@@ -3546,155 +3546,155 @@
     },
     {
       "path": "exports/spritesheets/walk.png",
-      "bytes": 493983
+      "bytes": 563503
     },
     {
       "path": "exports/spritesheets/walk.webp",
-      "bytes": 344856
+      "bytes": 401768
     },
     {
-      "path": "exports/svg/badge_croq.svg",
-      "bytes": 20980
+      "path": "exports/svg/badge_gaufre.svg",
+      "bytes": 17939
     },
     {
       "path": "exports/svg/logo_horizontal.svg",
-      "bytes": 42725
+      "bytes": 47025
     },
     {
       "path": "exports/svg/mascot_flat.svg",
-      "bytes": 9715
+      "bytes": 7572
     },
     {
       "path": "exports/svg/mascot_icon.svg",
-      "bytes": 5298
+      "bytes": 5183
     },
     {
       "path": "exports/svg/palette.svg",
-      "bytes": 200870
+      "bytes": 218435
     },
     {
       "path": "exports/svg/pattern_gaufrier.svg",
-      "bytes": 2176
+      "bytes": 2354
     },
     {
       "path": "exports/web/concept/back_view_512.webp",
-      "bytes": 35102
+      "bytes": 43368
     },
     {
       "path": "exports/web/concept/back_view_640.png",
-      "bytes": 86330
+      "bytes": 122641
     },
     {
       "path": "exports/web/concept/back_view_640.webp",
-      "bytes": 48884
+      "bytes": 64242
     },
     {
       "path": "exports/web/concept/front_view_512.webp",
-      "bytes": 40064
+      "bytes": 48236
     },
     {
       "path": "exports/web/concept/front_view_640.png",
-      "bytes": 90995
+      "bytes": 120322
     },
     {
       "path": "exports/web/concept/front_view_640.webp",
-      "bytes": 58118
+      "bytes": 72524
     },
     {
       "path": "exports/web/concept/main_character_1024.png",
-      "bytes": 201286
+      "bytes": 291484
     },
     {
       "path": "exports/web/concept/main_character_1024.webp",
-      "bytes": 120726
+      "bytes": 160462
     },
     {
       "path": "exports/web/concept/main_character_512.webp",
-      "bytes": 46964
+      "bytes": 54530
     },
     {
       "path": "exports/web/concept/side_view_512.webp",
-      "bytes": 26016
+      "bytes": 30696
     },
     {
       "path": "exports/web/concept/side_view_640.png",
-      "bytes": 42816
+      "bytes": 66973
     },
     {
       "path": "exports/web/concept/side_view_640.webp",
-      "bytes": 38168
+      "bytes": 46752
     },
     {
       "path": "exports/web/expressions/angry.png",
-      "bytes": 64998
+      "bytes": 78653
     },
     {
       "path": "exports/web/expressions/angry.webp",
-      "bytes": 47512
+      "bytes": 54978
     },
     {
       "path": "exports/web/expressions/happy.png",
-      "bytes": 62568
+      "bytes": 78083
     },
     {
       "path": "exports/web/expressions/happy.webp",
-      "bytes": 40824
+      "bytes": 49034
     },
     {
       "path": "exports/web/expressions/in_love.png",
-      "bytes": 63928
+      "bytes": 79453
     },
     {
       "path": "exports/web/expressions/in_love.webp",
-      "bytes": 46792
+      "bytes": 54544
     },
     {
       "path": "exports/web/expressions/mischievous.png",
-      "bytes": 62619
+      "bytes": 78427
     },
     {
       "path": "exports/web/expressions/mischievous.webp",
-      "bytes": 40448
+      "bytes": 48988
     },
     {
       "path": "exports/web/expressions/proud.png",
-      "bytes": 65774
+      "bytes": 80526
     },
     {
       "path": "exports/web/expressions/proud.webp",
-      "bytes": 45794
+      "bytes": 53956
     },
     {
       "path": "exports/web/expressions/sad.png",
-      "bytes": 62816
+      "bytes": 77669
     },
     {
       "path": "exports/web/expressions/sad.webp",
-      "bytes": 41176
+      "bytes": 49110
     },
     {
       "path": "exports/web/expressions/surprised.png",
-      "bytes": 63134
+      "bytes": 77460
     },
     {
       "path": "exports/web/expressions/surprised.webp",
-      "bytes": 43176
+      "bytes": 50874
     },
     {
       "path": "exports/web/expressions/tired.png",
-      "bytes": 65931
+      "bytes": 81958
     },
     {
       "path": "exports/web/expressions/tired.webp",
-      "bytes": 45110
+      "bytes": 52882
     },
     {
       "path": "exports/web/expressions/very_enthusiastic.png",
-      "bytes": 65741
+      "bytes": 81014
     },
     {
       "path": "exports/web/expressions/very_enthusiastic.webp",
-      "bytes": 51626
+      "bytes": 58606
     },
     {
       "path": "exports/web/fonts/fredoka-latin-500-normal.woff2",
@@ -3722,151 +3722,151 @@
     },
     {
       "path": "exports/web/index.html",
-      "bytes": 13996
+      "bytes": 14057
     },
     {
       "path": "exports/web/poses/dancing.png",
-      "bytes": 61119
+      "bytes": 74463
     },
     {
       "path": "exports/web/poses/dancing.webp",
-      "bytes": 47840
+      "bytes": 53202
     },
     {
       "path": "exports/web/poses/eating.png",
-      "bytes": 60704
+      "bytes": 72916
     },
     {
       "path": "exports/web/poses/eating.webp",
-      "bytes": 42788
+      "bytes": 49332
     },
     {
       "path": "exports/web/poses/jumping.png",
-      "bytes": 62230
+      "bytes": 75766
     },
     {
       "path": "exports/web/poses/jumping.webp",
-      "bytes": 45490
+      "bytes": 48874
     },
     {
       "path": "exports/web/poses/neutral.png",
-      "bytes": 58448
+      "bytes": 72573
     },
     {
       "path": "exports/web/poses/neutral.webp",
-      "bytes": 38168
+      "bytes": 46120
     },
     {
       "path": "exports/web/poses/presenting.png",
-      "bytes": 59071
+      "bytes": 70198
     },
     {
       "path": "exports/web/poses/presenting.webp",
-      "bytes": 45102
+      "bytes": 50206
     },
     {
       "path": "exports/web/poses/running.png",
-      "bytes": 61019
+      "bytes": 73792
     },
     {
       "path": "exports/web/poses/running.webp",
-      "bytes": 40872
+      "bytes": 46794
     },
     {
       "path": "exports/web/poses/sleeping.png",
-      "bytes": 65590
+      "bytes": 76590
     },
     {
       "path": "exports/web/poses/sleeping.webp",
-      "bytes": 43896
+      "bytes": 52312
     },
     {
       "path": "exports/web/poses/thumbs_up.png",
-      "bytes": 61339
+      "bytes": 75701
     },
     {
       "path": "exports/web/poses/thumbs_up.webp",
-      "bytes": 45334
+      "bytes": 52594
     },
     {
       "path": "exports/web/viewer.css",
-      "bytes": 25317
+      "bytes": 25328
     },
     {
       "path": "exports/web/viewer.js",
-      "bytes": 610684
+      "bytes": 610692
     },
     {
       "path": "expressions/angry.png",
-      "bytes": 187263
+      "bytes": 271387
     },
     {
       "path": "expressions/happy.png",
-      "bytes": 180323
+      "bytes": 276319
     },
     {
       "path": "expressions/in_love.png",
-      "bytes": 184213
+      "bytes": 282613
     },
     {
       "path": "expressions/mischievous.png",
-      "bytes": 185828
+      "bytes": 280970
     },
     {
       "path": "expressions/proud.png",
-      "bytes": 187244
+      "bytes": 277568
     },
     {
       "path": "expressions/sad.png",
-      "bytes": 184172
+      "bytes": 268400
     },
     {
       "path": "expressions/surprised.png",
-      "bytes": 183800
+      "bytes": 272638
     },
     {
       "path": "expressions/tired.png",
-      "bytes": 190936
+      "bytes": 284569
     },
     {
       "path": "expressions/very_enthusiastic.png",
-      "bytes": 187734
+      "bytes": 274237
     },
     {
       "path": "poses/dancing.png",
-      "bytes": 173437
+      "bytes": 250487
     },
     {
       "path": "poses/eating.png",
-      "bytes": 176558
+      "bytes": 253642
     },
     {
       "path": "poses/jumping.png",
-      "bytes": 176203
+      "bytes": 260521
     },
     {
       "path": "poses/neutral.png",
-      "bytes": 169632
+      "bytes": 255059
     },
     {
       "path": "poses/presenting.png",
-      "bytes": 165231
+      "bytes": 226616
     },
     {
       "path": "poses/running.png",
-      "bytes": 175051
+      "bytes": 250225
     },
     {
       "path": "poses/sleeping.png",
-      "bytes": 181363
+      "bytes": 256211
     },
     {
       "path": "poses/thumbs_up.png",
-      "bytes": 177554
+      "bytes": 253711
     },
     {
       "path": "README.md",
-      "bytes": 12356
+      "bytes": 12616
     }
   ]
 }

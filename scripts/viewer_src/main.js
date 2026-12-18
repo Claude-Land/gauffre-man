@@ -22,13 +22,13 @@ const POSES = [
   { id: 'dancing', label: 'En train de danser', note: 'Déhanché, bras en mouvement et notes de musique.' },
   { id: 'thumbs_up', label: 'Pouce levé', note: 'Clin d’œil, pouce levé et étincelles.' },
   { id: 'sleeping', label: 'En train de dormir', note: 'Appuyé contre un coussin, bulle de sommeil et Zzz.' },
-  { id: 'presenting', label: 'Présente un croque-monsieur', note: 'Plateau de service avec mini-croque, vapeur et drapeau.' },
-  { id: 'eating', label: 'En train de manger', note: 'Mini-croque entamé, fil de fromage et miettes.' },
+  { id: 'presenting', label: 'Présente une gaufre', note: 'Plateau de service avec mini-gaufre, vapeur et drapeau.' },
+  { id: 'eating', label: 'En train de manger', note: 'Mini-gaufre entamée, fil de fromage et miettes.' },
 ];
 
 const ANIMS = [
   { id: 'idle', label: 'Respiration', frames: 32, fps: 16, durationMs: 2000, note: 'Respiration douce, léger balancement, clignement naturel.' },
-  { id: 'walk', label: 'Marche', frames: 24, fps: 16, durationMs: 1500, note: 'Marche en 3/4 : pas alternés et rebond du pain.' },
+  { id: 'walk', label: 'Marche', frames: 24, fps: 16, durationMs: 1500, note: 'Marche en 3/4 : pas alternés et rebond de la gaufre.' },
   { id: 'run', label: 'Course', frames: 16, fps: 16, durationMs: 1000, note: 'Foulée ample, lignes de vitesse et poussière.' },
   { id: 'jump', label: 'Saut', frames: 24, fps: 16, durationMs: 1500, note: 'Squash, impulsion, suspension et atterrissage amorti.' },
   { id: 'dance', label: 'Danse', frames: 32, fps: 16, durationMs: 2000, note: 'Déhanché, bras alternés, notes de musique.' },
@@ -41,7 +41,7 @@ const ANIMS = [
 const SVGS = [
   { file: 'mascot_flat.svg', name: 'Mascotte plate', note: 'Illustration vectorielle complète' },
   { file: 'mascot_icon.svg', name: 'Icône', note: 'Icône d’application 512 px' },
-  { file: 'badge_croq.svg', name: 'Badge rond', note: 'Sceau “CROQ”' },
+  { file: 'badge_gaufre.svg', name: 'Badge rond', note: 'Sceau “GAUFRE”' },
   { file: 'logo_horizontal.svg', name: 'Logo horizontal', note: 'Marque + signature' },
   { file: 'palette.svg', name: 'Palette', note: '8 couleurs de la mascotte' },
   { file: 'pattern_gaufrier.svg', name: 'Motif gaufrier', note: 'Répétition sans couture' },
@@ -221,14 +221,14 @@ function setup3D() {
   let settleUntil = 0;
   let prev = null;
 
-  // Le GLB de 10,9 Mo n’est chargé qu’à l’approche de la section (ou sur clic).
+  // Le GLB n’est chargé qu’à l’approche de la section (ou sur clic).
   function start() {
     if (started) return;
     started = true;
     if (poster) poster.hidden = true;
     if (loadBtn) loadBtn.hidden = true;
     status.style.display = 'flex';
-    status.textContent = 'Chargement du modèle 3D (croq_monsieur.glb)…';
+    status.textContent = 'Chargement du modèle 3D (gaufre_monsieur.glb)…';
     try {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) {
@@ -345,7 +345,7 @@ function setup3D() {
 
     const loader = new GLTFLoader();
     loader.load(
-      '../3d/croq_monsieur.glb',
+      '../3d/gaufre_monsieur.glb',
       (gltf) => {
         model = gltf.scene;
         scene.add(model);
@@ -360,7 +360,7 @@ function setup3D() {
         buildClipButtons(names);
         status.style.display = 'none';
         selectClip(actions.idle ? 'idle' : names[0]);
-        dl.innerHTML = `<a class="btn small" href="../3d/croq_monsieur.glb" download>Télécharger le GLB</a>`;
+        dl.innerHTML = `<a class="btn small" href="../3d/gaufre_monsieur.glb" download>Télécharger le GLB</a>`;
         needsRender = true;
         window.__CROQ3D = { ready: true, clips: names, model };
       },

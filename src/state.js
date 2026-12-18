@@ -29,7 +29,7 @@ export const POSES_META = [
   { id: 'dancing', label: 'En train de danser' },
   { id: 'thumbs_up', label: 'Pouce levé' },
   { id: 'sleeping', label: 'En train de dormir' },
-  { id: 'presenting', label: 'Présente un croque-monsieur' },
+  { id: 'presenting', label: 'Présente une gaufre' },
   { id: 'eating', label: 'En train de manger' },
 ];
 
@@ -225,7 +225,7 @@ export function createState(C) {
     const elbow = rig[`elbow${side}`];
     const hand = rig[`hand${side}`];
     arm.rotation.set(c.x, c.y, c.z);
-    arm.position.set((side === 'L' ? -1 : 1) * 0.572, -0.075, 0.01);
+    arm.position.set((side === 'L' ? -1 : 1) * 0.655, -0.075, 0.01);
     elbow.rotation.set(c.elbowX, c.elbowY, c.elbowZ);
     hand.rotation.set(c.handX, c.handY, c.handZ);
     hands[side].setMode(c.mode || 'open');

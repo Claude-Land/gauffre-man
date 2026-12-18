@@ -1,10 +1,10 @@
-/* Croq’ Monsieur — présentation mobile (diaporama autonome, lecture automatique) */
+/* Gaufre Monsieur — présentation mobile (diaporama autonome, lecture automatique) */
 (() => {
   'use strict';
 
   const ANIMS = [
     { id: 'idle', name: 'Respiration', frames: 32, fps: 16, dur: 2000, cols: 8, desc: 'Respiration douce, léger balancement, clignement naturel et étincelles discrètes.' },
-    { id: 'walk', name: 'Marche', frames: 24, fps: 16, dur: 1500, cols: 8, desc: 'Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.' },
+    { id: 'walk', name: 'Marche', frames: 24, fps: 16, dur: 1500, cols: 8, desc: 'Marche en 3/4 : pas alternés, rebond de la gaufre et balancement des bras.' },
     { id: 'run', name: 'Course', frames: 16, fps: 16, dur: 1000, cols: 8, desc: 'Course énergique avec foulée ample, lignes de vitesse et poussière.' },
     { id: 'jump', name: 'Saut', frames: 24, fps: 16, dur: 1500, cols: 8, desc: 'Squash d’appel, impulsion, suspension jambes repliées puis atterrissage amorti.' },
     { id: 'dance', name: 'Danse', frames: 32, fps: 16, dur: 2000, cols: 8, desc: 'Danse joyeuse : déhanché, bras alternés, notes de musique et étincelles.' },

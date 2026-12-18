@@ -31,7 +31,7 @@ const required = [
   'mascot/exports/web/viewer.css',
   'mascot/exports/web/viewer.js',
   'mascot/exports/manifest.json',
-  'mascot/exports/3d/croq_monsieur.glb',
+  'mascot/exports/3d/gaufre_monsieur.glb',
   'mascot/README.md',
   'mascot/concept/analysis.md',
   'mascot/concept/character_sheet.png',
@@ -107,6 +107,8 @@ ok(viewerCss.includes('[data-reveal]'), 'showroom must keep scroll reveal styles
 ok(viewerJs.includes('__CROQ3D_START') && viewerJs.includes('IntersectionObserver'), 'showroom must lazy-load the 3D viewer');
 ok(viewerJs.includes('data-reveal'), 'showroom must reveal generated cards on scroll');
 ok(viewerJs.length > 100000, 'viewer bundle looks too small');
+ok(/Gaufre Monsieur/.test(presHtml) && !/Croq/i.test(presHtml), 'presentation must use the Gaufre Monsieur name');
+ok(/Gaufre Monsieur/.test(viewerHtml) && !/Croq/i.test(viewerHtml), 'showroom must use the Gaufre Monsieur name');
 
 // 7) Manifest and asset inventory
 const manifest = JSON.parse(read(P('mascot/exports/manifest.json')));

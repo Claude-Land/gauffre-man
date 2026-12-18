@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { getBreadContour } from './bread.js';
+import { getBreadContour, WAFFLE_GRID } from './bread.js';
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -20,392 +20,458 @@ function makeCanvas(w, h) {
 }
 
 function canvasTexture(canvas, { srgb = true, repeat = false, anisotropy = 8 } = {}) {
-  const t = new THREE.CanvasTexture(canvas);
-  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = anisotropy;
-  if (repeat) {
-    t.wrapS = THREE.RepeatWrapping;
-    t.wrapT = THREE.RepeatWrapping;
-  }
-  t.needsUpdate = true;
-  return t;
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.wrapS = tex.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
+  tex.anisotropy = anisotropy;
+  tex.needsUpdate = true;
+  return tex;
 }
 
 function hexToRgb(hex) {
   const h = hex.replace('#', '');
-  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
 
-function addNoise(ctx, w, h, rnd, alpha = 16, size = 128) {
-  const n = makeCanvas(size, size);
-  const nctx = n.getContext('2d');
-  const img = nctx.createImageData(size, size);
-  for (let i = 0; i < size * size; i++) {
-    const v = 90 + Math.floor(rnd() * 90);
-    img.data[i * 4] = v;
-    img.data[i * 4 + 1] = v;
-    img.data[i * 4 + 2] = v;
-    img.data[i * 4 + 3] = alpha;
+function addNoise(ctx, w, h, rnd, amp = 20, alpha = 128) {
+  const img = ctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (rnd() - 0.5) * amp * 2;
+    d[i] = Math.max(0, Math.min(255, d[i] + n));
+    d[i + 1] = Math.max(0, Math.min(255, d[i + 1] + n));
+    d[i + 2] = Math.max(0, Math.min(255, d[i + 2] + n));
   }
-  nctx.putImageData(img, 0, 0);
-  ctx.save();
-  ctx.globalCompositeOperation = 'overlay';
-  ctx.imageSmoothingEnabled = true;
-  ctx.drawImage(n, 0, 0, w, h);
-  ctx.restore();
+  ctx.putImageData(img, 0, 0);
 }
 
-function blob(ctx, x, y, r, color, alpha, blur = 0) {
+function blob(ctx, x, y, r, color, alpha = 0.5, blur = 0) {
   ctx.save();
-  if (blur) ctx.filter = `blur(${blur}px)`;
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  const [R, G, B] = color.startsWith('#') ? hexToRgb(color) : color.match(/\d+/g).slice(0, 3).map(Number);
-  g.addColorStop(0, `rgba(${R},${G},${B},${alpha})`);
-  g.addColorStop(0.62, `rgba(${R},${G},${B},${alpha * 0.72})`);
-  g.addColorStop(1, `rgba(${R},${G},${B},0)`);
-  ctx.fillStyle = g;
+  if (blur > 0) ctx.filter = `blur(${blur}px)`;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
 }
 
+function roundRect(ctx, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+
 /* ------------------------------------------------------------------ */
-/* Bread slice face texture (toasted crumb + shallow waffle-iron grid) */
+/* Waffle face texture : golden crust, 4 × 4 deep pockets              */
 /* ------------------------------------------------------------------ */
-function makeBreadFace() {
+function getGridPx(P) {
+  const p0 = P(WAFFLE_GRID.xMin, WAFFLE_GRID.yMin);
+  const p1 = P(WAFFLE_GRID.xMax, WAFFLE_GRID.yMax);
+  const xL = WAFFLE_GRID.xLines.map((x) => P(x, 0)[0]);
+  const yL = WAFFLE_GRID.yLines.map((y) => P(0, y)[1]).sort((a, b) => a - b);
+  return { x0: p0[0], x1: p1[0], y0: Math.min(p0[1], p1[1]), y1: Math.max(p0[1], p1[1]), xL, yL };
+}
+
+function makeWaffleFace() {
   const contour = getBreadContour(280);
   const b = contour.bounds;
   const W = 1024;
   const H = 1024;
   const c = makeCanvas(W, H);
   const ctx = c.getContext('2d');
-  const rnd = mulberry32(4177);
-  const P = (x, y) => [
-    ((x - b.xMin) / (b.xMax - b.xMin)) * W,
-    (1 - (y - b.yMin) / (b.yMax - b.yMin)) * H,
-  ];
-  const silhouette = () => {
-    const p = new Path2D();
-    contour.pts.forEach((pt, i) => {
-      const [cx, cy] = P(pt.x, pt.y);
-      if (i === 0) p.moveTo(cx, cy);
-      else p.lineTo(cx, cy);
-    });
-    p.closePath();
-    return p;
-  };
-  const sil = silhouette();
+  const rnd = mulberry32(9173);
+  const sx = (W * 0.84) / (b.xMax - b.xMin);
+  const sy = (H * 0.84) / (b.yMax - b.yMin);
+  const cx = W / 2;
+  const cy = H / 2;
+  const mx = (b.xMin + b.xMax) / 2;
+  const my = (b.yMin + b.yMax) / 2;
+  const P = (x, y) => [cx + (x - mx) * sx, cy - (y - my) * sy];
 
-  // 1. Base toast gradient (outside silhouette = crust colour)
-  ctx.fillStyle = '#a85a22';
+  const sil = new Path2D();
+  contour.pts.forEach((pt, i) => {
+    const [x, y] = P(pt.x, pt.y);
+    if (i === 0) sil.moveTo(x, y);
+    else sil.lineTo(x, y);
+  });
+  sil.closePath();
+
+  // Side/crust colour outside the silhouette (seen on the bevel edge)
+  ctx.fillStyle = '#8b3f14';
   ctx.fillRect(0, 0, W, H);
+
   ctx.save();
   ctx.clip(sil);
 
-  const g = ctx.createRadialGradient(W * 0.5, H * 0.44, W * 0.04, W * 0.5, H * 0.52, W * 0.66);
-  g.addColorStop(0.0, '#f1b960');
-  g.addColorStop(0.32, '#e7a248');
-  g.addColorStop(0.62, '#d98c38');
-  g.addColorStop(0.85, '#c5742b');
-  g.addColorStop(1.0, '#ad5e24');
-  ctx.fillStyle = g;
+  // Golden waffle base
+  const base = ctx.createRadialGradient(W * 0.5, H * 0.44, 30, W * 0.5, H * 0.5, W * 0.68);
+  base.addColorStop(0.0, '#ffcc70');
+  base.addColorStop(0.35, '#f0a83e');
+  base.addColorStop(0.72, '#dd892a');
+  base.addColorStop(1.0, '#c76d1f');
+  ctx.fillStyle = base;
   ctx.fillRect(0, 0, W, H);
 
-  // 2. Warm toasted clouds (soft irregular browning)
-  const clouds = ['#9b4818', '#ac5620', '#873a13', '#ffd892', '#f4b75e', '#a85320', '#bd6726'];
-  for (let i = 0; i < 58; i++) {
-    const x = (0.03 + 0.94 * rnd()) * W;
-    const y = (0.03 + 0.94 * rnd()) * H;
-    const r = 32 + rnd() * 98;
-    blob(ctx, x, y, r, clouds[Math.floor(rnd() * clouds.length)], 0.17 + rnd() * 0.24, 15 + rnd() * 16);
-  }
-  // extra browning around the crown lobes and lower corners
-  blob(ctx, W * 0.19, H * 0.16, 180, '#9c4918', 0.42, 28);
-  blob(ctx, W * 0.81, H * 0.16, 180, '#9e4b19', 0.4, 28);
-  blob(ctx, W * 0.12, H * 0.83, 160, '#994515', 0.4, 26);
-  blob(ctx, W * 0.88, H * 0.83, 160, '#994515', 0.4, 26);
-  // butter-golden centre glow
-  blob(ctx, W * 0.5, H * 0.5, 330, '#ffdc95', 0.18, 40);
-  blob(ctx, W * 0.47, H * 0.39, 165, '#ffe2a0', 0.12, 34);
-
-  // 3. Shallow waffle-iron grid (square cells, low contrast)
-  const linesX = [-0.44, -0.22, 0, 0.22, 0.44];
-  const linesY = [-0.47, -0.235, 0, 0.235, 0.47];
-  const drawLine = (x1, y1, x2, y2) => {
-    const a = P(x1, y1);
-    const bpt = P(x2, y2);
-    ctx.beginPath();
-    ctx.moveTo(a[0], a[1]);
-    ctx.lineTo(bpt[0], bpt[1]);
-    ctx.stroke();
-  };
-  ctx.lineCap = 'round';
-  const gridLines = [];
-  for (const x of linesX) gridLines.push([x, -0.47, x, 0.47]);
-  for (const y of linesY) gridLines.push([-0.44, y, 0.44, y]);
-
-  // Wide, very soft pressed halo
+  // Toasted mottling
   ctx.save();
-  ctx.filter = 'blur(8px)';
-  ctx.strokeStyle = 'rgba(104, 52, 19, 0.25)';
-  ctx.lineWidth = 32;
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.restore();
-  // Slightly lighter pressed shoulder (edge catches the light)
-  ctx.save();
-  ctx.filter = 'blur(2.2px)';
-  ctx.strokeStyle = 'rgba(255, 222, 156, 0.27)';
-  ctx.lineWidth = 8;
-  ctx.translate(3.5, 4.5);
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.restore();
-  // Shallow baked groove (soft, wide, low contrast)
-  ctx.save();
-  ctx.filter = 'blur(2.2px)';
-  ctx.strokeStyle = 'rgba(100, 50, 20, 0.3)';
-  ctx.lineWidth = 13;
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.restore();
-  // Faint centre of the groove
-  ctx.save();
-  ctx.filter = 'blur(0.9px)';
-  ctx.strokeStyle = 'rgba(84, 40, 16, 0.16)';
-  ctx.lineWidth = 4.2;
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.restore();
-
-  // Slight toasted tint inside each cell to make the grid feel pressed, not drawn
-  for (let ix = 0; ix < 4; ix++) {
-    for (let iy = 0; iy < 4; iy++) {
-      const cx = (linesX[ix] + linesX[ix + 1]) / 2;
-      const cy = (linesY[iy] + linesY[iy + 1]) / 2;
-      const [px, py] = P(cx, cy);
-      blob(ctx, px, py, 64, iy < 2 ? '#ffdfa0' : '#ffd189', 0.09, 22);
-    }
-  }
-
-  // 4. Crumb pores / toast blisters
-  for (let i = 0; i < 1080; i++) {
+  ctx.filter = 'blur(18px)';
+  for (let i = 0; i < 26; i++) {
     const x = rnd() * W;
     const y = rnd() * H;
-    const r = (i < 320 ? 0.6 + rnd() * 1.3 : 1.0 + rnd() * rnd() * 5.6);
-    const dark = rnd() < 0.64;
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rnd() * Math.PI);
-    ctx.scale(1, 0.5 + rnd() * 0.65);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r, r, 0, 0, Math.PI * 2);
-    if (dark) {
-      ctx.fillStyle = `rgba(78, 35, 12, ${0.09 + rnd() * 0.22})`;
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(0.8, -0.8, r * 0.72, r * 0.55, 0, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 222, 158, ${0.06 + rnd() * 0.13})`;
-      ctx.fill();
-    } else {
-      ctx.fillStyle = `rgba(255, 230, 174, ${0.06 + rnd() * 0.16})`;
-      ctx.fill();
-    }
-    ctx.restore();
+    const r = 35 + rnd() * 90;
+    blob(ctx, x, y, r, rnd() < 0.5 ? '#a94f18' : '#ffe0a0', 0.16 + rnd() * 0.12, 0);
   }
-  // larger irregular air pockets
-  for (let i = 0; i < 26; i++) {
-    const x = (0.1 + rnd() * 0.8) * W;
-    const y = (0.1 + rnd() * 0.8) * H;
+  ctx.restore();
+
+  const g = getGridPx(P);
+  const colW = (g.x1 - g.x0) / WAFFLE_GRID.cols;
+  const rowH = (g.y1 - g.y0) / WAFFLE_GRID.rows;
+  const pocketInset = Math.min(colW, rowH) * 0.118;
+  const pocketR = Math.min(colW, rowH) * 0.16;
+
+  // 4 × 4 recessed pockets
+  for (let iy = 0; iy < WAFFLE_GRID.rows; iy++) {
+    for (let ix = 0; ix < WAFFLE_GRID.cols; ix++) {
+      const px = g.xL[ix] + pocketInset;
+      const py = g.yL[iy] + pocketInset;
+      const pw = g.xL[ix + 1] - g.xL[ix] - pocketInset * 2;
+      const ph = g.yL[iy + 1] - g.yL[iy] - pocketInset * 2;
+
+      ctx.save();
+      roundRect(ctx, px, py, pw, ph, pocketR);
+      ctx.shadowColor = 'rgba(57, 22, 4, 0.5)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 6;
+      const pg = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      pg.addColorStop(0.0, '#6f2e0c');
+      pg.addColorStop(0.28, '#8a3b11');
+      pg.addColorStop(0.62, '#a85217');
+      pg.addColorStop(0.86, '#c16a1f');
+      pg.addColorStop(1.0, '#d17c28');
+      ctx.fillStyle = pg;
+      ctx.fill();
+      ctx.restore();
+
+      // Inner shading : deep top-left, light bottom-right catch
+      ctx.save();
+      roundRect(ctx, px, py, pw, ph, pocketR);
+      ctx.clip();
+      const shade = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      shade.addColorStop(0.0, 'rgba(47, 17, 3, 0.72)');
+      shade.addColorStop(0.35, 'rgba(69, 27, 5, 0.3)');
+      shade.addColorStop(0.62, 'rgba(255, 196, 104, 0.04)');
+      shade.addColorStop(0.86, 'rgba(255, 210, 130, 0.3)');
+      shade.addColorStop(1.0, 'rgba(255, 226, 160, 0.36)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Soft inner glow near the bottom edge
+      const glow = ctx.createRadialGradient(px + pw * 0.72, py + ph * 0.82, 4, px + pw * 0.72, py + ph * 0.82, pw * 0.55);
+      glow.addColorStop(0, 'rgba(255, 205, 120, 0.25)');
+      glow.addColorStop(1, 'rgba(255, 205, 120, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(px, py, pw, ph);
+
+      // Blisters and pores inside the pocket
+      for (let k = 0; k < 18; k++) {
+        const bx = px + rnd() * pw;
+        const by = py + rnd() * ph;
+        const r = 1.2 + rnd() * rnd() * 5.2;
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.rotate(rnd() * Math.PI);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r, r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fillStyle = rnd() < 0.7 ? `rgba(48, 18, 4, ${0.14 + rnd() * 0.26})` : `rgba(255, 214, 140, ${0.12 + rnd() * 0.22})`;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Crisp rim highlight (bottom-right) and dark rim (top-left)
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      roundRect(ctx, px, py, pw, ph, pocketR);
+      ctx.strokeStyle = 'rgba(65, 24, 4, 0.55)';
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(px + pocketR, py + ph - 3);
+      ctx.lineTo(px + pw - pocketR, py + ph - 3);
+      ctx.quadraticCurveTo(px + pw - 3, py + ph - 3, px + pw - 3, py + ph - pocketR);
+      ctx.strokeStyle = 'rgba(255, 218, 142, 0.5)';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // Raised golden grid ridges
+  const drawRidge = (x1, y1, x2, y2, w) => {
     ctx.save();
-    ctx.filter = 'blur(0.8px)';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    // shadow under the ridge
+    ctx.filter = 'blur(5px)';
+    ctx.strokeStyle = 'rgba(72, 30, 6, 0.42)';
+    ctx.lineWidth = w + 10;
+    ctx.beginPath();
+    ctx.moveTo(x1 + 2, y1 + 3);
+    ctx.lineTo(x2 + 2, y2 + 3);
+    ctx.stroke();
+    ctx.filter = 'none';
+    // main ridge
+    const gr = ctx.createLinearGradient(x1 - w, y1 - w, x2 + w, y2 + w);
+    gr.addColorStop(0.0, '#ffbc60');
+    gr.addColorStop(0.35, '#f3a746');
+    gr.addColorStop(0.75, '#df8c30');
+    gr.addColorStop(1.0, '#c97824');
+    ctx.strokeStyle = gr;
+    ctx.lineWidth = w;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    // hot highlight
+    ctx.strokeStyle = 'rgba(255, 224, 158, 0.62)';
+    ctx.lineWidth = Math.max(2, w * 0.22);
+    ctx.beginPath();
+    ctx.moveTo(x1 - 1, y1 - 3);
+    ctx.lineTo(x2 - 1, y2 - 3);
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const ridgeW = Math.min(colW, rowH) * 0.185;
+  // outer border ridge (wider, it is the crispy edge of the waffle)
+  drawRidge(g.x0, g.y0, g.x1, g.y0, ridgeW * 1.25);
+  drawRidge(g.x0, g.y1, g.x1, g.y1, ridgeW * 1.25);
+  drawRidge(g.x0, g.y0, g.x0, g.y1, ridgeW * 1.25);
+  drawRidge(g.x1, g.y0, g.x1, g.y1, ridgeW * 1.25);
+  // inner ridges
+  for (let i = 1; i < WAFFLE_GRID.xLines.length - 1; i++) {
+    drawRidge(g.xL[i], g.y0, g.xL[i], g.y1, ridgeW);
+  }
+  for (let i = 1; i < WAFFLE_GRID.yLines.length - 1; i++) {
+    drawRidge(g.x0, g.yL[i], g.x1, g.yL[i], ridgeW);
+  }
+
+  // Fine pores & toasted speckles on the ridges
+  for (let i = 0; i < 520; i++) {
+    const x = rnd() * W;
+    const y = rnd() * H;
+    const r = 0.8 + rnd() * rnd() * 4.2;
+    ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rnd() * Math.PI);
     ctx.beginPath();
-    ctx.ellipse(0, 0, 4 + rnd() * 7, 2.2 + rnd() * 4, 0, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(92, 46, 18, ${0.11 + rnd() * 0.12})`;
+    ctx.ellipse(0, 0, r, r * 0.6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = rnd() < 0.62 ? `rgba(74, 30, 8, ${0.08 + rnd() * 0.18})` : `rgba(255, 232, 178, ${0.1 + rnd() * 0.2})`;
     ctx.fill();
     ctx.restore();
   }
 
-  // 5. Crust rim: soft dark-golden edge following the real silhouette
-  const strokeSil = (width, style, blur, dx = 0, dy = 0) => {
+  // Crispy scalloped rim
+  const rim = (blur, color, width, off = 0) => {
     ctx.save();
-    if (blur) ctx.filter = `blur(${blur}px)`;
-    ctx.strokeStyle = style;
+    ctx.filter = blur ? `blur(${blur}px)` : 'none';
+    ctx.strokeStyle = color;
     ctx.lineWidth = width;
     ctx.lineJoin = 'round';
-    ctx.translate(dx, dy);
+    ctx.translate(off, off);
     ctx.stroke(sil);
     ctx.restore();
   };
-  strokeSil(112, 'rgba(110, 54, 18, 0.5)', 18);
-  strokeSil(64, 'rgba(130, 63, 20, 0.68)', 6);
-  strokeSil(30, 'rgba(150, 76, 25, 0.82)', 2);
-  strokeSil(8, 'rgba(182, 99, 37, 0.82)', 1);
-  // tiny baked highlights along the top inner crust
+  rim(10, 'rgba(255, 203, 112, 0.5)', 28, -5);
+  rim(6, 'rgba(132, 59, 13, 0.46)', 18, 4);
+  rim(2, 'rgba(110, 46, 10, 0.62)', 8, 0);
+  rim(0, 'rgba(255, 220, 148, 0.45)', 3, -7);
+
+  addNoise(ctx, W, H, rnd, 22, 128);
+  ctx.restore();
+
+  // Outer soft dark edge to separate from the crust wall
   ctx.save();
-  ctx.filter = 'blur(5px)';
-  ctx.strokeStyle = 'rgba(255, 212, 140, 0.26)';
-  ctx.lineWidth = 10;
-  ctx.translate(0, 14);
+  ctx.filter = 'blur(4px)';
+  ctx.strokeStyle = 'rgba(104, 44, 10, 0.72)';
+  ctx.lineWidth = 7;
+  ctx.join = 'round';
   ctx.stroke(sil);
-  ctx.restore();
-
-  // 6. Fine grain
-  addNoise(ctx, W, H, rnd, 30, 160);
-
-  // extra crusty mottles near rim
-  for (let i = 0; i < 120; i++) {
-    const p = contour.pts[Math.floor(rnd() * contour.pts.length)];
-    const [cx, cy] = P(p.x * (0.84 + rnd() * 0.12), p.y * (0.84 + rnd() * 0.12));
-    blob(ctx, cx, cy, 14 + rnd() * 32, rnd() < 0.58 ? '#964415' : '#ffd18a', 0.14 + rnd() * 0.15, 5);
-  }
-
-  ctx.restore();
-  // soft overall edge falloff
-  ctx.save();
-  ctx.filter = 'blur(10px)';
-  ctx.globalCompositeOperation = 'source-atop';
   ctx.restore();
 
   return canvasTexture(c, { srgb: true, anisotropy: 8 });
 }
 
-function makeBreadBump() {
+function makeWaffleBump() {
   const contour = getBreadContour(280);
   const b = contour.bounds;
   const W = 1024;
   const H = 1024;
   const c = makeCanvas(W, H);
   const ctx = c.getContext('2d');
-  const rnd = mulberry32(991);
-  const P = (x, y) => [
-    ((x - b.xMin) / (b.xMax - b.xMin)) * W,
-    (1 - (y - b.yMin) / (b.yMax - b.yMin)) * H,
-  ];
+  const rnd = mulberry32(3311);
+  const sx = (W * 0.84) / (b.xMax - b.xMin);
+  const sy = (H * 0.84) / (b.yMax - b.yMin);
+  const cx = W / 2;
+  const cy = H / 2;
+  const mx = (b.xMin + b.xMax) / 2;
+  const my = (b.yMin + b.yMax) / 2;
+  const P = (x, y) => [cx + (x - mx) * sx, cy - (y - my) * sy];
+
   const sil = new Path2D();
   contour.pts.forEach((pt, i) => {
-    const [cx, cy] = P(pt.x, pt.y);
-    if (i === 0) sil.moveTo(cx, cy);
-    else sil.lineTo(cx, cy);
+    const [x, y] = P(pt.x, pt.y);
+    if (i === 0) sil.moveTo(x, y);
+    else sil.lineTo(x, y);
   });
   sil.closePath();
 
-  // mid grey base with lighter raised centre
-  const g = ctx.createRadialGradient(W * 0.5, H * 0.46, 20, W * 0.5, H * 0.5, W * 0.62);
-  g.addColorStop(0, '#bdbdbd');
-  g.addColorStop(0.6, '#a2a2a2');
-  g.addColorStop(1, '#777777');
-  ctx.fillStyle = '#777';
-  ctx.fillRect(0, 0, W, H);
-  ctx.save();
-  ctx.clip(sil);
-  ctx.fillStyle = g;
+  ctx.fillStyle = '#9a9a9a';
   ctx.fillRect(0, 0, W, H);
 
-  // soft undulation
+  ctx.save();
+  ctx.clip(sil);
+
+  // Ridges level
+  ctx.fillStyle = '#d6d6d6';
+  ctx.fillRect(0, 0, W, H);
+
+  // Gentle undulation
   ctx.save();
   ctx.filter = 'blur(22px)';
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < 26; i++) {
     const x = rnd() * W;
     const y = rnd() * H;
-    const r = 40 + rnd() * 110;
+    const r = 40 + rnd() * 100;
     const v = rnd() < 0.5 ? 255 : 40;
     blob(ctx, x, y, r, `rgb(${v},${v},${v})`, 0.12 + rnd() * 0.1, 0);
   }
   ctx.restore();
 
-  // shallow waffle grid grooves (darker = pressed down)
-  const linesX = [-0.44, -0.22, 0, 0.22, 0.44];
-  const linesY = [-0.47, -0.235, 0, 0.235, 0.47];
-  const gridLines = [];
-  for (const x of linesX) gridLines.push([x, -0.47, x, 0.47]);
-  for (const y of linesY) gridLines.push([-0.44, y, 0.44, y]);
-  const drawLine = (x1, y1, x2, y2) => {
-    const a = P(x1, y1);
-    const bpt = P(x2, y2);
-    ctx.beginPath();
-    ctx.moveTo(a[0], a[1]);
-    ctx.lineTo(bpt[0], bpt[1]);
-    ctx.stroke();
-  };
-  ctx.save();
-  ctx.lineCap = 'round';
-  ctx.filter = 'blur(5px)';
-  ctx.strokeStyle = 'rgba(22,22,22,0.66)';
-  ctx.lineWidth = 28;
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.filter = 'blur(2px)';
-  ctx.strokeStyle = 'rgba(10,10,10,0.55)';
-  ctx.lineWidth = 11;
-  gridLines.forEach((l) => drawLine(...l));
-  ctx.restore();
+  const g = getGridPx(P);
+  const colW = (g.x1 - g.x0) / WAFFLE_GRID.cols;
+  const rowH = (g.y1 - g.y0) / WAFFLE_GRID.rows;
+  const pocketInset = Math.min(colW, rowH) * 0.118;
+  const pocketR = Math.min(colW, rowH) * 0.16;
 
-  // pores = pits, blisters = bumps
-  for (let i = 0; i < 820; i++) {
+  for (let iy = 0; iy < WAFFLE_GRID.rows; iy++) {
+    for (let ix = 0; ix < WAFFLE_GRID.cols; ix++) {
+      const px = g.xL[ix] + pocketInset;
+      const py = g.yL[iy] + pocketInset;
+      const pw = g.xL[ix + 1] - g.xL[ix] - pocketInset * 2;
+      const ph = g.yL[iy + 1] - g.yL[iy] - pocketInset * 2;
+      ctx.save();
+      roundRect(ctx, px, py, pw, ph, pocketR);
+      ctx.shadowColor = '#000';
+      ctx.shadowBlur = 14;
+      ctx.filter = 'blur(2px)';
+      const pg = ctx.createLinearGradient(px, py, px + pw, py + ph);
+      pg.addColorStop(0.0, '#181818');
+      pg.addColorStop(0.3, '#343434');
+      pg.addColorStop(0.7, '#5c5c5c');
+      pg.addColorStop(1.0, '#7c7c7c');
+      ctx.fillStyle = pg;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Ridges high
+  const drawHi = (x1, y1, x2, y2, w) => {
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = '#f2f2f2';
+    ctx.lineWidth = w;
+    ctx.filter = 'blur(2px)';
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  };
+  const ridgeW = Math.min(colW, rowH) * 0.185;
+  drawHi(g.x0, g.y0, g.x1, g.y0, ridgeW * 1.25);
+  drawHi(g.x0, g.y1, g.x1, g.y1, ridgeW * 1.25);
+  drawHi(g.x0, g.y0, g.x0, g.y1, ridgeW * 1.25);
+  drawHi(g.x1, g.y0, g.x1, g.y1, ridgeW * 1.25);
+  for (let i = 1; i < WAFFLE_GRID.xLines.length - 1; i++) drawHi(g.xL[i], g.y0, g.xL[i], g.y1, ridgeW);
+  for (let i = 1; i < WAFFLE_GRID.yLines.length - 1; i++) drawHi(g.x0, g.yL[i], g.x1, g.yL[i], ridgeW);
+
+  // Pores
+  for (let i = 0; i < 900; i++) {
     const x = rnd() * W;
     const y = rnd() * H;
-    const r = 1 + rnd() * rnd() * 6.4;
+    const r = 1 + rnd() * rnd() * 5.4;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rnd() * Math.PI);
     ctx.beginPath();
     ctx.ellipse(0, 0, r, r * 0.65, 0, 0, Math.PI * 2);
-    if (rnd() < 0.64) ctx.fillStyle = `rgba(20,20,20,${0.16 + rnd() * 0.42})`;
-    else ctx.fillStyle = `rgba(255,255,255,${0.14 + rnd() * 0.32})`;
+    ctx.fillStyle = rnd() < 0.6 ? `rgba(10,10,10,${0.2 + rnd() * 0.35})` : `rgba(255,255,255,${0.18 + rnd() * 0.3})`;
     ctx.fill();
     ctx.restore();
   }
-  // crust rim slightly raised / bumpy
+
+  // Rim raised
   ctx.save();
   ctx.filter = 'blur(7px)';
-  ctx.strokeStyle = 'rgba(245,245,245,0.34)';
-  ctx.lineWidth = 46;
+  ctx.strokeStyle = 'rgba(250,250,250,0.72)';
+  ctx.lineWidth = 42;
   ctx.lineJoin = 'round';
   ctx.stroke(sil);
   ctx.restore();
   ctx.save();
   ctx.filter = 'blur(3px)';
-  ctx.strokeStyle = 'rgba(30,30,30,0.35)';
+  ctx.strokeStyle = 'rgba(20,20,20,0.36)';
   ctx.lineWidth = 10;
   ctx.stroke(sil);
   ctx.restore();
 
-  addNoise(ctx, W, H, rnd, 28, 180);
+  addNoise(ctx, W, H, rnd, 26, 128);
   ctx.restore();
 
   return canvasTexture(c, { srgb: false, anisotropy: 8 });
 }
 
 /* ------------------------------------------------------------------ */
-/* Crust strip texture (side walls of the slice)                       */
+/* Waffle crust strip texture (side walls)                             */
 /* ------------------------------------------------------------------ */
-function makeCrustTextures() {
+function makeWaffleCrustTextures() {
   const W = 512;
   const H = 256;
   const c = makeCanvas(W, H);
   const ctx = c.getContext('2d');
   const rnd = mulberry32(2214);
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0.0, '#bd7a3d');
-  g.addColorStop(0.18, '#a95a22');
-  g.addColorStop(0.5, '#974718');
-  g.addColorStop(0.82, '#a95a22');
-  g.addColorStop(1.0, '#bd7a3d');
+  g.addColorStop(0.0, '#e9a449');
+  g.addColorStop(0.16, '#d08430');
+  g.addColorStop(0.46, '#b3601f');
+  g.addColorStop(0.78, '#cf832f');
+  g.addColorStop(1.0, '#e7a348');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 36; i++) {
     const x = rnd() * W;
     const y = rnd() * H;
-    blob(ctx, x, y, 20 + rnd() * 55, i % 2 ? '#d88f48' : '#7f3d15', 0.22, 8);
+    blob(ctx, x, y, 18 + rnd() * 46, i % 2 ? '#f0b55e' : '#8a3d12', 0.24, 8);
   }
-  for (let i = 0; i < 90; i++) {
-    // horizontal flaky streaks along the crust
+  // Crispy layers along the edge
+  for (let i = 0; i < 70; i++) {
     ctx.save();
-    ctx.filter = 'blur(0.6px)';
-    ctx.strokeStyle = rnd() < 0.5 ? 'rgba(255,208,143,0.22)' : 'rgba(83,39,14,0.22)';
-    ctx.lineWidth = 1 + rnd() * 2.2;
+    ctx.filter = 'blur(0.7px)';
+    ctx.strokeStyle = rnd() < 0.5 ? 'rgba(255,214,140,0.3)' : 'rgba(86,36,8,0.32)';
+    ctx.lineWidth = 1 + rnd() * 2.4;
     const y = rnd() * H;
     const x = rnd() * W;
-    const len = 20 + rnd() * 110;
+    const len = 24 + rnd() * 120;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.quadraticCurveTo(x + len * 0.5, y + (rnd() - 0.5) * 10, x + len, y + (rnd() - 0.5) * 6);
@@ -419,8 +485,8 @@ function makeCrustTextures() {
   const bctx = bc.getContext('2d');
   bctx.fillStyle = '#909090';
   bctx.fillRect(0, 0, W, H);
-  for (let i = 0; i < 50; i++) {
-    blob(bctx, rnd() * W, rnd() * H, 15 + rnd() * 40, i % 2 ? '#ffffff' : '#101010', 0.2, 8);
+  for (let i = 0; i < 40; i++) {
+    blob(bctx, rnd() * W, rnd() * H, 14 + rnd() * 38, i % 2 ? '#ffffff' : '#101010', 0.2, 8);
   }
   addNoise(bctx, W, H, rnd, 28, 128);
   const bump = canvasTexture(bc, { srgb: false, repeat: true });
@@ -437,23 +503,21 @@ function makeHamTexture() {
   const ctx = c.getContext('2d');
   const rnd = mulberry32(3331);
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#ffa3aa');
-  g.addColorStop(0.35, '#fb8c99');
-  g.addColorStop(0.7, '#ef7387');
-  g.addColorStop(1, '#dd5d75');
+  g.addColorStop(0, '#ffb0b2');
+  g.addColorStop(0.35, '#fb8f9c');
+  g.addColorStop(0.7, '#ef7488');
+  g.addColorStop(1, '#d95f77');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  // soft marbling
   for (let i = 0; i < 16; i++) {
-    blob(ctx, rnd() * W, rnd() * H, 34 + rnd() * 70, i % 3 ? '#ffc9c4' : '#e1647b', 0.28, 12);
+    blob(ctx, rnd() * W, rnd() * H, 34 + rnd() * 70, i % 3 ? '#ffd2c9' : '#e1647b', 0.28, 12);
   }
-  // wavy fat ribbons
-  for (let i = 0; i < 9; i++) {
-    const y0 = (i / 9) * H + (rnd() - 0.5) * 30;
+  for (let i = 0; i < 8; i++) {
+    const y0 = (i / 8) * H + (rnd() - 0.5) * 30;
     ctx.save();
     ctx.filter = 'blur(1.2px)';
-    ctx.strokeStyle = `rgba(255, 226, 214, ${0.34 + rnd() * 0.28})`;
-    ctx.lineWidth = 7 + rnd() * 14;
+    ctx.strokeStyle = `rgba(255, 232, 220, ${0.34 + rnd() * 0.26})`;
+    ctx.lineWidth = 6 + rnd() * 12;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(-20, y0);
@@ -463,8 +527,7 @@ function makeHamTexture() {
     ctx.stroke();
     ctx.restore();
   }
-  // tiny pores
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 110; i++) {
     ctx.beginPath();
     ctx.ellipse(rnd() * W, rnd() * H, 1 + rnd() * 3, 0.8 + rnd() * 1.8, rnd() * 3, 0, Math.PI * 2);
     ctx.fillStyle = `rgba(160, 50, 76, ${0.08 + rnd() * 0.12})`;
@@ -481,13 +544,13 @@ function makeCheeseTexture() {
   const ctx = c.getContext('2d');
   const rnd = mulberry32(552);
   const g = ctx.createLinearGradient(0, 0, 40, H);
-  g.addColorStop(0, '#ffc43a');
-  g.addColorStop(0.45, '#f6ad24');
-  g.addColorStop(1, '#e89212');
+  g.addColorStop(0, '#ffcf4d');
+  g.addColorStop(0.45, '#f9b52a');
+  g.addColorStop(1, '#ed9914');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 24; i++) {
-    blob(ctx, rnd() * W, rnd() * H, 18 + rnd() * 46, i % 2 ? '#ffdc74' : '#dd860c', 0.24, 12);
+    blob(ctx, rnd() * W, rnd() * H, 18 + rnd() * 46, i % 2 ? '#ffe28a' : '#dd860c', 0.24, 12);
   }
   for (let i = 0; i < 26; i++) {
     ctx.beginPath();
@@ -496,6 +559,32 @@ function makeCheeseTexture() {
     ctx.fill();
   }
   addNoise(ctx, W, H, rnd, 12, 128);
+  return canvasTexture(c, { srgb: true, repeat: true });
+}
+
+function makeRidgeTexture() {
+  const W = 256;
+  const H = 256;
+  const c = makeCanvas(W, H);
+  const ctx = c.getContext('2d');
+  const rnd = mulberry32(4417);
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0.0, '#e7a248');
+  g.addColorStop(0.4, '#d88d34');
+  g.addColorStop(0.75, '#c97b27');
+  g.addColorStop(1.0, '#b96a1f');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) {
+    blob(ctx, rnd() * W, rnd() * H, 12 + rnd() * 40, i % 2 ? '#f6bd68' : '#9f5018', 0.2, 8);
+  }
+  for (let i = 0; i < 140; i++) {
+    ctx.beginPath();
+    ctx.ellipse(rnd() * W, rnd() * H, 0.6 + rnd() * 2.2, 0.5 + rnd() * 1.6, rnd() * 3, 0, Math.PI * 2);
+    ctx.fillStyle = rnd() < 0.6 ? `rgba(70, 28, 6, ${0.1 + rnd() * 0.2})` : `rgba(255, 224, 158, ${0.12 + rnd() * 0.22})`;
+    ctx.fill();
+  }
+  addNoise(ctx, W, H, rnd, 16, 128);
   return canvasTexture(c, { srgb: true, repeat: true });
 }
 
@@ -513,7 +602,6 @@ function makeGrainBump() {
     img.data[i * 4 + 3] = 255;
   }
   ctx.putImageData(img, 0, 0);
-  // tiny weave lines
   ctx.strokeStyle = 'rgba(60,60,60,0.15)';
   ctx.lineWidth = 1;
   for (let i = 0; i < S; i += 8) {
@@ -521,15 +609,12 @@ function makeGrainBump() {
     ctx.moveTo(0, i + 0.5);
     ctx.lineTo(S, i + 0.5);
     ctx.stroke();
-  }
-  for (let i = 0; i < S; i += 8) {
     ctx.beginPath();
     ctx.moveTo(i + 0.5, 0);
     ctx.lineTo(i + 0.5, S);
     ctx.stroke();
   }
-  const t = canvasTexture(c, { srgb: false, repeat: true });
-  return t;
+  return canvasTexture(c, { srgb: false, repeat: true });
 }
 
 function makeBlobShadowTexture() {
@@ -543,12 +628,10 @@ function makeBlobShadowTexture() {
   g.addColorStop(1, 'rgba(100, 50, 24, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, S, S);
-  const t = canvasTexture(c, { srgb: true, anisotropy: 1 });
-  return t;
+  return canvasTexture(c, { srgb: true, anisotropy: 1 });
 }
 
 function makeSteamTexture() {
-  // simple soft vertical gradient for steam wisps
   const W = 64;
   const H = 256;
   const c = makeCanvas(W, H);
@@ -564,10 +647,11 @@ function makeSteamTexture() {
 }
 
 export function createTextures() {
-  const crust = makeCrustTextures();
+  const crust = makeWaffleCrustTextures();
   return {
-    breadMap: makeBreadFace(),
-    breadBump: makeBreadBump(),
+    breadMap: makeWaffleFace(),
+    breadBump: makeWaffleBump(),
+    ridgeMap: makeRidgeTexture(),
     crustMap: crust.map,
     crustBump: crust.bump,
     hamMap: makeHamTexture(),

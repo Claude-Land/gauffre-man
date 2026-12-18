@@ -88,7 +88,7 @@ export async function exportGLB(stage, animationsMeta) {
   // so wrap the rig and the props in one temporary scene root during export.
   const host = stage.scene;
   const exportRoot = new THREE.Group();
-  exportRoot.name = 'CROQ_Monsieur_Scene';
+  exportRoot.name = 'GAUFRE_Monsieur_Scene';
   exportRoot.add(C.rig.root, C.propRoot);
 
   const exporter = new GLTFExporter();

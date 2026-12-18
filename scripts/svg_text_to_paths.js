@@ -80,6 +80,6 @@ function convert(file, defaults) {
   console.log('converted', file, Math.round(fs.statSync(p).size / 1024) + ' Ko');
 }
 
-convert('badge_croq.svg', { 'font-family': 'Fredoka', 'font-weight': 700, fill: '#7a3e1d' });
+convert('badge_gaufre.svg', { 'font-family': 'Fredoka', 'font-weight': 700, fill: '#7a3e1d' });
 convert('logo_horizontal.svg', { 'font-family': 'Fredoka', 'font-weight': 700, fill: '#7a3e1d' });
 convert('palette.svg', { 'font-family': 'Nunito', 'font-weight': 700, fill: '#5e341a' });

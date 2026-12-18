@@ -131,7 +131,7 @@ async function snap(page, file) {
     await page.evaluate(() => window.CROQ.stage.resize(512, 512, 1));
     const t0 = Date.now();
     const res = await page.evaluate(() => window.CROQ.exportGLB());
-    const out = path.join(ROOT, 'mascot', 'exports', '3d', 'croq_monsieur.glb');
+    const out = path.join(ROOT, 'mascot', 'exports', '3d', 'gaufre_monsieur.glb');
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, Buffer.from(res.base64, 'base64'));
     console.log('GLB written:', out, (res.bytes / 1024 / 1024).toFixed(2), 'MB in', ((Date.now() - t0) / 1000).toFixed(1) + 's');
