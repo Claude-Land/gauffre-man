@@ -1,10 +1,14 @@
 {
   "name": "7a6696efbf4bda2eb3b9a815",
   "version": "1.0.0",
-  "description": "",
+  "description": "Croq’ Monsieur — mascotte 3D, showroom d’assets et présentation mobile",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node scripts/build.js",
+    "test": "node scripts/test.js",
+    "check": "npm run build && npm test",
+    "preview:presentation": "python3 -m http.server 3000 --directory presentation/public",
+    "preview:showroom": "python3 -m http.server 8080 --directory mascot"
   },
   "keywords": [],
   "author": "",
