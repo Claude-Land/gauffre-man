@@ -150,11 +150,11 @@ function makeWaffleFace() {
       ctx.shadowBlur = 20;
       ctx.shadowOffsetY = 6;
       const pg = ctx.createLinearGradient(px, py, px + pw, py + ph);
-      pg.addColorStop(0.0, '#6f2e0c');
-      pg.addColorStop(0.28, '#8a3b11');
-      pg.addColorStop(0.62, '#a85217');
-      pg.addColorStop(0.86, '#c16a1f');
-      pg.addColorStop(1.0, '#d17c28');
+      pg.addColorStop(0.0, '#5f2608');
+      pg.addColorStop(0.3, '#7c320e');
+      pg.addColorStop(0.64, '#9a4714');
+      pg.addColorStop(0.87, '#b25b1b');
+      pg.addColorStop(1.0, '#c16c22');
       ctx.fillStyle = pg;
       ctx.fill();
       ctx.restore();

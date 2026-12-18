@@ -2,7 +2,7 @@
   "name": "Gaufre Monsieur",
   "slug": "gaufre-monsieur",
   "version": "2.0.0",
-  "generatedAt": "2026-12-18T10:09:38.897Z",
+  "generatedAt": "2026-12-18T10:48:38.556Z",
   "language": "fr",
   "summary": "Bibliothèque d’assets d’une mascotte gaufre monsieur 3D cartoon : deux gaufres épaisses à bord festonné et alvéoles profondes (grille 4 × 4), jambon et fromage fondant, gants crème et baskets orange. Tous les assets proviennent du même modèle 3D procédural (Three.js).",
   "pipeline": {
@@ -62,7 +62,7 @@
   "concept": {
     "sheet": {
       "path": "concept/character_sheet.png",
-      "bytes": 1759612,
+      "bytes": 1754613,
       "webp": "concept/character_sheet.webp",
       "format": "PNG RGBA",
       "width": 2400,
@@ -2264,7 +2264,7 @@
   "sheets": [
     {
       "path": "concept/character_sheet.png",
-      "bytes": 1759612,
+      "bytes": 1754613,
       "webp": "concept/character_sheet.webp",
       "role": "Planche de personnage 2400 × 1600"
     },
@@ -2464,7 +2464,7 @@
   ],
   "totals": {
     "files": 342,
-    "bytes": 55890112,
+    "bytes": 55884977,
     "manifestBytes": 84485,
     "byFolder": {
       "animations": {
@@ -2473,7 +2473,7 @@
       },
       "concept": {
         "files": 7,
-        "bytes": 3549073
+        "bytes": 3543938
       },
       "exports": {
         "files": 95,
@@ -3398,11 +3398,11 @@
     },
     {
       "path": "concept/character_sheet.png",
-      "bytes": 1759612
+      "bytes": 1754613
     },
     {
       "path": "concept/character_sheet.webp",
-      "bytes": 130348
+      "bytes": 130212
     },
     {
       "path": "concept/front_view/front_view.png",

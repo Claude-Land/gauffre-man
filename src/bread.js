@@ -13,6 +13,11 @@ export const WAFFLE_GRID = {
   yLines: [-0.57, -0.285, 0, 0.285, 0.57],
 };
 
+// Grille en relief : des crêtes qui entourent de vraies alvéoles creusées.
+export const WAFFLE_RIDGE_W = 0.05;
+export const WAFFLE_FRAME_W = 0.052;
+export const WAFFLE_WELL_DEPTH = 0.036;
+
 // Silhouette festonnée de gaufre : angles très arrondis, bords légèrement ondulés.
 export const WAFFLE_KEYPOINTS = [
   [-0.60, 0.42],

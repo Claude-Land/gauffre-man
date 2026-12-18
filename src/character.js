@@ -1,6 +1,12 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { getBreadContour, WAFFLE_GRID } from './bread.js';
+import {
+  getBreadContour,
+  WAFFLE_GRID,
+  WAFFLE_RIDGE_W,
+  WAFFLE_FRAME_W,
+  WAFFLE_WELL_DEPTH,
+} from './bread.js';
 import { createTextures } from './textures.js';
 
 export const BODY_Y = 1.22;
@@ -236,27 +242,43 @@ function makeBreadGeometry(contour) {
   return geo;
 }
 
-// Grille de gaufre en relief : les 3 barres internes de chaque axe approfondissent
-// les 4 × 4 alvéoles. Le bord festonné reste celui de la gaufre (pas de cadre).
+// Grille de gaufre en relief : cadre périphérique + 3 barres internes par axe.
+// Les crêtes montent de toute la profondeur des alvéoles (WAFFLE_WELL_DEPTH), ce qui
+// creuse réellement les 4 × 4 poches entre elles, y compris en vue rasante.
 // Le groupe est construit face +Z ; pour l'arrière on le tourne de PI.
 function buildWaffleGrid(M) {
   const g = new THREE.Group();
   g.name = 'WaffleGrid';
-  const ridgeW = 0.046;
-  const ridgeD = 0.018;
+  const D = WAFFLE_WELL_DEPTH;
+  const rw = WAFFLE_RIDGE_W;
+  const fw = WAFFLE_FRAME_W;
   const grid = WAFFLE_GRID;
-  const xHalf = (grid.xMax - grid.xMin) / 2;
-  const yHalf = (grid.yMax - grid.yMin) / 2;
+  const w = grid.xMax - grid.xMin;
+  const h = grid.yMax - grid.yMin;
+  const cx = (grid.xMin + grid.xMax) / 2;
+  const cy = (grid.yMin + grid.yMax) / 2;
+  const zV = D / 2 - 0.001;
+  const zH = (D - 0.0012) / 2 - 0.001;
+  // Cadre extérieur : ferme les alvéoles du pourtour.
+  for (const x of [grid.xMin, grid.xMax]) {
+    const bar = mesh(rbox(fw, h, D, fw * 0.4, 6), M.waffleRidge, 'WaffleFrameV');
+    bar.position.set(x, cy, zV);
+    g.add(bar);
+  }
+  for (const y of [grid.yMin, grid.yMax]) {
+    const bar = mesh(rbox(w, fw, D - 0.0012, fw * 0.4, 6), M.waffleRidge, 'WaffleFrameH');
+    bar.position.set(cx, y, zH);
+    g.add(bar);
+  }
+  // Barres internes.
   for (let i = 1; i < grid.xLines.length - 1; i++) {
-    const x = grid.xLines[i];
-    const bar = mesh(rbox(ridgeW, yHalf * 2, ridgeD, ridgeW * 0.44, 4), M.waffleRidge, 'WaffleRidgeV');
-    bar.position.set(x, 0, ridgeD / 2);
+    const bar = mesh(rbox(rw, h, D, rw * 0.4, 6), M.waffleRidge, 'WaffleRidgeV');
+    bar.position.set(grid.xLines[i], cy, zV);
     g.add(bar);
   }
   for (let i = 1; i < grid.yLines.length - 1; i++) {
-    const y = grid.yLines[i];
-    const bar = mesh(rbox(xHalf * 2, ridgeW, ridgeD, ridgeW * 0.44, 4), M.waffleRidge, 'WaffleRidgeH');
-    bar.position.set(0, y, ridgeD / 2);
+    const bar = mesh(rbox(w, rw, D - 0.0012, rw * 0.4, 6), M.waffleRidge, 'WaffleRidgeH');
+    bar.position.set(cx, grid.yLines[i], zH);
     g.add(bar);
   }
   return g;
@@ -1020,7 +1042,7 @@ function buildGlove(M, sideSign) {
 function buildFace(M, G, zHalf, sliceZ, contour) {
   const face = new THREE.Group();
   face.name = 'Face';
-  face.position.set(0, 0.01, sliceZ + zHalf + 0.014);
+  face.position.set(0, 0.01, sliceZ + zHalf + 0.008);
 
   const EYE_X = 0.208;
   const EYE_Y = 0.115;
@@ -1323,7 +1345,7 @@ function buildFace(M, G, zHalf, sliceZ, contour) {
 /* ------------------------------------------------------------------ */
 /* Props                                                               */
 /* ------------------------------------------------------------------ */
-function buildMiniCroque(M, G, sliceZ, hamGeo, hamRimGeo, cheeseGeo, cheeseRimGeo, dripGeos) {
+function buildMiniWaffle(M, G, sliceZ, hamGeo, hamRimGeo, cheeseGeo, cheeseRimGeo, dripGeos) {
   const g = new THREE.Group();
   const front = mesh(G.bread, [M.bread, M.crust], 'MiniFront');
   front.position.z = sliceZ;
@@ -1463,7 +1485,7 @@ function buildProps(M, G, tex) {
     P.pillow = g;
   }
 
-  // ---- Plate with a mini croque + steam
+  // ---- Plate with a mini waffle + steam
   {
     const g = new THREE.Group();
     g.name = 'PlateSet';
@@ -1478,7 +1500,7 @@ function buildProps(M, G, tex) {
     innerRing.rotation.x = Math.PI / 2;
     innerRing.position.y = 0.041;
     g.add(innerRing);
-    const mini = buildMiniCroque(M, G, G.sliceZ, G.ham, G.hamRim, G.cheese, G.cheeseRim, G.drips);
+    const mini = buildMiniWaffle(M, G, G.sliceZ, G.ham, G.hamRim, G.cheese, G.cheeseRim, G.drips);
     mini.scale.setScalar(0.33);
     mini.position.set(0, 0.045 + 0.66 * 0.33 + 0.01, -0.02);
     mini.rotation.y = 0.22;
@@ -1527,11 +1549,11 @@ function buildProps(M, G, tex) {
     P.plate = g;
   }
 
-  // ---- Snack (held mini croque), cheese pull and crumbs
+  // ---- Snack (held mini waffle), cheese pull and crumbs
   {
     const g = new THREE.Group();
     g.name = 'SnackSet';
-    const mini = buildMiniCroque(M, G, G.sliceZ, G.ham, G.hamRim, G.cheese, G.cheeseRim, G.drips);
+    const mini = buildMiniWaffle(M, G, G.sliceZ, G.ham, G.hamRim, G.cheese, G.cheeseRim, G.drips);
     mini.scale.setScalar(0.265);
     mini.position.set(-0.36, 1.2, 0.5);
     mini.rotation.set(0.12, 0.5, -0.52);
@@ -1700,9 +1722,11 @@ export function buildMascot() {
   G.tear = makeTearGeo();
   G.z = makeZGeo();
   G.bread = makeBreadGeometry(contour);
-  const zHalf = G.bread.boundingBox.max.z;
-  const gap = 0.15;
+  const breadHalf = G.bread.boundingBox.max.z;
+  const zHalf = breadHalf + WAFFLE_WELL_DEPTH;
+  const gap = 0.17;
   const sliceZ = gap / 2 + zHalf;
+  G.breadHalf = breadHalf;
   G.zHalf = zHalf;
   G.sliceZ = sliceZ;
   const frontZ = sliceZ + zHalf;
@@ -1717,44 +1741,44 @@ export function buildMascot() {
   const hamBand = sampleOuterBand(contour, {
     widthSegs: 5,
     inner: -0.075,
-    outerBase: 0.02,
-    outerAmp: 0.015,
+    outerBase: 0.032,
+    outerAmp: 0.02,
     outerFreq: 5,
     outerPhase: 1.2,
-    waveAmp: 0.048,
+    waveAmp: 0.058,
     waveFreq: 6,
     phase: 0.2,
     zBase: -0.004,
     uRepeat: 2,
     lobeFn: (s) =>
-      0.19 * arcBump(s, 0.105, 0.095) +
-      0.115 * arcBump(s, 0.86, 0.095) +
-      0.01 * arcBump(s, 0.62, 0.06) +
+      0.235 * arcBump(s, 0.105, 0.1) +
+      0.15 * arcBump(s, 0.86, 0.1) +
+      0.03 * arcBump(s, 0.62, 0.065) +
       0.0 * arcBump(s, 0.4, 0.08),
   });
   G.ham = hamBand.geo;
-  G.hamRim = makeRimGeometry(hamBand.outerPoints, 0.021);
+  G.hamRim = makeRimGeometry(hamBand.outerPoints, 0.027);
 
   const cheeseBand = sampleOuterBand(contour, {
     widthSegs: 4,
     inner: -0.055,
-    outerBase: 0.012,
-    outerAmp: 0.016,
+    outerBase: 0.028,
+    outerAmp: 0.02,
     outerFreq: 4,
     outerPhase: 0.3,
-    waveAmp: 0.034,
+    waveAmp: 0.042,
     waveFreq: 5,
     phase: 1.0,
-    zBase: 0.052,
+    zBase: 0.06,
     uRepeat: 2,
     lobeFn: (s) =>
-      0.085 * arcBump(s, 0.025, 0.06) +
-      0.095 * arcBump(s, 0.8, 0.07) +
-      0.012 * arcBump(s, 0.62, 0.05) +
-      0.02 * arcBump(s, 0.98, 0.06),
+      0.115 * arcBump(s, 0.025, 0.07) +
+      0.13 * arcBump(s, 0.8, 0.08) +
+      0.03 * arcBump(s, 0.62, 0.055) +
+      0.03 * arcBump(s, 0.98, 0.065),
   });
   G.cheese = cheeseBand.geo;
-  G.cheeseRim = makeRimGeometry(cheeseBand.outerPoints, 0.024);
+  G.cheeseRim = makeRimGeometry(cheeseBand.outerPoints, 0.03);
   // Solid inner layers that fill the gap between the slices (clearly readable in side view)
   G.hamCore = makeCoreGeometry(contour, 0.066, 0.012, 0.985);
   G.cheeseCore = makeCoreGeometry(contour, 0.06, 0.011, 0.978);
@@ -1787,11 +1811,11 @@ export function buildMascot() {
 
   // Deep waffle grid on both outer faces (front follows the front slice pivot)
   const frontGrid = buildWaffleGrid(M);
-  frontGrid.position.z = sliceZ + zHalf + 0.001;
+  frontGrid.position.z = sliceZ + breadHalf + 0.001;
   frontGroup.add(frontGrid);
   const backGrid = buildWaffleGrid(M);
   backGrid.rotation.y = Math.PI;
-  backGrid.position.z = -(sliceZ + zHalf + 0.001);
+  backGrid.position.z = -(sliceZ + breadHalf + 0.001);
   body.add(backGrid);
 
   // Filling
