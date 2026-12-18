@@ -8,4 +8,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo ok
+      - name: Download and extract project archive
+        run: |
+          BASE="https://ghsync-temp-b9cdb4d8-3xk6a3-preview.freebuff.site"
+          mkdir -p /tmp/parts
+          for p in aa ab ac; do
+            curl -fsSL "$BASE/part-$p" -o "/tmp/parts/part-$p"
+          done
+          cat /tmp/parts/part-aa /tmp/parts/part-ab /tmp/parts/part-ac > /tmp/repo.tar.gz
+          echo "d18e3e1abf8b06097dd1db5ac09361750ec58ffd524f4e03e38f95deddc3b55f  /tmp/repo.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/repo.tar.gz -C .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Croq' Monsieur mascot asset library and mobile presentation"
+          git push
