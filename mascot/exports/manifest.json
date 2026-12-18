@@ -2,7 +2,7 @@
   "name": "Croq’ Monsieur",
   "slug": "croq-monsieur",
   "version": "1.0.0",
-  "generatedAt": "2026-12-17T10:57:31.146Z",
+  "generatedAt": "2026-12-18T09:20:34.119Z",
   "language": "fr",
   "summary": "Bibliothèque d’assets d’une mascotte croque-monsieur 3D cartoon : pain de mie toasté à deux lobes, marques de gaufrier peu profondes, jambon et fromage fondant, gants crème et baskets orange. Tous les assets proviennent du même modèle 3D procédural (Three.js).",
   "pipeline": {
@@ -2293,15 +2293,15 @@
     "files": [
       {
         "path": "exports/web/index.html",
-        "bytes": 10982
+        "bytes": 13996
       },
       {
         "path": "exports/web/viewer.css",
-        "bytes": 17052
+        "bytes": 25317
       },
       {
         "path": "exports/web/viewer.js",
-        "bytes": 609632
+        "bytes": 610684
       }
     ],
     "fonts": [
@@ -2444,7 +2444,7 @@
   "documentation": {
     "readme": {
       "path": "README.md",
-      "bytes": 12058
+      "bytes": 12356
     },
     "analysis": {
       "path": "concept/analysis.md",
@@ -2464,7 +2464,7 @@
   ],
   "totals": {
     "files": 342,
-    "bytes": 46262904,
+    "bytes": 46275533,
     "manifestBytes": 84495,
     "byFolder": {
       "animations": {
@@ -2477,7 +2477,7 @@
       },
       "exports": {
         "files": 95,
-        "bytes": 28562846
+        "bytes": 28575177
       },
       "expressions": {
         "files": 9,
@@ -2489,7 +2489,7 @@
       },
       "(racine)": {
         "files": 1,
-        "bytes": 12058
+        "bytes": 12356
       }
     },
     "imageCounts": {
@@ -3722,7 +3722,7 @@
     },
     {
       "path": "exports/web/index.html",
-      "bytes": 10982
+      "bytes": 13996
     },
     {
       "path": "exports/web/poses/dancing.png",
@@ -3790,11 +3790,11 @@
     },
     {
       "path": "exports/web/viewer.css",
-      "bytes": 17052
+      "bytes": 25317
     },
     {
       "path": "exports/web/viewer.js",
-      "bytes": 609632
+      "bytes": 610684
     },
     {
       "path": "expressions/angry.png",
@@ -3866,7 +3866,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 12058
+      "bytes": 12356
     }
   ]
 }
