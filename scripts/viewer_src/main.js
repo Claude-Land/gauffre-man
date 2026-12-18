@@ -57,11 +57,31 @@ function el(tag, cls, html) {
 }
 
 // ------------------------------------------------------------------ Gallery tiles + lightbox
-function tileMarkup(kind, item) {
-  return `<button class="tile" type="button" data-kind="${kind}" data-id="${item.id}" aria-label="${item.label} — voir en grand">
+function tileMarkup(kind, item, index = 0) {
+  return `<button class="tile" type="button" data-kind="${kind}" data-id="${item.id}" data-reveal style="--i:${index}" aria-label="${item.label} — voir en grand">
     <span class="tile-art"><img loading="lazy" src="./${kind}/${item.id}.webp" alt="${item.label}"></span>
     <span class="tile-foot"><span class="tile-name">${item.label}</span><span class="tile-id">${item.id}</span></span>
   </button>`;
+}
+
+// ------------------------------------------------------------------ Scroll reveal
+function setupReveal() {
+  const nodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (!nodes.length) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach((n) => n.classList.add('is-visible'));
+    return;
+  }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  nodes.forEach((n) => io.observe(n));
 }
 
 function setupLightbox() {
@@ -177,180 +197,215 @@ function setup3D() {
   const canvas = $('#three-canvas');
   const wrap = $('#three-wrap');
   const status = $('#three-status');
+  const poster = $('#three-poster');
+  const loadBtn = $('#three-load');
   const clipList = $('#clip-list');
   const playBtn = $('#three-play');
   const speedGroup = $('#three-speed');
   const rotateBtn = $('#three-rotate');
   const info = $('#three-info');
   const dl = $('#three-dl');
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  } catch (e) {
-    status.textContent = 'WebGL n’est pas disponible dans ce navigateur. Utilisez les spritesheets 2D ci-dessus.';
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
-  renderer.setClearColor(0x000000, 0);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.1, 80);
-  const target = new THREE.Vector3(0.02, 1.08, 0);
-  const az = (-15 * Math.PI) / 180;
-  const elv = (5 * Math.PI) / 180;
-  const dist = 6.15;
-  camera.position.set(target.x + dist * Math.sin(az) * Math.cos(elv), target.y + dist * Math.sin(elv), target.z + dist * Math.cos(az) * Math.cos(elv));
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.45;
-  scene.add(new THREE.HemisphereLight(0xfff3e2, 0x7d3f1c, 0.48));
-  const key = new THREE.DirectionalLight(0xfff0dd, 2.15);
-  key.position.set(-3.3, 6.0, 5.6);
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xffd4b0, 0.5);
-  fill.position.set(4.4, 2.6, 4.2);
-  scene.add(fill);
-  const rim = new THREE.DirectionalLight(0xffe0bd, 1.35);
-  rim.position.set(3.4, 4.0, -4.6);
-  scene.add(rim);
-  const rimLeft = new THREE.DirectionalLight(0xffd7b4, 0.55);
-  rimLeft.position.set(-4.2, 2.2, -3.6);
-  scene.add(rimLeft);
-
-  const controls = new OrbitControls(camera, canvas);
-  controls.target.copy(target);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.enablePan = false;
-  controls.minDistance = 3.6;
-  controls.maxDistance = 11;
-  controls.minPolarAngle = 0.45;
-  controls.maxPolarAngle = 1.72;
-  controls.autoRotateSpeed = 1.1;
-  controls.update();
-
-  // Render on demand: while the 3D section is offscreen or paused, no GPU work is done.
-  let inView = true;
-  let needsRender = true;
-  let settleUntil = 0;
-  controls.addEventListener('change', () => { needsRender = true; settleUntil = Math.max(settleUntil, performance.now() + 450); });
-  controls.addEventListener('start', () => { settleUntil = performance.now() + 1400; });
-
-  function resize() {
-    const w = Math.max(200, wrap.clientWidth);
-    const h = Math.max(200, wrap.clientHeight);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    needsRender = true;
-  }
-  new ResizeObserver(resize).observe(wrap);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => { inView = entries.some((e) => e.isIntersecting); if (inView) needsRender = true; }, { threshold: 0.04 }).observe(wrap);
-  }
-  resize();
-
+  let started = false;
+  let renderer = null;
+  let scene = null;
+  let camera = null;
+  let controls = null;
   let mixer = null;
+  let model = null;
   const actions = {};
   let currentClip = null;
   let playing = true;
   let speed = 1;
-  let model = null;
-
-  function selectClip(name) {
-    if (!actions[name]) return;
-    Object.values(actions).forEach((a) => a.stop());
-    const act = actions[name];
-    act.reset();
-    act.setEffectiveTimeScale(1);
-    act.setEffectiveWeight(1);
-    act.play();
-    currentClip = name;
-    clipList.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.id === name));
-    const clip = act.getClip();
-    const meta = ANIMS.find((a) => a.id === name);
-    info.innerHTML = `<b>${meta ? meta.label : name}</b><span>${name} · ${meta ? meta.frames : Math.round(clip.duration * (meta ? meta.fps : 16))} images · ${meta ? meta.fps : '—'} i/s · ${clip.duration.toFixed(1).replace('.', ',')} s</span><p>${meta ? meta.note : ''}</p>`;
-    needsRender = true;
-  }
-
-  function buildClipButtons(names) {
-    clipList.innerHTML = '';
-    names.forEach((name) => {
-      const meta = ANIMS.find((a) => a.id === name);
-      const b = el('button', 'clip-btn', `<b>${meta ? meta.label : name}</b><span>${name}</span>`);
-      b.type = 'button';
-      b.dataset.id = name;
-      b.addEventListener('click', () => selectClip(name));
-      clipList.appendChild(b);
-    });
-  }
-
-  playBtn.addEventListener('click', () => {
-    playing = !playing;
-    playBtn.textContent = playing ? 'Pause' : 'Lecture';
-    if (setup3D._rerender) setup3D._rerender();
-  });
-  speedGroup.querySelectorAll('.seg-btn').forEach((b) =>
-    b.addEventListener('click', () => {
-      speed = parseFloat(b.dataset.speed);
-      speedGroup.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b));
-    })
-  );
-  rotateBtn.addEventListener('click', () => {
-    controls.autoRotate = !controls.autoRotate;
-    rotateBtn.classList.toggle('active', controls.autoRotate);
-  });
-  status.textContent = 'Chargement du modèle 3D (croq_monsieur.glb)…';
-  const loader = new GLTFLoader();
-  loader.load(
-    '../3d/croq_monsieur.glb',
-    (gltf) => {
-      model = gltf.scene;
-      scene.add(model);
-      mixer = new THREE.AnimationMixer(model);
-      const wanted = ['idle', 'walk', 'run', 'jump', 'dance', 'celebrate', 'blink', 'sad', 'surprised'];
-      const names = [];
-      gltf.animations.forEach((clip) => {
-        actions[clip.name] = mixer.clipAction(clip);
-        names.push(clip.name);
-      });
-      names.sort((a, b) => wanted.indexOf(a) - wanted.indexOf(b));
-      buildClipButtons(names);
-      status.style.display = 'none';
-      selectClip(actions.idle ? 'idle' : names[0]);
-      dl.innerHTML = `<a class="btn small" href="../3d/croq_monsieur.glb" download>Télécharger le GLB</a>`;
-      needsRender = true;
-      window.__CROQ3D = { ready: true, clips: names, model };
-    },
-    (ev) => {
-      if (ev && ev.total) status.textContent = `Chargement du modèle 3D… ${Math.round((ev.loaded / ev.total) * 100)} %`;
-    },
-    (err) => {
-      console.error(err);
-      status.textContent = 'Impossible de charger le GLB. Servez le dossier mascot/ avec un serveur HTTP (voir README).';
-      window.__CROQ3D = { ready: false, error: String(err && err.message ? err.message : err) };
-    }
-  );
-
+  let inView = false;
+  let needsRender = true;
+  let settleUntil = 0;
   let prev = null;
-  function loop(ts) {
-    requestAnimationFrame(loop);
-    if (prev == null) prev = ts;
-    const dt = Math.min(0.05, (ts - prev) / 1000);
-    prev = ts;
-    if (!inView) return;
-    const active = playing || needsRender || controls.autoRotate || ts < settleUntil;
-    if (!active) return;
-    if (mixer && playing) mixer.update(dt * speed);
+
+  // Le GLB de 10,9 Mo n’est chargé qu’à l’approche de la section (ou sur clic).
+  function start() {
+    if (started) return;
+    started = true;
+    if (poster) poster.hidden = true;
+    if (loadBtn) loadBtn.hidden = true;
+    status.style.display = 'flex';
+    status.textContent = 'Chargement du modèle 3D (croq_monsieur.glb)…';
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) {
+      status.textContent = 'WebGL n’est pas disponible dans ce navigateur. Utilisez les spritesheets 2D ci-dessus.';
+      window.__CROQ3D = { ready: false, error: 'webgl' };
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.92;
+    renderer.setClearColor(0x000000, 0);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(24, 1, 0.1, 80);
+    const target = new THREE.Vector3(0.02, 1.08, 0);
+    const az = (-15 * Math.PI) / 180;
+    const elv = (5 * Math.PI) / 180;
+    const dist = 6.15;
+    camera.position.set(target.x + dist * Math.sin(az) * Math.cos(elv), target.y + dist * Math.sin(elv), target.z + dist * Math.cos(az) * Math.cos(elv));
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.45;
+    scene.add(new THREE.HemisphereLight(0xfff3e2, 0x7d3f1c, 0.48));
+    const key = new THREE.DirectionalLight(0xfff0dd, 2.15);
+    key.position.set(-3.3, 6.0, 5.6);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xffd4b0, 0.5);
+    fill.position.set(4.4, 2.6, 4.2);
+    scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffe0bd, 1.35);
+    rim.position.set(3.4, 4.0, -4.6);
+    scene.add(rim);
+    const rimLeft = new THREE.DirectionalLight(0xffd7b4, 0.55);
+    rimLeft.position.set(-4.2, 2.2, -3.6);
+    scene.add(rimLeft);
+
+    controls = new OrbitControls(camera, canvas);
+    controls.target.copy(target);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 3.6;
+    controls.maxDistance = 11;
+    controls.minPolarAngle = 0.45;
+    controls.maxPolarAngle = 1.72;
+    controls.autoRotateSpeed = 1.1;
     controls.update();
-    renderer.render(scene, camera);
-    needsRender = false;
+
+    // Render on demand: while the 3D section is offscreen or paused, no GPU work is done.
+    controls.addEventListener('change', () => { needsRender = true; settleUntil = Math.max(settleUntil, performance.now() + 450); });
+    controls.addEventListener('start', () => { settleUntil = performance.now() + 1400; });
+
+    function resize() {
+      const w = Math.max(200, wrap.clientWidth);
+      const h = Math.max(200, wrap.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      needsRender = true;
+    }
+    new ResizeObserver(resize).observe(wrap);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries.some((e) => e.isIntersecting); if (inView) needsRender = true; }, { threshold: 0.04 }).observe(wrap);
+    } else {
+      inView = true;
+    }
+    resize();
+
+    function selectClip(name) {
+      if (!actions[name]) return;
+      Object.values(actions).forEach((a) => a.stop());
+      const act = actions[name];
+      act.reset();
+      act.setEffectiveTimeScale(1);
+      act.setEffectiveWeight(1);
+      act.play();
+      currentClip = name;
+      clipList.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.id === name));
+      const clip = act.getClip();
+      const meta = ANIMS.find((a) => a.id === name);
+      info.innerHTML = `<b>${meta ? meta.label : name}</b><span>${name} · ${meta ? meta.frames : Math.round(clip.duration * (meta ? meta.fps : 16))} images · ${meta ? meta.fps : '—'} i/s · ${clip.duration.toFixed(1).replace('.', ',')} s</span><p>${meta ? meta.note : ''}</p>`;
+      needsRender = true;
+    }
+
+    function buildClipButtons(names) {
+      clipList.innerHTML = '';
+      names.forEach((name) => {
+        const meta = ANIMS.find((a) => a.id === name);
+        const b = el('button', 'clip-btn', `<b>${meta ? meta.label : name}</b><span>${name}</span>`);
+        b.type = 'button';
+        b.dataset.id = name;
+        b.addEventListener('click', () => selectClip(name));
+        clipList.appendChild(b);
+      });
+    }
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? 'Pause' : 'Lecture';
+      needsRender = true;
+    });
+    speedGroup.querySelectorAll('.seg-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        speed = parseFloat(b.dataset.speed);
+        speedGroup.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('active', x === b));
+      })
+    );
+    rotateBtn.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      rotateBtn.classList.toggle('active', controls.autoRotate);
+      needsRender = true;
+    });
+
+    const loader = new GLTFLoader();
+    loader.load(
+      '../3d/croq_monsieur.glb',
+      (gltf) => {
+        model = gltf.scene;
+        scene.add(model);
+        mixer = new THREE.AnimationMixer(model);
+        const wanted = ['idle', 'walk', 'run', 'jump', 'dance', 'celebrate', 'blink', 'sad', 'surprised'];
+        const names = [];
+        gltf.animations.forEach((clip) => {
+          actions[clip.name] = mixer.clipAction(clip);
+          names.push(clip.name);
+        });
+        names.sort((a, b) => wanted.indexOf(a) - wanted.indexOf(b));
+        buildClipButtons(names);
+        status.style.display = 'none';
+        selectClip(actions.idle ? 'idle' : names[0]);
+        dl.innerHTML = `<a class="btn small" href="../3d/croq_monsieur.glb" download>Télécharger le GLB</a>`;
+        needsRender = true;
+        window.__CROQ3D = { ready: true, clips: names, model };
+      },
+      (ev) => {
+        if (ev && ev.total) status.textContent = `Chargement du modèle 3D… ${Math.round((ev.loaded / ev.total) * 100)} %`;
+      },
+      (err) => {
+        console.error(err);
+        if (poster) poster.hidden = false;
+        status.textContent = 'Impossible de charger le GLB. Servez le dossier mascot/ avec un serveur HTTP (voir README).';
+        window.__CROQ3D = { ready: false, error: String(err && err.message ? err.message : err) };
+      }
+    );
+
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      if (prev == null) prev = ts;
+      const dt = Math.min(0.05, (ts - prev) / 1000);
+      prev = ts;
+      if (!inView) return;
+      const active = playing || needsRender || controls.autoRotate || ts < settleUntil;
+      if (!active) return;
+      if (mixer && playing) mixer.update(dt * speed);
+      controls.update();
+      renderer.render(scene, camera);
+      needsRender = false;
+    }
+    requestAnimationFrame(loop);
+    window.__CROQ3D_VIEW = { scene, camera, controls, renderer, sceneReady: true };
   }
-  requestAnimationFrame(loop);
-  window.__CROQ3D_VIEW = { scene, camera, controls, renderer, sceneReady: true };
+
+  if (loadBtn) loadBtn.addEventListener('click', start);
+  window.__CROQ3D = { ready: false, lazy: true };
+  window.__CROQ3D_START = start;
+  if ('IntersectionObserver' in window) {
+    const trigger = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        trigger.disconnect();
+        start();
+      }
+    }, { rootMargin: '500px 0px' });
+    trigger.observe(wrap);
+  } else {
+    start();
+  }
 }
 
 // Load the brand fonts through the FontFace API (fetch + ArrayBuffer).
@@ -382,16 +437,17 @@ async function loadFonts() {
 
 // ------------------------------------------------------------------ Boot
 function init() {
+  document.documentElement.classList.add('js');
   loadFonts();
   const expGrid = $('#expressions-grid');
-  EXPRESSIONS.forEach((e) => expGrid.insertAdjacentHTML('beforeend', tileMarkup('expressions', e)));
+  EXPRESSIONS.forEach((e, i) => expGrid.insertAdjacentHTML('beforeend', tileMarkup('expressions', e, i)));
   const poseGrid = $('#poses-grid');
-  POSES.forEach((p) => poseGrid.insertAdjacentHTML('beforeend', tileMarkup('poses', p)));
+  POSES.forEach((p, i) => poseGrid.insertAdjacentHTML('beforeend', tileMarkup('poses', p, i)));
   const svgGrid = $('#svg-grid');
-  SVGS.forEach((s) => {
+  SVGS.forEach((s, i) => {
     svgGrid.insertAdjacentHTML(
       'beforeend',
-      `<a class="svg-card" href="../svg/${s.file}" target="_blank" rel="noopener">
+      `<a class="svg-card" href="../svg/${s.file}" target="_blank" rel="noopener" data-reveal style="--i:${i}">
         <span class="svg-art"><img loading="lazy" src="../svg/${s.file}" alt="${s.name}"></span>
         <span class="svg-foot"><b>${s.name}</b><span>${s.note} · ${s.file}</span></span>
       </a>`
@@ -400,6 +456,7 @@ function init() {
   setupLightbox();
   setupSpritePlayer();
   setup3D();
+  setupReveal();
   const y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
 }

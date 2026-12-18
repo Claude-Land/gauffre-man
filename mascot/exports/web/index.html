@@ -3,16 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Croq’ Monsieur — mascotte 3D · bibliothèque d’assets</title>
-  <meta name="description" content="Bibliothèque d’assets de la mascotte Croq’ Monsieur : 9 expressions, 8 poses, 9 animations bouclables, spritesheets, SVG et modèle 3D GLB.">
+  <title>Croq’ Monsieur — showroom · mascotte 3D</title>
+  <meta name="description" content="Showroom de la mascotte Croq’ Monsieur : 9 expressions, 8 poses, 9 animations bouclables, spritesheets, SVG et modèle 3D GLB.">
+  <meta name="theme-color" content="#FFF6E9">
   <link rel="icon" type="image/svg+xml" href="../svg/mascot_icon.svg">
+  <link rel="preload" as="image" href="./concept/main_character_1024.webp">
   <link rel="stylesheet" href="./viewer.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Croq’ Monsieur — accueil">
-      <img src="../svg/mascot_icon.svg" alt="" width="40" height="40">
-      <span><b>CROQ</b><small>Croq’ Monsieur · bibliothèque d’assets</small></span>
+      <img src="../svg/mascot_icon.svg" alt="" width="44" height="44">
+      <span><b>CROQ<span class="brand-dot">.</span></b><small>Showroom · mascotte 3D</small></span>
     </a>
     <nav aria-label="Navigation principale">
       <a href="#expressions">Expressions</a>
@@ -27,50 +29,74 @@
     <!-- ============================ HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">Mascotte 3D · Croque-monsieur</span>
-        <h1>Croq’ Monsieur<span>.</span></h1>
-        <p class="lead">Un vrai croque-monsieur devenu mascotte : pain de mie toasté, jambon et fromage fondant. Un seul modèle 3D, décliné en expressions, poses et animations prêtes pour le web et le mobile.</p>
-        <div class="hero-cta">
+        <span class="eyebrow" data-reveal>Showroom · Mascotte 3D</span>
+        <h1 data-reveal style="--i:1">Croq’ Monsieur<span>.</span></h1>
+        <p class="lead" data-reveal style="--i:2">Un vrai croque-monsieur devenu mascotte : pain de mie toasté, jambon et fromage fondant. Un seul modèle 3D, décliné en expressions, poses et animations prêtes pour le web et le mobile.</p>
+        <div class="hero-cta" data-reveal style="--i:3">
           <a class="btn" href="#expressions">Explorer les expressions</a>
           <a class="btn ghost" href="#viewer3d">Voir en 3D</a>
         </div>
-        <dl class="stats">
+        <dl class="stats" data-reveal style="--i:4">
           <div><dt>9</dt><dd>expressions</dd></div>
           <div><dt>8</dt><dd>poses</dd></div>
           <div><dt>9</dt><dd>animations bouclables</dd></div>
           <div><dt>212</dt><dd>images 512 px</dd></div>
         </dl>
-        <p class="hero-links"><span>Personnage principal :</span>
+        <p class="hero-links" data-reveal style="--i:5"><span>Personnage principal :</span>
           <a href="../../concept/main_character/main_character.png" download>PNG 1600</a>
           <a href="./concept/main_character_1024.webp" download>WebP 1024</a>
           <a href="./concept/main_character_512.webp" download>WebP 512</a>
         </p>
       </div>
-      <div class="hero-art card">
+      <div class="hero-art card" data-reveal style="--i:2">
         <span class="ribbon">Pose signature · clin d’œil &amp; pouce levé</span>
-        <img src="./concept/main_character_1024.webp" alt="Croq’ Monsieur, le croque-monsieur mascotte, fait un clin d’œil et lève le pouce" width="1024" height="1024">
+        <span class="hero-sticker sticker-ketchup">Nouveau</span>
+        <span class="hero-sticker sticker-cheese">100 % fait maison</span>
+        <div class="hero-art-frame">
+          <span class="sparkle s1" aria-hidden="true">✦</span>
+          <span class="sparkle s2" aria-hidden="true">✦</span>
+          <span class="sparkle s3" aria-hidden="true">✦</span>
+          <img src="./concept/main_character_1024.webp" alt="Croq’ Monsieur, le croque-monsieur mascotte, fait un clin d’œil et lève le pouce" width="1024" height="1024">
+        </div>
+        <div class="hero-ticket">
+          <span class="ticket-label">Menu du jour</span>
+          <b>1 modèle 3D · 26 déclinaisons</b>
+        </div>
       </div>
     </section>
 
+    <!-- ============================ BANDEAU -->
+    <div class="ticker" aria-hidden="true">
+      <span>9 expressions</span><i>✦</i>
+      <span>8 poses</span><i>✦</i>
+      <span>9 animations</span><i>✦</i>
+      <span>1 modèle 3D</span><i>✦</i>
+      <span>212 images</span><i>✦</i>
+      <span>6 SVG</span>
+    </div>
+
     <!-- ============================ TURNAROUND -->
     <section class="views" aria-label="Vues de référence">
-      <figure class="view-card card">
-        <img src="./concept/front_view_640.webp" alt="Vue de face de Croq’ Monsieur" loading="lazy">
+      <figure class="view-card card" data-reveal style="--i:0">
+        <span class="view-tag">01</span>
+        <div class="view-art"><img src="./concept/front_view_640.webp" alt="Vue de face de Croq’ Monsieur" loading="lazy"></div>
         <figcaption><b>Face</b><span>Silhouette pain de mie, visage, garniture</span></figcaption>
       </figure>
-      <figure class="view-card card">
-        <img src="./concept/side_view_640.webp" alt="Vue de profil de Croq’ Monsieur" loading="lazy">
+      <figure class="view-card card" data-reveal style="--i:1">
+        <span class="view-tag">02</span>
+        <div class="view-art"><img src="./concept/side_view_640.webp" alt="Vue de profil de Croq’ Monsieur" loading="lazy"></div>
         <figcaption><b>Profil</b><span>Deux tranches, épaisseur et garniture</span></figcaption>
       </figure>
-      <figure class="view-card card">
-        <img src="./concept/back_view_640.webp" alt="Vue de dos de Croq’ Monsieur" loading="lazy">
+      <figure class="view-card card" data-reveal style="--i:2">
+        <span class="view-tag">03</span>
+        <div class="view-art"><img src="./concept/back_view_640.webp" alt="Vue de dos de Croq’ Monsieur" loading="lazy"></div>
         <figcaption><b>Dos</b><span>Marques de gaufrier peu profondes</span></figcaption>
       </figure>
     </section>
 
     <!-- ============================ EXPRESSIONS -->
     <section id="expressions" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="eyebrow">01 · Visages</span>
           <h2>9 expressions</h2>
@@ -83,7 +109,7 @@
 
     <!-- ============================ POSES -->
     <section id="poses" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="eyebrow">02 · Mises en situation</span>
           <h2>8 poses</h2>
@@ -96,7 +122,7 @@
 
     <!-- ============================ ANIMATIONS -->
     <section id="animations" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="eyebrow">03 · Mouvement</span>
           <h2>9 animations bouclables</h2>
@@ -105,8 +131,9 @@
         <span class="pill">16 i/s (12 i/s pour blink &amp; sad) · boucle parfaite</span>
       </div>
       <div class="anim-layout">
-        <div class="player card">
+        <div class="player card" data-reveal>
           <div class="canvas-stage">
+            <span class="live-tag">LIVE</span>
             <canvas id="anim-canvas" width="512" height="512" aria-label="Lecture de l’animation sélectionnée"></canvas>
             <span id="anim-frame" class="frame-tag">Image 1 / 32</span>
           </div>
@@ -123,13 +150,13 @@
           <div id="anim-info" class="player-info"></div>
           <div id="anim-dl" class="dl-row"></div>
         </div>
-        <div id="anim-list" class="anim-list" role="group" aria-label="Choisir une animation"></div>
+        <div id="anim-list" class="anim-list" role="group" aria-label="Choisir une animation" data-reveal style="--i:1"></div>
       </div>
     </section>
 
     <!-- ============================ 3D -->
     <section id="viewer3d" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="eyebrow">04 · Modèle 3D</span>
           <h2>Viewer 3D interactif</h2>
@@ -138,10 +165,12 @@
         <span class="pill">glTF 2.0 binaire · 9 clips intégrés</span>
       </div>
       <div class="three-layout">
-        <div class="three-card card">
+        <div class="three-card card" data-reveal>
           <div id="three-wrap">
+            <img id="three-poster" class="three-poster" src="./concept/main_character_1024.webp" alt="Aperçu de Croq’ Monsieur avant le chargement de la 3D" loading="lazy" width="1024" height="1024">
             <canvas id="three-canvas" aria-label="Viewer 3D du croque-monsieur"></canvas>
-            <div id="three-status" class="three-status">Chargement du modèle 3D…</div>
+            <div id="three-status" class="three-status">La 3D se charge à l’approche de la section…</div>
+            <button id="three-load" class="btn small three-load" type="button">Charger la 3D maintenant</button>
             <span class="orbit-hint">Glisser pour tourner · molette pour zoomer</span>
           </div>
           <div class="player-bar">
@@ -156,17 +185,17 @@
           </div>
         </div>
         <div class="three-side">
-          <div id="three-info" class="player-info card"></div>
-          <div id="clip-list" class="clip-list" role="group" aria-label="Clips d’animation 3D"></div>
-          <div id="three-dl" class="dl-row"></div>
-          <p class="note">Le GLB est autonome : textures, matériaux et animations sont intégrés. Sans WebGL, les spritesheets 2D prennent le relais.</p>
+          <div id="three-info" class="player-info card" data-reveal style="--i:1"></div>
+          <div id="clip-list" class="clip-list" role="group" aria-label="Clips d’animation 3D" data-reveal style="--i:2"></div>
+          <div id="three-dl" class="dl-row" data-reveal style="--i:3"></div>
+          <p class="note" data-reveal style="--i:4">Le GLB est autonome : textures, matériaux et animations sont intégrés. Sans WebGL, les spritesheets 2D prennent le relais. Le fichier de 10,9 Mo n’est téléchargé que lorsque la section approche de l’écran.</p>
         </div>
       </div>
     </section>
 
     <!-- ============================ KIT -->
     <section id="kit" class="section">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
           <span class="eyebrow">05 · Kit de marque</span>
           <h2>SVG &amp; ressources</h2>
@@ -174,23 +203,35 @@
         </div>
         <span class="pill">Vectoriel · textes convertis en tracés</span>
       </div>
+      <div class="palette-strip card" data-reveal>
+        <div class="palette-head">
+          <span class="eyebrow">Palette showroom</span>
+          <b>Crème, fromage doré &amp; ketchup</b>
+        </div>
+        <div class="palette-swatches">
+          <span class="swatch"><i style="--c:#FFF6E9"></i><b>Crème</b><small>#FFF6E9</small></span>
+          <span class="swatch"><i style="--c:#5C3317"></i><b>Brun grillé</b><small>#5C3317</small></span>
+          <span class="swatch"><i style="--c:#F5A623"></i><b>Fromage doré</b><small>#F5A623</small></span>
+          <span class="swatch"><i style="--c:#E5484D"></i><b>Ketchup</b><small>#E5484D</small></span>
+        </div>
+      </div>
       <div id="svg-grid" class="svg-grid"></div>
       <div class="resources">
-        <a class="res-card card" href="../manifest.json"><b>manifest.json</b><span>Catalogue complet : fichiers, tailles, formats et métadonnées.</span></a>
-        <a class="res-card card" href="../../README.md"><b>README.md</b><span>Mode d’emploi, arborescence, commandes de régénération et limites.</span></a>
-        <a class="res-card card" href="../../concept/analysis.md"><b>analysis.md</b><span>Analyse de la référence et choix de direction artistique.</span></a>
-        <a class="res-card card" href="../../concept/character_sheet.png"><b>Planche de personnage</b><span>Vue d’ensemble 2400 × 1600 (PNG).</span></a>
-        <a class="res-card card" href="../sheets/expressions_sheet.png"><b>Planche expressions</b><span>Les 9 expressions légendées (PNG).</span></a>
-        <a class="res-card card" href="../sheets/poses_sheet.png"><b>Planche poses</b><span>Les 8 poses légendées (PNG).</span></a>
-        <a class="res-card card" href="../sheets/animations_sheet.png"><b>Planche animations</b><span>Les 9 animations en images clés (PNG).</span></a>
-        <a class="res-card card" href="../3d/croq_monsieur.glb"><b>croq_monsieur.glb</b><span>Modèle 3D et clips d’animation (glTF 2.0 binaire).</span></a>
+        <a class="res-card card" href="../manifest.json" data-reveal style="--i:0"><b>manifest.json</b><span>Catalogue complet : fichiers, tailles, formats et métadonnées.</span></a>
+        <a class="res-card card" href="../../README.md" data-reveal style="--i:1"><b>README.md</b><span>Mode d’emploi, arborescence, commandes de régénération et limites.</span></a>
+        <a class="res-card card" href="../../concept/analysis.md" data-reveal style="--i:2"><b>analysis.md</b><span>Analyse de la référence et choix de direction artistique.</span></a>
+        <a class="res-card card" href="../../concept/character_sheet.png" data-reveal style="--i:3"><b>Planche de personnage</b><span>Vue d’ensemble 2400 × 1600 (PNG).</span></a>
+        <a class="res-card card" href="../sheets/expressions_sheet.png" data-reveal style="--i:4"><b>Planche expressions</b><span>Les 9 expressions légendées (PNG).</span></a>
+        <a class="res-card card" href="../sheets/poses_sheet.png" data-reveal style="--i:5"><b>Planche poses</b><span>Les 8 poses légendées (PNG).</span></a>
+        <a class="res-card card" href="../sheets/animations_sheet.png" data-reveal style="--i:6"><b>Planche animations</b><span>Les 9 animations en images clés (PNG).</span></a>
+        <a class="res-card card" href="../3d/croq_monsieur.glb" data-reveal style="--i:7"><b>croq_monsieur.glb</b><span>Modèle 3D et clips d’animation (glTF 2.0 binaire).</span></a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <img src="../svg/mascot_icon.svg" alt="" width="34" height="34">
-    <span>Croq’ Monsieur — bibliothèque d’assets · 100 % issue d’un seul modèle 3D procédural (Three.js) · <span id="year"></span></span>
+    <span>Croq’ Monsieur — showroom d’assets · 100 % issu d’un seul modèle 3D procédural (Three.js) · <span id="year"></span></span>
   </footer>
 
   <!-- Lightbox -->

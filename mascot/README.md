@@ -12,7 +12,7 @@ python3 -m http.server 8080 --directory mascot
 # Ouvrir http://localhost:8080/exports/web/index.html
 ```
 
-Le viewer web (autonome) contient : galerie d’expressions et de poses avec lightbox et téléchargements, lecteur de spritesheets 2D, viewer 3D interactif du GLB (orbite, zoom, 9 clips), kit SVG. Il faut le servir en HTTP (les navigateurs bloquent `fetch` et les modules 3D en `file://`).
+Le showroom web (autonome) contient : galerie d’expressions et de poses avec lightbox et téléchargements, lecteur de spritesheets 2D, viewer 3D interactif du GLB (orbite, zoom, 9 clips), kit SVG et palette de la direction artistique. La direction artistique reprend la palette crème `#FFF6E9`, brun grillé `#5C3317`, fromage doré `#F5A623` et ketchup `#E5484D`, avec des cartes façon menu de food-truck et des apparitions au scroll. Le GLB de 10,9 Mo n’est chargé qu’à l’approche de la section 3D (ou sur clic) pour ne pas bloquer le premier affichage. Il faut le servir en HTTP (les navigateurs bloquent `fetch` et les modules 3D en `file://`).
 
 ## Arborescence
 
@@ -165,9 +165,9 @@ node scripts/build_library.js
 # 5) Planches de présentation (Chromium, sans WebGL)
 node scripts/build_sheets.js
 
-# 6) Viewer web
-npx esbuild scripts/viewer_src/main.js --bundle --minify --format=iife --target=es2020 \
-  --outfile=mascot/exports/web/viewer.js
+# 6) Showroom web (bundle + contrôles statiques)
+npm run build
+npm test
 
 # 7) Catalogue
 node scripts/build_manifest.js
