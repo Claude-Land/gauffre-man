@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Icône Croq' Monsieur</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc766"/>
+      <stop offset="0.55" stop-color="#f39a3c"/>
+      <stop offset="1" stop-color="#e56a2d"/>
+    </linearGradient>
+    <linearGradient id="toastBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe09a"/>
+      <stop offset="1" stop-color="#f6b84d"/>
+    </linearGradient>
+    <linearGradient id="crustBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf792c"/>
+      <stop offset="1" stop-color="#9e4d18"/>
+    </linearGradient>
+    <clipPath id="clipToast">
+      <path d="M 256 124 C 226 124 208 98 178 98 C 148 98 138 124 140 152 C 142 178 148 190 146 214 C 142 262 136 312 140 362 C 144 416 172 454 220 460 C 236 462 246 460 256 460 C 266 460 276 462 292 460 C 340 454 368 416 372 362 C 376 312 370 262 366 214 C 364 190 370 178 372 152 C 374 124 364 98 334 98 C 304 98 286 124 256 124 Z"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="128" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="128" fill="none" stroke="#b4551f" stroke-width="10" opacity="0.35"/>
+  <rect x="42" y="42" width="428" height="428" rx="104" fill="none" stroke="#fff3df" stroke-width="5" opacity="0.55" stroke-dasharray="2 14" stroke-linecap="round"/>
+
+  <!-- cheese & ham peeking -->
+  <path d="M 170 118 C 118 138 92 196 92 260 C 92 300 104 330 96 372 C 90 410 104 442 132 452 C 126 420 132 398 140 372 C 134 328 142 282 146 242 C 150 204 148 160 170 118 Z" fill="#ff8f97" stroke="#d9656f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M 166 190 C 126 224 112 280 118 328 C 124 368 110 398 118 430 C 126 456 152 468 178 466 C 170 440 176 418 184 398 C 174 354 180 302 174 262 C 170 232 172 210 166 190 Z" fill="#ffcf4a" stroke="#dd9820" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- toast -->
+  <path d="M 256 114 C 226 114 208 88 178 88 C 146 88 132 116 134 150 C 136 176 144 190 142 214 C 138 262 132 312 136 364 C 140 420 170 462 220 468 C 236 470 246 468 256 468 C 266 468 276 470 292 468 C 342 462 372 420 376 364 C 380 312 374 262 370 214 C 368 190 376 176 378 150 C 380 116 366 88 334 88 C 304 88 286 114 256 114 Z" fill="url(#crustBg)" stroke="#7f3a12" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M 256 124 C 226 124 208 98 178 98 C 148 98 138 124 140 152 C 142 178 148 190 146 214 C 142 262 136 312 140 362 C 144 416 172 454 220 460 C 236 462 246 460 256 460 C 266 460 276 462 292 460 C 340 454 368 416 372 362 C 376 312 370 262 366 214 C 364 190 370 178 372 152 C 374 124 364 98 334 98 C 304 98 286 124 256 124 Z" fill="url(#toastBg)" stroke="#ffd47c" stroke-width="5"/>
+  <g clip-path="url(#clipToast)" opacity="0.38" stroke="#b5651d" stroke-width="6" fill="none" stroke-linecap="round">
+    <path d="M 136 190 C 200 180 312 180 376 190"/>
+    <path d="M 134 250 C 200 244 312 244 378 250"/>
+    <path d="M 134 310 C 200 306 312 306 378 310"/>
+    <path d="M 136 370 C 202 368 310 368 376 370"/>
+    <path d="M 190 96 C 182 180 180 380 192 464"/>
+    <path d="M 322 96 C 330 180 332 380 320 464"/>
+  </g>
+
+  <!-- cheese drip -->
+  <path d="M 332 436 C 344 436 352 446 352 462 C 354 482 364 500 358 518 C 352 534 330 534 324 518 C 320 504 326 490 324 476 C 322 460 318 450 320 444 C 322 438 326 436 332 436 Z" fill="#ffcf4a" stroke="#dd9820" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- face -->
+  <path d="M 176 276 C 192 258 214 256 230 268" fill="none" stroke="#3a1c10" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 286 266 C 306 250 334 254 346 272" fill="none" stroke="#3a1c10" stroke-width="13" stroke-linecap="round"/>
+  <path d="M 180 318 C 194 294 220 294 234 318" fill="none" stroke="#2a130b" stroke-width="15" stroke-linecap="round"/>
+  <path d="M 181 318 L 170 328 M 233 318 L 243 328" stroke="#2a130b" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="310" cy="316" rx="29" ry="36" fill="#2a130b"/>
+  <circle cx="300" cy="301" r="11" fill="#fffaf2"/>
+  <circle cx="320" cy="332" r="5" fill="#fffaf2" opacity="0.85"/>
+  <ellipse cx="172" cy="368" rx="22" ry="12" fill="#ff8b66" opacity="0.8"/>
+  <ellipse cx="344" cy="368" rx="22" ry="12" fill="#ff8b66" opacity="0.8"/>
+  <path d="M 218 368 C 234 378 280 378 298 364 C 298 402 278 430 258 430 C 238 430 216 404 218 368 Z" fill="#5a1f12" stroke="#3a120a" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M 232 422 C 244 406 272 406 284 422 C 276 429 266 431 258 431 C 250 431 240 428 232 422 Z" fill="#ff8177"/>
+  <path d="M 224 375 C 238 382 276 382 292 371 L 290 384 C 272 392 244 392 226 386 Z" fill="#fffaf2"/>
+
+  <!-- sparkles -->
+  <path d="M 410 146 C 413 124 418 119 436 115 C 418 111 413 106 410 84 C 407 106 402 111 384 115 C 402 119 407 124 410 146 Z" fill="#fff6e2" stroke="#b4551f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 96 312 C 98 296 102 292 116 289 C 102 286 98 282 96 266 C 94 282 90 286 76 289 C 90 292 94 296 96 312 Z" fill="#fff6e2" stroke="#b4551f" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="404" cy="206" r="9" fill="#fff6e2"/>
+</svg>

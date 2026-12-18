@@ -1,0 +1,29 @@
+{
+  "id": "blink",
+  "label": "Blink",
+  "labelFr": "Clignement",
+  "description": "Clignement des yeux rapide, avec micro-mouvement des sourcils.",
+  "fps": 12,
+  "frames": 12,
+  "durationMs": 1000,
+  "loop": true,
+  "frameSize": {
+    "width": 512,
+    "height": 512
+  },
+  "background": "transparent",
+  "files": [
+    "frame_00.png",
+    "frame_01.png",
+    "frame_02.png",
+    "frame_03.png",
+    "frame_04.png",
+    "frame_05.png",
+    "frame_06.png",
+    "frame_07.png",
+    "frame_08.png",
+    "frame_09.png",
+    "frame_10.png",
+    "frame_11.png"
+  ]
+}

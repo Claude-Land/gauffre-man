@@ -1,0 +1,3872 @@
+{
+  "name": "Croq’ Monsieur",
+  "slug": "croq-monsieur",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-17T10:57:31.146Z",
+  "language": "fr",
+  "summary": "Bibliothèque d’assets d’une mascotte croque-monsieur 3D cartoon : pain de mie toasté à deux lobes, marques de gaufrier peu profondes, jambon et fromage fondant, gants crème et baskets orange. Tous les assets proviennent du même modèle 3D procédural (Three.js).",
+  "pipeline": {
+    "model": "Three.js 0.170 — modèle procédural construit en code (src/character.js)",
+    "rendering": "Chromium headless (Playwright) + WebGL SwiftShader, tone mapping ACES, alpha transparent",
+    "postProcessing": "Sharp — PNG RGBA sans perte (compression 9, effort 10), WebP qualité 86–90",
+    "sheets": "HTML/CSS + Fredoka & Nunito, capture Chromium 2400–2560 px",
+    "sourceRoot": "src/, scripts/"
+  },
+  "character": {
+    "name": "Croq’ Monsieur",
+    "tagline": "Un vrai croque-monsieur devenu mascotte.",
+    "palette": [
+      {
+        "role": "Pain doré",
+        "hex": "#F7BF58"
+      },
+      {
+        "role": "Croûte toastée",
+        "hex": "#C06A24"
+      },
+      {
+        "role": "Fromage fondu",
+        "hex": "#FFC83D"
+      },
+      {
+        "role": "Jambon rose",
+        "hex": "#F58A8F"
+      },
+      {
+        "role": "Gants crème",
+        "hex": "#FFF1DD"
+      },
+      {
+        "role": "Baskets orange",
+        "hex": "#F5A03C"
+      },
+      {
+        "role": "Yeux & cacao",
+        "hex": "#3A1C10"
+      },
+      {
+        "role": "Joues pêche",
+        "hex": "#FF8B66"
+      }
+    ],
+    "features": [
+      "Pain de mie à deux lobes, croûte dorée, mie claire et poreuse",
+      "Marques carrées de gaufrier nettes mais peu profondes (quadrillage 4 × 5)",
+      "Jambon rose et fromage fondu visibles entre les deux tranches, bords ondulés",
+      "Un fromage coulant au coin inférieur droit",
+      "Grands yeux noirs brillants, sourcils mobiles, joues pêche, 8 bouches",
+      "Gants crème à revers et baskets orange à embout crème, lacets et liserés",
+      "Proportions cartoon : pain ≈ 2/3 de la hauteur, jambes courtes, gants et chaussures surdimensionnés"
+    ]
+  },
+  "concept": {
+    "sheet": {
+      "path": "concept/character_sheet.png",
+      "bytes": 1544118,
+      "webp": "concept/character_sheet.webp",
+      "format": "PNG RGBA",
+      "width": 2400,
+      "height": 1600,
+      "role": "Planche de personnage : personnage principal, face/profil/dos, fiche et palette"
+    },
+    "analysis": {
+      "path": "concept/analysis.md",
+      "bytes": 8628,
+      "role": "Analyse de la référence, direction artistique, limites"
+    },
+    "views": [
+      {
+        "id": "main_character",
+        "role": "Personnage principal — pose signature (clin d’œil & pouce levé)",
+        "full": {
+          "path": "concept/main_character/main_character.png",
+          "bytes": 408622,
+          "format": "PNG RGBA transparent",
+          "width": 1600,
+          "height": 1024
+        },
+        "web": {
+          "png": {
+            "path": "exports/web/concept/main_character_1024.png",
+            "bytes": 201286
+          },
+          "webp": {
+            "path": "exports/web/concept/main_character_1024.webp",
+            "bytes": 120726
+          },
+          "webp512": {
+            "path": "exports/web/concept/main_character_512.webp",
+            "bytes": 46964
+          }
+        }
+      },
+      {
+        "id": "front_view",
+        "role": "Vue de face — pose neutre",
+        "full": {
+          "path": "concept/front_view/front_view.png",
+          "bytes": 246757,
+          "format": "PNG RGBA transparent",
+          "width": 1200,
+          "height": 640
+        },
+        "web": {
+          "png": {
+            "path": "exports/web/concept/front_view_640.png",
+            "bytes": 90995
+          },
+          "webp": {
+            "path": "exports/web/concept/front_view_640.webp",
+            "bytes": 58118
+          },
+          "webp512": {
+            "path": "exports/web/concept/front_view_512.webp",
+            "bytes": 40064
+          }
+        }
+      },
+      {
+        "id": "side_view",
+        "role": "Vue de profil — pose neutre",
+        "full": {
+          "path": "concept/side_view/side_view.png",
+          "bytes": 115187,
+          "format": "PNG RGBA transparent",
+          "width": 1200,
+          "height": 640
+        },
+        "web": {
+          "png": {
+            "path": "exports/web/concept/side_view_640.png",
+            "bytes": 42816
+          },
+          "webp": {
+            "path": "exports/web/concept/side_view_640.webp",
+            "bytes": 38168
+          },
+          "webp512": {
+            "path": "exports/web/concept/side_view_512.webp",
+            "bytes": 26016
+          }
+        }
+      },
+      {
+        "id": "back_view",
+        "role": "Vue de dos — pose neutre",
+        "full": {
+          "path": "concept/back_view/back_view.png",
+          "bytes": 242227,
+          "format": "PNG RGBA transparent",
+          "width": 1200,
+          "height": 640
+        },
+        "web": {
+          "png": {
+            "path": "exports/web/concept/back_view_640.png",
+            "bytes": 86330
+          },
+          "webp": {
+            "path": "exports/web/concept/back_view_640.webp",
+            "bytes": 48884
+          },
+          "webp512": {
+            "path": "exports/web/concept/back_view_512.webp",
+            "bytes": 35102
+          }
+        }
+      }
+    ]
+  },
+  "expressions": [
+    {
+      "id": "happy",
+      "label": "Heureux",
+      "png1024": {
+        "path": "expressions/happy.png",
+        "bytes": 180323,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/happy.png",
+          "bytes": 62568
+        },
+        "webp512": {
+          "path": "exports/web/expressions/happy.webp",
+          "bytes": 40824
+        }
+      }
+    },
+    {
+      "id": "very_enthusiastic",
+      "label": "Très enthousiaste",
+      "png1024": {
+        "path": "expressions/very_enthusiastic.png",
+        "bytes": 187734,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/very_enthusiastic.png",
+          "bytes": 65741
+        },
+        "webp512": {
+          "path": "exports/web/expressions/very_enthusiastic.webp",
+          "bytes": 51626
+        }
+      }
+    },
+    {
+      "id": "surprised",
+      "label": "Surpris",
+      "png1024": {
+        "path": "expressions/surprised.png",
+        "bytes": 183800,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/surprised.png",
+          "bytes": 63134
+        },
+        "webp512": {
+          "path": "exports/web/expressions/surprised.webp",
+          "bytes": 43176
+        }
+      }
+    },
+    {
+      "id": "angry",
+      "label": "En colère",
+      "png1024": {
+        "path": "expressions/angry.png",
+        "bytes": 187263,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/angry.png",
+          "bytes": 64998
+        },
+        "webp512": {
+          "path": "exports/web/expressions/angry.webp",
+          "bytes": 47512
+        }
+      }
+    },
+    {
+      "id": "sad",
+      "label": "Triste",
+      "png1024": {
+        "path": "expressions/sad.png",
+        "bytes": 184172,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/sad.png",
+          "bytes": 62816
+        },
+        "webp512": {
+          "path": "exports/web/expressions/sad.webp",
+          "bytes": 41176
+        }
+      }
+    },
+    {
+      "id": "tired",
+      "label": "Fatigué",
+      "png1024": {
+        "path": "expressions/tired.png",
+        "bytes": 190936,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/tired.png",
+          "bytes": 65931
+        },
+        "webp512": {
+          "path": "exports/web/expressions/tired.webp",
+          "bytes": 45110
+        }
+      }
+    },
+    {
+      "id": "proud",
+      "label": "Fier",
+      "png1024": {
+        "path": "expressions/proud.png",
+        "bytes": 187244,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/proud.png",
+          "bytes": 65774
+        },
+        "webp512": {
+          "path": "exports/web/expressions/proud.webp",
+          "bytes": 45794
+        }
+      }
+    },
+    {
+      "id": "in_love",
+      "label": "Amoureux",
+      "png1024": {
+        "path": "expressions/in_love.png",
+        "bytes": 184213,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/in_love.png",
+          "bytes": 63928
+        },
+        "webp512": {
+          "path": "exports/web/expressions/in_love.webp",
+          "bytes": 46792
+        }
+      }
+    },
+    {
+      "id": "mischievous",
+      "label": "Malicieux",
+      "png1024": {
+        "path": "expressions/mischievous.png",
+        "bytes": 185828,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/expressions/mischievous.png",
+          "bytes": 62619
+        },
+        "webp512": {
+          "path": "exports/web/expressions/mischievous.webp",
+          "bytes": 40448
+        }
+      }
+    }
+  ],
+  "poses": [
+    {
+      "id": "neutral",
+      "label": "Debout, pose neutre",
+      "png1024": {
+        "path": "poses/neutral.png",
+        "bytes": 169632,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/neutral.png",
+          "bytes": 58448
+        },
+        "webp512": {
+          "path": "exports/web/poses/neutral.webp",
+          "bytes": 38168
+        }
+      }
+    },
+    {
+      "id": "running",
+      "label": "En train de courir",
+      "png1024": {
+        "path": "poses/running.png",
+        "bytes": 175051,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/running.png",
+          "bytes": 61019
+        },
+        "webp512": {
+          "path": "exports/web/poses/running.webp",
+          "bytes": 40872
+        }
+      }
+    },
+    {
+      "id": "jumping",
+      "label": "En train de sauter",
+      "png1024": {
+        "path": "poses/jumping.png",
+        "bytes": 176203,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/jumping.png",
+          "bytes": 62230
+        },
+        "webp512": {
+          "path": "exports/web/poses/jumping.webp",
+          "bytes": 45490
+        }
+      }
+    },
+    {
+      "id": "dancing",
+      "label": "En train de danser",
+      "png1024": {
+        "path": "poses/dancing.png",
+        "bytes": 173437,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/dancing.png",
+          "bytes": 61119
+        },
+        "webp512": {
+          "path": "exports/web/poses/dancing.webp",
+          "bytes": 47840
+        }
+      }
+    },
+    {
+      "id": "thumbs_up",
+      "label": "Pouce levé",
+      "png1024": {
+        "path": "poses/thumbs_up.png",
+        "bytes": 177554,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/thumbs_up.png",
+          "bytes": 61339
+        },
+        "webp512": {
+          "path": "exports/web/poses/thumbs_up.webp",
+          "bytes": 45334
+        }
+      }
+    },
+    {
+      "id": "sleeping",
+      "label": "En train de dormir",
+      "png1024": {
+        "path": "poses/sleeping.png",
+        "bytes": 181363,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/sleeping.png",
+          "bytes": 65590
+        },
+        "webp512": {
+          "path": "exports/web/poses/sleeping.webp",
+          "bytes": 43896
+        }
+      }
+    },
+    {
+      "id": "presenting",
+      "label": "Présente un croque-monsieur",
+      "png1024": {
+        "path": "poses/presenting.png",
+        "bytes": 165231,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/presenting.png",
+          "bytes": 59071
+        },
+        "webp512": {
+          "path": "exports/web/poses/presenting.webp",
+          "bytes": 45102
+        }
+      }
+    },
+    {
+      "id": "eating",
+      "label": "En train de manger",
+      "png1024": {
+        "path": "poses/eating.png",
+        "bytes": 176558,
+        "format": "PNG RGBA transparent",
+        "width": 1024,
+        "height": 1024
+      },
+      "web": {
+        "png512": {
+          "path": "exports/web/poses/eating.png",
+          "bytes": 60704
+        },
+        "webp512": {
+          "path": "exports/web/poses/eating.webp",
+          "bytes": 42788
+        }
+      }
+    }
+  ],
+  "animations": [
+    {
+      "id": "idle",
+      "labelFr": "Respiration",
+      "fps": 16,
+      "frames": 32,
+      "durationMs": 2000,
+      "loop": true,
+      "description": "Respiration douce, léger balancement, clignement naturel et étincelles discrètes.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/idle/",
+      "metadata": "animations/idle/metadata.json",
+      "frameBytesTotal": 1793952,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/idle.png",
+          "bytes": 676223,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 1024
+        },
+        "webp": {
+          "path": "exports/spritesheets/idle.webp",
+          "bytes": 465934,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 1024
+        },
+        "json": {
+          "path": "exports/spritesheets/idle.json",
+          "bytes": 2779,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 4,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "walk",
+      "labelFr": "Marche",
+      "fps": 16,
+      "frames": 24,
+      "durationMs": 1500,
+      "loop": true,
+      "description": "Marche en 3/4 : pas alternés, rebond du pain et balancement des bras.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/walk/",
+      "metadata": "animations/walk/metadata.json",
+      "frameBytesTotal": 1297937,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/walk.png",
+          "bytes": 493983,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 768
+        },
+        "webp": {
+          "path": "exports/spritesheets/walk.webp",
+          "bytes": 344856,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 768
+        },
+        "json": {
+          "path": "exports/spritesheets/walk.json",
+          "bytes": 2163,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 3,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "run",
+      "labelFr": "Course",
+      "fps": 16,
+      "frames": 16,
+      "durationMs": 1000,
+      "loop": true,
+      "description": "Course énergique avec foulée ample, lignes de vitesse et poussière.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/run/",
+      "metadata": "animations/run/metadata.json",
+      "frameBytesTotal": 854314,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/run.png",
+          "bytes": 332164,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 512
+        },
+        "webp": {
+          "path": "exports/spritesheets/run.webp",
+          "bytes": 248670,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 512
+        },
+        "json": {
+          "path": "exports/spritesheets/run.json",
+          "bytes": 1550,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 2,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "jump",
+      "labelFr": "Saut",
+      "fps": 16,
+      "frames": 24,
+      "durationMs": 1500,
+      "loop": true,
+      "description": "Squash d’appel, impulsion, suspension jambes repliées puis atterrissage amorti.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/jump/",
+      "metadata": "animations/jump/metadata.json",
+      "frameBytesTotal": 1191603,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/jump.png",
+          "bytes": 466108,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 768
+        },
+        "webp": {
+          "path": "exports/spritesheets/jump.webp",
+          "bytes": 357588,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 768
+        },
+        "json": {
+          "path": "exports/spritesheets/jump.json",
+          "bytes": 2161,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 3,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "dance",
+      "labelFr": "Danse",
+      "fps": 16,
+      "frames": 32,
+      "durationMs": 2000,
+      "loop": true,
+      "description": "Danse joyeuse : déhanché, bras alternés, notes de musique et étincelles.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/dance/",
+      "metadata": "animations/dance/metadata.json",
+      "frameBytesTotal": 1978637,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/dance.png",
+          "bytes": 774034,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 1024
+        },
+        "webp": {
+          "path": "exports/spritesheets/dance.webp",
+          "bytes": 645356,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 1024
+        },
+        "json": {
+          "path": "exports/spritesheets/dance.json",
+          "bytes": 2776,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 4,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "celebrate",
+      "labelFr": "Célébration",
+      "fps": 16,
+      "frames": 32,
+      "durationMs": 2000,
+      "loop": true,
+      "description": "Célébration : petits sauts, bras en triomphe, confettis et étincelles.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/celebrate/",
+      "metadata": "animations/celebrate/metadata.json",
+      "frameBytesTotal": 1814805,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/celebrate.png",
+          "bytes": 716511,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 1024
+        },
+        "webp": {
+          "path": "exports/spritesheets/celebrate.webp",
+          "bytes": 610232,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 1024
+        },
+        "json": {
+          "path": "exports/spritesheets/celebrate.json",
+          "bytes": 2796,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 4,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 768,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "blink",
+      "labelFr": "Clignement",
+      "fps": 12,
+      "frames": 12,
+      "durationMs": 1000,
+      "loop": true,
+      "description": "Clignement des yeux rapide, avec micro-mouvement des sourcils.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/blink/",
+      "metadata": "animations/blink/metadata.json",
+      "frameBytesTotal": 688204,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/blink.png",
+          "bytes": 243847,
+          "format": "PNG RGBA transparent",
+          "width": 1536,
+          "height": 512
+        },
+        "webp": {
+          "path": "exports/spritesheets/blink.webp",
+          "bytes": 176288,
+          "format": "WebP alpha",
+          "width": 1536,
+          "height": 512
+        },
+        "json": {
+          "path": "exports/spritesheets/blink.json",
+          "bytes": 1256,
+          "format": "JSON — cellules 256 × 256, grille 6 colonnes"
+        },
+        "columns": 6,
+        "rows": 2,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "sad",
+      "labelFr": "Tristesse",
+      "fps": 12,
+      "frames": 24,
+      "durationMs": 2000,
+      "loop": true,
+      "description": "Affaissement du corps, regard humide, larmes qui coulent et petit soupir.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/sad/",
+      "metadata": "animations/sad/metadata.json",
+      "frameBytesTotal": 1298284,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/sad.png",
+          "bytes": 485046,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 768
+        },
+        "webp": {
+          "path": "exports/spritesheets/sad.webp",
+          "bytes": 330348,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 768
+        },
+        "json": {
+          "path": "exports/spritesheets/sad.json",
+          "bytes": 2163,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 3,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 512,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    },
+    {
+      "id": "surprised",
+      "labelFr": "Surprise",
+      "fps": 16,
+      "frames": 16,
+      "durationMs": 1000,
+      "loop": true,
+      "description": "Réaction de surprise : redressement vif, bras écartés, point d’exclamation et goutte de sueur.",
+      "frameSize": {
+        "width": 512,
+        "height": 512
+      },
+      "framesFolder": "animations/surprised/",
+      "metadata": "animations/surprised/metadata.json",
+      "frameBytesTotal": 931956,
+      "spritesheet": {
+        "png": {
+          "path": "exports/spritesheets/surprised.png",
+          "bytes": 367171,
+          "format": "PNG RGBA transparent",
+          "width": 2048,
+          "height": 512
+        },
+        "webp": {
+          "path": "exports/spritesheets/surprised.webp",
+          "bytes": 268628,
+          "format": "WebP alpha",
+          "width": 2048,
+          "height": 512
+        },
+        "json": {
+          "path": "exports/spritesheets/surprised.json",
+          "bytes": 1570,
+          "format": "JSON — cellules 256 × 256, grille 8 colonnes"
+        },
+        "columns": 8,
+        "rows": 2,
+        "cellSize": {
+          "width": 256,
+          "height": 256
+        },
+        "frameRects": [
+          {
+            "x": 0,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 0,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 0,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 256,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 512,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 768,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1024,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1280,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1536,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          },
+          {
+            "x": 1792,
+            "y": 256,
+            "w": 256,
+            "h": 256
+          }
+        ]
+      }
+    }
+  ],
+  "svg": [
+    {
+      "path": "exports/svg/mascot_flat.svg",
+      "bytes": 9715,
+      "role": "Mascotte plate — illustration vectorielle complète",
+      "viewBox": "600 × 740",
+      "format": "SVG 1.1 (textes en tracés)"
+    },
+    {
+      "path": "exports/svg/mascot_icon.svg",
+      "bytes": 5298,
+      "role": "Icône d’application / favicon",
+      "viewBox": "512 × 512",
+      "format": "SVG 1.1 (textes en tracés)"
+    },
+    {
+      "path": "exports/svg/badge_croq.svg",
+      "bytes": 20980,
+      "role": "Badge rond « CROQ — CROQUE-MONSIEUR »",
+      "viewBox": "512 × 512",
+      "format": "SVG 1.1 (textes en tracés)"
+    },
+    {
+      "path": "exports/svg/logo_horizontal.svg",
+      "bytes": 42725,
+      "role": "Logo horizontal avec signature",
+      "viewBox": "1000 × 280",
+      "format": "SVG 1.1 (textes en tracés)"
+    },
+    {
+      "path": "exports/svg/palette.svg",
+      "bytes": 200870,
+      "role": "Palette des 8 couleurs de la mascotte",
+      "viewBox": "1120 × 460",
+      "format": "SVG 1.1 (textes en tracés)"
+    },
+    {
+      "path": "exports/svg/pattern_gaufrier.svg",
+      "bytes": 2176,
+      "role": "Motif sans couture gaufrier & pain toasté",
+      "viewBox": "360 × 360",
+      "format": "SVG 1.1 (textes en tracés)"
+    }
+  ],
+  "sheets": [
+    {
+      "path": "concept/character_sheet.png",
+      "bytes": 1544118,
+      "webp": "concept/character_sheet.webp",
+      "role": "Planche de personnage 2400 × 1600"
+    },
+    {
+      "path": "exports/sheets/expressions_sheet.png",
+      "bytes": 1442349,
+      "webp": "exports/sheets/expressions_sheet.webp",
+      "role": "Planche des 9 expressions 2400 × 1900"
+    },
+    {
+      "path": "exports/sheets/poses_sheet.png",
+      "bytes": 1880253,
+      "webp": "exports/sheets/poses_sheet.webp",
+      "role": "Planche des 8 poses 2560 × 1640"
+    },
+    {
+      "path": "exports/sheets/animations_sheet.png",
+      "bytes": 1721587,
+      "webp": "exports/sheets/animations_sheet.webp",
+      "role": "Planche des 9 animations 2400 × 1900"
+    }
+  ],
+  "web": {
+    "entry": "exports/web/index.html",
+    "description": "Viewer autonome : galerie d’expressions et de poses, lecteur de spritesheets 2D, viewer 3D GLB interactif, kit SVG.",
+    "files": [
+      {
+        "path": "exports/web/index.html",
+        "bytes": 10982
+      },
+      {
+        "path": "exports/web/viewer.css",
+        "bytes": 17052
+      },
+      {
+        "path": "exports/web/viewer.js",
+        "bytes": 609632
+      }
+    ],
+    "fonts": [
+      {
+        "path": "exports/web/fonts/fredoka-latin-500-normal.woff2",
+        "bytes": 15800,
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "path": "exports/web/fonts/fredoka-latin-600-normal.woff2",
+        "bytes": 16012,
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "path": "exports/web/fonts/fredoka-latin-700-normal.woff2",
+        "bytes": 15456,
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "path": "exports/web/fonts/nunito-latin-400-normal.woff2",
+        "bytes": 16292,
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "path": "exports/web/fonts/nunito-latin-600-normal.woff2",
+        "bytes": 16540,
+        "license": "SIL Open Font License 1.1"
+      },
+      {
+        "path": "exports/web/fonts/nunito-latin-700-normal.woff2",
+        "bytes": 16312,
+        "license": "SIL Open Font License 1.1"
+      }
+    ],
+    "serve": "python3 -m http.server 8080 --directory mascot → http://localhost:8080/exports/web/index.html"
+  },
+  "model3d": {
+    "path": "exports/3d/croq_monsieur.glb",
+    "bytes": 11410932,
+    "format": "glTF 2.0 binaire (GLB)",
+    "scenes": 1,
+    "nodes": 344,
+    "materials": 44,
+    "embeddedTextures": 8,
+    "clips": [
+      {
+        "name": "idle",
+        "labelFr": "Respiration",
+        "frames": 32,
+        "fps": 16,
+        "duration": 2,
+        "loop": true,
+        "channels": 11,
+        "propChannels": 0
+      },
+      {
+        "name": "walk",
+        "labelFr": "Marche",
+        "frames": 24,
+        "fps": 16,
+        "duration": 1.5,
+        "loop": true,
+        "channels": 13,
+        "propChannels": 0
+      },
+      {
+        "name": "run",
+        "labelFr": "Course",
+        "frames": 16,
+        "fps": 16,
+        "duration": 1,
+        "loop": true,
+        "channels": 23,
+        "propChannels": 6
+      },
+      {
+        "name": "jump",
+        "labelFr": "Saut",
+        "frames": 24,
+        "fps": 16,
+        "duration": 1.5,
+        "loop": true,
+        "channels": 21,
+        "propChannels": 6
+      },
+      {
+        "name": "dance",
+        "labelFr": "Danse",
+        "frames": 32,
+        "fps": 16,
+        "duration": 2,
+        "loop": true,
+        "channels": 27,
+        "propChannels": 12
+      },
+      {
+        "name": "celebrate",
+        "labelFr": "Célébration",
+        "frames": 32,
+        "fps": 16,
+        "duration": 2,
+        "loop": true,
+        "channels": 57,
+        "propChannels": 41
+      },
+      {
+        "name": "blink",
+        "labelFr": "Clignement",
+        "frames": 12,
+        "fps": 12,
+        "duration": 1,
+        "loop": true,
+        "channels": 5,
+        "propChannels": 0
+      },
+      {
+        "name": "sad",
+        "labelFr": "Tristesse",
+        "frames": 24,
+        "fps": 12,
+        "duration": 2,
+        "loop": true,
+        "channels": 9,
+        "propChannels": 0
+      },
+      {
+        "name": "surprised",
+        "labelFr": "Surprise",
+        "frames": 16,
+        "fps": 16,
+        "duration": 1,
+        "loop": true,
+        "channels": 22,
+        "propChannels": 6
+      }
+    ],
+    "viewer": "exports/web/index.html#viewer3d",
+    "note": "Accessoires animés par échelle (0 = masqué). Ombres non incluses ; la tache de contact est intégrée à la scène (ContactBlob)."
+  },
+  "documentation": {
+    "readme": {
+      "path": "README.md",
+      "bytes": 12058
+    },
+    "analysis": {
+      "path": "concept/analysis.md",
+      "bytes": 8628
+    },
+    "manifest": "exports/manifest.json"
+  },
+  "limitations": [
+    "Le modèle est procédural (Three.js) : aucun fichier .blend ni rig skinné n’est fourni ; le GLB est une hiérarchie de nœuds avec pistes de transformation cuites.",
+    "Le GLB pèse 10,9 Mo (9 clips, 141 maillages, 8 textures 512 px) : pour un web léger, utiliser les spritesheets ou compresser le GLB (Draco/KTX2).",
+    "Les 9 expressions et 8 poses ne sont pas des clips GLB : elles existent en PNG/WebP et peuvent être régénérées via src/state.js.",
+    "glTF n’a pas de piste de visibilité : les accessoires cachés sont à l’échelle 0 et animés en échelle.",
+    "Les PNG transparents contiennent une tache de contact douce, pas une ombre portée sur décor.",
+    "Les SVG sont des interprétations vectorielles plates (textes convertis en tracés), pas une vectorisation du rendu 3D.",
+    "Pas de GIF/APNG/WebM : séquences PNG 512 et spritesheets PNG/WebP + JSON fournies.",
+    "Rendu hors écran logiciel (chromium headless + SwiftShader) : régénération complète en plusieurs minutes, sans GPU requis."
+  ],
+  "totals": {
+    "files": 342,
+    "bytes": 46262904,
+    "manifestBytes": 84495,
+    "byFolder": {
+      "animations": {
+        "files": 221,
+        "bytes": 11856954
+      },
+      "concept": {
+        "files": 7,
+        "bytes": 2680009
+      },
+      "exports": {
+        "files": 95,
+        "bytes": 28562846
+      },
+      "expressions": {
+        "files": 9,
+        "bytes": 1671513
+      },
+      "poses": {
+        "files": 8,
+        "bytes": 1395029
+      },
+      "(racine)": {
+        "files": 1,
+        "bytes": 12058
+      }
+    },
+    "imageCounts": {
+      "conceptPng": 4,
+      "conceptSheet": 1,
+      "expressions": 9,
+      "poses": 8,
+      "animationFrames": 212,
+      "spritesheets": 9,
+      "svg": 6,
+      "sheets": 4
+    }
+  },
+  "files": [
+    {
+      "path": "animations/blink/frame_00.png",
+      "bytes": 58190
+    },
+    {
+      "path": "animations/blink/frame_01.png",
+      "bytes": 57920
+    },
+    {
+      "path": "animations/blink/frame_02.png",
+      "bytes": 57915
+    },
+    {
+      "path": "animations/blink/frame_03.png",
+      "bytes": 57399
+    },
+    {
+      "path": "animations/blink/frame_04.png",
+      "bytes": 58080
+    },
+    {
+      "path": "animations/blink/frame_05.png",
+      "bytes": 57841
+    },
+    {
+      "path": "animations/blink/frame_06.png",
+      "bytes": 56413
+    },
+    {
+      "path": "animations/blink/frame_07.png",
+      "bytes": 56779
+    },
+    {
+      "path": "animations/blink/frame_08.png",
+      "bytes": 56908
+    },
+    {
+      "path": "animations/blink/frame_09.png",
+      "bytes": 56732
+    },
+    {
+      "path": "animations/blink/frame_10.png",
+      "bytes": 56908
+    },
+    {
+      "path": "animations/blink/frame_11.png",
+      "bytes": 57119
+    },
+    {
+      "path": "animations/blink/metadata.json",
+      "bytes": 563
+    },
+    {
+      "path": "animations/celebrate/frame_00.png",
+      "bytes": 56036
+    },
+    {
+      "path": "animations/celebrate/frame_01.png",
+      "bytes": 57015
+    },
+    {
+      "path": "animations/celebrate/frame_02.png",
+      "bytes": 55582
+    },
+    {
+      "path": "animations/celebrate/frame_03.png",
+      "bytes": 57192
+    },
+    {
+      "path": "animations/celebrate/frame_04.png",
+      "bytes": 57983
+    },
+    {
+      "path": "animations/celebrate/frame_05.png",
+      "bytes": 57278
+    },
+    {
+      "path": "animations/celebrate/frame_06.png",
+      "bytes": 56447
+    },
+    {
+      "path": "animations/celebrate/frame_07.png",
+      "bytes": 56630
+    },
+    {
+      "path": "animations/celebrate/frame_08.png",
+      "bytes": 57102
+    },
+    {
+      "path": "animations/celebrate/frame_09.png",
+      "bytes": 57048
+    },
+    {
+      "path": "animations/celebrate/frame_10.png",
+      "bytes": 57999
+    },
+    {
+      "path": "animations/celebrate/frame_11.png",
+      "bytes": 57797
+    },
+    {
+      "path": "animations/celebrate/frame_12.png",
+      "bytes": 56807
+    },
+    {
+      "path": "animations/celebrate/frame_13.png",
+      "bytes": 56268
+    },
+    {
+      "path": "animations/celebrate/frame_14.png",
+      "bytes": 56370
+    },
+    {
+      "path": "animations/celebrate/frame_15.png",
+      "bytes": 55947
+    },
+    {
+      "path": "animations/celebrate/frame_16.png",
+      "bytes": 55696
+    },
+    {
+      "path": "animations/celebrate/frame_17.png",
+      "bytes": 55047
+    },
+    {
+      "path": "animations/celebrate/frame_18.png",
+      "bytes": 56400
+    },
+    {
+      "path": "animations/celebrate/frame_19.png",
+      "bytes": 55434
+    },
+    {
+      "path": "animations/celebrate/frame_20.png",
+      "bytes": 56069
+    },
+    {
+      "path": "animations/celebrate/frame_21.png",
+      "bytes": 56212
+    },
+    {
+      "path": "animations/celebrate/frame_22.png",
+      "bytes": 56608
+    },
+    {
+      "path": "animations/celebrate/frame_23.png",
+      "bytes": 57029
+    },
+    {
+      "path": "animations/celebrate/frame_24.png",
+      "bytes": 57522
+    },
+    {
+      "path": "animations/celebrate/frame_25.png",
+      "bytes": 57972
+    },
+    {
+      "path": "animations/celebrate/frame_26.png",
+      "bytes": 58458
+    },
+    {
+      "path": "animations/celebrate/frame_27.png",
+      "bytes": 57781
+    },
+    {
+      "path": "animations/celebrate/frame_28.png",
+      "bytes": 57412
+    },
+    {
+      "path": "animations/celebrate/frame_29.png",
+      "bytes": 56685
+    },
+    {
+      "path": "animations/celebrate/frame_30.png",
+      "bytes": 55629
+    },
+    {
+      "path": "animations/celebrate/frame_31.png",
+      "bytes": 55350
+    },
+    {
+      "path": "animations/celebrate/metadata.json",
+      "bytes": 985
+    },
+    {
+      "path": "animations/dance/frame_00.png",
+      "bytes": 60515
+    },
+    {
+      "path": "animations/dance/frame_01.png",
+      "bytes": 61185
+    },
+    {
+      "path": "animations/dance/frame_02.png",
+      "bytes": 61262
+    },
+    {
+      "path": "animations/dance/frame_03.png",
+      "bytes": 60816
+    },
+    {
+      "path": "animations/dance/frame_04.png",
+      "bytes": 61477
+    },
+    {
+      "path": "animations/dance/frame_05.png",
+      "bytes": 61870
+    },
+    {
+      "path": "animations/dance/frame_06.png",
+      "bytes": 59970
+    },
+    {
+      "path": "animations/dance/frame_07.png",
+      "bytes": 59513
+    },
+    {
+      "path": "animations/dance/frame_08.png",
+      "bytes": 59962
+    },
+    {
+      "path": "animations/dance/frame_09.png",
+      "bytes": 61167
+    },
+    {
+      "path": "animations/dance/frame_10.png",
+      "bytes": 60663
+    },
+    {
+      "path": "animations/dance/frame_11.png",
+      "bytes": 61677
+    },
+    {
+      "path": "animations/dance/frame_12.png",
+      "bytes": 61534
+    },
+    {
+      "path": "animations/dance/frame_13.png",
+      "bytes": 61029
+    },
+    {
+      "path": "animations/dance/frame_14.png",
+      "bytes": 62024
+    },
+    {
+      "path": "animations/dance/frame_15.png",
+      "bytes": 60463
+    },
+    {
+      "path": "animations/dance/frame_16.png",
+      "bytes": 59883
+    },
+    {
+      "path": "animations/dance/frame_17.png",
+      "bytes": 59721
+    },
+    {
+      "path": "animations/dance/frame_18.png",
+      "bytes": 62349
+    },
+    {
+      "path": "animations/dance/frame_19.png",
+      "bytes": 63836
+    },
+    {
+      "path": "animations/dance/frame_20.png",
+      "bytes": 64732
+    },
+    {
+      "path": "animations/dance/frame_21.png",
+      "bytes": 63885
+    },
+    {
+      "path": "animations/dance/frame_22.png",
+      "bytes": 63630
+    },
+    {
+      "path": "animations/dance/frame_23.png",
+      "bytes": 63203
+    },
+    {
+      "path": "animations/dance/frame_24.png",
+      "bytes": 63025
+    },
+    {
+      "path": "animations/dance/frame_25.png",
+      "bytes": 63322
+    },
+    {
+      "path": "animations/dance/frame_26.png",
+      "bytes": 63025
+    },
+    {
+      "path": "animations/dance/frame_27.png",
+      "bytes": 63014
+    },
+    {
+      "path": "animations/dance/frame_28.png",
+      "bytes": 63670
+    },
+    {
+      "path": "animations/dance/frame_29.png",
+      "bytes": 63370
+    },
+    {
+      "path": "animations/dance/frame_30.png",
+      "bytes": 62197
+    },
+    {
+      "path": "animations/dance/frame_31.png",
+      "bytes": 60648
+    },
+    {
+      "path": "animations/dance/metadata.json",
+      "bytes": 972
+    },
+    {
+      "path": "animations/idle/frame_00.png",
+      "bytes": 55446
+    },
+    {
+      "path": "animations/idle/frame_01.png",
+      "bytes": 55486
+    },
+    {
+      "path": "animations/idle/frame_02.png",
+      "bytes": 56392
+    },
+    {
+      "path": "animations/idle/frame_03.png",
+      "bytes": 55596
+    },
+    {
+      "path": "animations/idle/frame_04.png",
+      "bytes": 55732
+    },
+    {
+      "path": "animations/idle/frame_05.png",
+      "bytes": 56379
+    },
+    {
+      "path": "animations/idle/frame_06.png",
+      "bytes": 56236
+    },
+    {
+      "path": "animations/idle/frame_07.png",
+      "bytes": 57074
+    },
+    {
+      "path": "animations/idle/frame_08.png",
+      "bytes": 55735
+    },
+    {
+      "path": "animations/idle/frame_09.png",
+      "bytes": 55891
+    },
+    {
+      "path": "animations/idle/frame_10.png",
+      "bytes": 55542
+    },
+    {
+      "path": "animations/idle/frame_11.png",
+      "bytes": 55729
+    },
+    {
+      "path": "animations/idle/frame_12.png",
+      "bytes": 55948
+    },
+    {
+      "path": "animations/idle/frame_13.png",
+      "bytes": 56735
+    },
+    {
+      "path": "animations/idle/frame_14.png",
+      "bytes": 55485
+    },
+    {
+      "path": "animations/idle/frame_15.png",
+      "bytes": 55859
+    },
+    {
+      "path": "animations/idle/frame_16.png",
+      "bytes": 55730
+    },
+    {
+      "path": "animations/idle/frame_17.png",
+      "bytes": 55492
+    },
+    {
+      "path": "animations/idle/frame_18.png",
+      "bytes": 56814
+    },
+    {
+      "path": "animations/idle/frame_19.png",
+      "bytes": 56631
+    },
+    {
+      "path": "animations/idle/frame_20.png",
+      "bytes": 57042
+    },
+    {
+      "path": "animations/idle/frame_21.png",
+      "bytes": 56034
+    },
+    {
+      "path": "animations/idle/frame_22.png",
+      "bytes": 56242
+    },
+    {
+      "path": "animations/idle/frame_23.png",
+      "bytes": 55702
+    },
+    {
+      "path": "animations/idle/frame_24.png",
+      "bytes": 56611
+    },
+    {
+      "path": "animations/idle/frame_25.png",
+      "bytes": 56383
+    },
+    {
+      "path": "animations/idle/frame_26.png",
+      "bytes": 55861
+    },
+    {
+      "path": "animations/idle/frame_27.png",
+      "bytes": 56833
+    },
+    {
+      "path": "animations/idle/frame_28.png",
+      "bytes": 55522
+    },
+    {
+      "path": "animations/idle/frame_29.png",
+      "bytes": 55929
+    },
+    {
+      "path": "animations/idle/frame_30.png",
+      "bytes": 56180
+    },
+    {
+      "path": "animations/idle/frame_31.png",
+      "bytes": 55681
+    },
+    {
+      "path": "animations/idle/metadata.json",
+      "bytes": 984
+    },
+    {
+      "path": "animations/jump/frame_00.png",
+      "bytes": 48601
+    },
+    {
+      "path": "animations/jump/frame_01.png",
+      "bytes": 47578
+    },
+    {
+      "path": "animations/jump/frame_02.png",
+      "bytes": 46790
+    },
+    {
+      "path": "animations/jump/frame_03.png",
+      "bytes": 46119
+    },
+    {
+      "path": "animations/jump/frame_04.png",
+      "bytes": 45287
+    },
+    {
+      "path": "animations/jump/frame_05.png",
+      "bytes": 47386
+    },
+    {
+      "path": "animations/jump/frame_06.png",
+      "bytes": 51323
+    },
+    {
+      "path": "animations/jump/frame_07.png",
+      "bytes": 51616
+    },
+    {
+      "path": "animations/jump/frame_08.png",
+      "bytes": 51576
+    },
+    {
+      "path": "animations/jump/frame_09.png",
+      "bytes": 50930
+    },
+    {
+      "path": "animations/jump/frame_10.png",
+      "bytes": 50936
+    },
+    {
+      "path": "animations/jump/frame_11.png",
+      "bytes": 51056
+    },
+    {
+      "path": "animations/jump/frame_12.png",
+      "bytes": 50780
+    },
+    {
+      "path": "animations/jump/frame_13.png",
+      "bytes": 51376
+    },
+    {
+      "path": "animations/jump/frame_14.png",
+      "bytes": 50787
+    },
+    {
+      "path": "animations/jump/frame_15.png",
+      "bytes": 51850
+    },
+    {
+      "path": "animations/jump/frame_16.png",
+      "bytes": 51782
+    },
+    {
+      "path": "animations/jump/frame_17.png",
+      "bytes": 52248
+    },
+    {
+      "path": "animations/jump/frame_18.png",
+      "bytes": 52122
+    },
+    {
+      "path": "animations/jump/frame_19.png",
+      "bytes": 50028
+    },
+    {
+      "path": "animations/jump/frame_20.png",
+      "bytes": 47255
+    },
+    {
+      "path": "animations/jump/frame_21.png",
+      "bytes": 46904
+    },
+    {
+      "path": "animations/jump/frame_22.png",
+      "bytes": 49079
+    },
+    {
+      "path": "animations/jump/frame_23.png",
+      "bytes": 48194
+    },
+    {
+      "path": "animations/jump/metadata.json",
+      "bytes": 815
+    },
+    {
+      "path": "animations/run/frame_00.png",
+      "bytes": 54995
+    },
+    {
+      "path": "animations/run/frame_01.png",
+      "bytes": 52360
+    },
+    {
+      "path": "animations/run/frame_02.png",
+      "bytes": 51344
+    },
+    {
+      "path": "animations/run/frame_03.png",
+      "bytes": 49940
+    },
+    {
+      "path": "animations/run/frame_04.png",
+      "bytes": 47727
+    },
+    {
+      "path": "animations/run/frame_05.png",
+      "bytes": 50339
+    },
+    {
+      "path": "animations/run/frame_06.png",
+      "bytes": 50079
+    },
+    {
+      "path": "animations/run/frame_07.png",
+      "bytes": 52732
+    },
+    {
+      "path": "animations/run/frame_08.png",
+      "bytes": 54851
+    },
+    {
+      "path": "animations/run/frame_09.png",
+      "bytes": 56336
+    },
+    {
+      "path": "animations/run/frame_10.png",
+      "bytes": 56006
+    },
+    {
+      "path": "animations/run/frame_11.png",
+      "bytes": 55343
+    },
+    {
+      "path": "animations/run/frame_12.png",
+      "bytes": 54696
+    },
+    {
+      "path": "animations/run/frame_13.png",
+      "bytes": 54960
+    },
+    {
+      "path": "animations/run/frame_14.png",
+      "bytes": 56273
+    },
+    {
+      "path": "animations/run/frame_15.png",
+      "bytes": 56333
+    },
+    {
+      "path": "animations/run/metadata.json",
+      "bytes": 643
+    },
+    {
+      "path": "animations/sad/frame_00.png",
+      "bytes": 54427
+    },
+    {
+      "path": "animations/sad/frame_01.png",
+      "bytes": 52857
+    },
+    {
+      "path": "animations/sad/frame_02.png",
+      "bytes": 53971
+    },
+    {
+      "path": "animations/sad/frame_03.png",
+      "bytes": 53523
+    },
+    {
+      "path": "animations/sad/frame_04.png",
+      "bytes": 53305
+    },
+    {
+      "path": "animations/sad/frame_05.png",
+      "bytes": 54735
+    },
+    {
+      "path": "animations/sad/frame_06.png",
+      "bytes": 54228
+    },
+    {
+      "path": "animations/sad/frame_07.png",
+      "bytes": 53541
+    },
+    {
+      "path": "animations/sad/frame_08.png",
+      "bytes": 53735
+    },
+    {
+      "path": "animations/sad/frame_09.png",
+      "bytes": 54216
+    },
+    {
+      "path": "animations/sad/frame_10.png",
+      "bytes": 54340
+    },
+    {
+      "path": "animations/sad/frame_11.png",
+      "bytes": 54833
+    },
+    {
+      "path": "animations/sad/frame_12.png",
+      "bytes": 54616
+    },
+    {
+      "path": "animations/sad/frame_13.png",
+      "bytes": 53880
+    },
+    {
+      "path": "animations/sad/frame_14.png",
+      "bytes": 54402
+    },
+    {
+      "path": "animations/sad/frame_15.png",
+      "bytes": 55165
+    },
+    {
+      "path": "animations/sad/frame_16.png",
+      "bytes": 54357
+    },
+    {
+      "path": "animations/sad/frame_17.png",
+      "bytes": 54909
+    },
+    {
+      "path": "animations/sad/frame_18.png",
+      "bytes": 54256
+    },
+    {
+      "path": "animations/sad/frame_19.png",
+      "bytes": 53883
+    },
+    {
+      "path": "animations/sad/frame_20.png",
+      "bytes": 53842
+    },
+    {
+      "path": "animations/sad/frame_21.png",
+      "bytes": 54019
+    },
+    {
+      "path": "animations/sad/frame_22.png",
+      "bytes": 53611
+    },
+    {
+      "path": "animations/sad/frame_23.png",
+      "bytes": 53633
+    },
+    {
+      "path": "animations/sad/metadata.json",
+      "bytes": 809
+    },
+    {
+      "path": "animations/surprised/frame_00.png",
+      "bytes": 56052
+    },
+    {
+      "path": "animations/surprised/frame_01.png",
+      "bytes": 54291
+    },
+    {
+      "path": "animations/surprised/frame_02.png",
+      "bytes": 56982
+    },
+    {
+      "path": "animations/surprised/frame_03.png",
+      "bytes": 59025
+    },
+    {
+      "path": "animations/surprised/frame_04.png",
+      "bytes": 59401
+    },
+    {
+      "path": "animations/surprised/frame_05.png",
+      "bytes": 58792
+    },
+    {
+      "path": "animations/surprised/frame_06.png",
+      "bytes": 60360
+    },
+    {
+      "path": "animations/surprised/frame_07.png",
+      "bytes": 59587
+    },
+    {
+      "path": "animations/surprised/frame_08.png",
+      "bytes": 58568
+    },
+    {
+      "path": "animations/surprised/frame_09.png",
+      "bytes": 58365
+    },
+    {
+      "path": "animations/surprised/frame_10.png",
+      "bytes": 58511
+    },
+    {
+      "path": "animations/surprised/frame_11.png",
+      "bytes": 59129
+    },
+    {
+      "path": "animations/surprised/frame_12.png",
+      "bytes": 59469
+    },
+    {
+      "path": "animations/surprised/frame_13.png",
+      "bytes": 58374
+    },
+    {
+      "path": "animations/surprised/frame_14.png",
+      "bytes": 59273
+    },
+    {
+      "path": "animations/surprised/frame_15.png",
+      "bytes": 55777
+    },
+    {
+      "path": "animations/surprised/metadata.json",
+      "bytes": 686
+    },
+    {
+      "path": "animations/walk/frame_00.png",
+      "bytes": 53392
+    },
+    {
+      "path": "animations/walk/frame_01.png",
+      "bytes": 54256
+    },
+    {
+      "path": "animations/walk/frame_02.png",
+      "bytes": 53043
+    },
+    {
+      "path": "animations/walk/frame_03.png",
+      "bytes": 53573
+    },
+    {
+      "path": "animations/walk/frame_04.png",
+      "bytes": 53246
+    },
+    {
+      "path": "animations/walk/frame_05.png",
+      "bytes": 52106
+    },
+    {
+      "path": "animations/walk/frame_06.png",
+      "bytes": 51796
+    },
+    {
+      "path": "animations/walk/frame_07.png",
+      "bytes": 53323
+    },
+    {
+      "path": "animations/walk/frame_08.png",
+      "bytes": 53267
+    },
+    {
+      "path": "animations/walk/frame_09.png",
+      "bytes": 53421
+    },
+    {
+      "path": "animations/walk/frame_10.png",
+      "bytes": 53791
+    },
+    {
+      "path": "animations/walk/frame_11.png",
+      "bytes": 53084
+    },
+    {
+      "path": "animations/walk/frame_12.png",
+      "bytes": 53399
+    },
+    {
+      "path": "animations/walk/frame_13.png",
+      "bytes": 55070
+    },
+    {
+      "path": "animations/walk/frame_14.png",
+      "bytes": 55333
+    },
+    {
+      "path": "animations/walk/frame_15.png",
+      "bytes": 55177
+    },
+    {
+      "path": "animations/walk/frame_16.png",
+      "bytes": 54657
+    },
+    {
+      "path": "animations/walk/frame_17.png",
+      "bytes": 55611
+    },
+    {
+      "path": "animations/walk/frame_18.png",
+      "bytes": 55739
+    },
+    {
+      "path": "animations/walk/frame_19.png",
+      "bytes": 55704
+    },
+    {
+      "path": "animations/walk/frame_20.png",
+      "bytes": 54261
+    },
+    {
+      "path": "animations/walk/frame_21.png",
+      "bytes": 54643
+    },
+    {
+      "path": "animations/walk/frame_22.png",
+      "bytes": 54873
+    },
+    {
+      "path": "animations/walk/frame_23.png",
+      "bytes": 55172
+    },
+    {
+      "path": "animations/walk/metadata.json",
+      "bytes": 805
+    },
+    {
+      "path": "concept/analysis.md",
+      "bytes": 8628
+    },
+    {
+      "path": "concept/back_view/back_view.png",
+      "bytes": 242227
+    },
+    {
+      "path": "concept/character_sheet.png",
+      "bytes": 1544118
+    },
+    {
+      "path": "concept/character_sheet.webp",
+      "bytes": 114470
+    },
+    {
+      "path": "concept/front_view/front_view.png",
+      "bytes": 246757
+    },
+    {
+      "path": "concept/main_character/main_character.png",
+      "bytes": 408622
+    },
+    {
+      "path": "concept/side_view/side_view.png",
+      "bytes": 115187
+    },
+    {
+      "path": "exports/3d/croq_monsieur.glb",
+      "bytes": 11410932
+    },
+    {
+      "path": "exports/sheets/animations_sheet.png",
+      "bytes": 1721587
+    },
+    {
+      "path": "exports/sheets/animations_sheet.webp",
+      "bytes": 164512
+    },
+    {
+      "path": "exports/sheets/expressions_sheet.png",
+      "bytes": 1442349
+    },
+    {
+      "path": "exports/sheets/expressions_sheet.webp",
+      "bytes": 126306
+    },
+    {
+      "path": "exports/sheets/poses_sheet.png",
+      "bytes": 1880253
+    },
+    {
+      "path": "exports/sheets/poses_sheet.webp",
+      "bytes": 124418
+    },
+    {
+      "path": "exports/spritesheets/blink.json",
+      "bytes": 1256
+    },
+    {
+      "path": "exports/spritesheets/blink.png",
+      "bytes": 243847
+    },
+    {
+      "path": "exports/spritesheets/blink.webp",
+      "bytes": 176288
+    },
+    {
+      "path": "exports/spritesheets/celebrate.json",
+      "bytes": 2796
+    },
+    {
+      "path": "exports/spritesheets/celebrate.png",
+      "bytes": 716511
+    },
+    {
+      "path": "exports/spritesheets/celebrate.webp",
+      "bytes": 610232
+    },
+    {
+      "path": "exports/spritesheets/dance.json",
+      "bytes": 2776
+    },
+    {
+      "path": "exports/spritesheets/dance.png",
+      "bytes": 774034
+    },
+    {
+      "path": "exports/spritesheets/dance.webp",
+      "bytes": 645356
+    },
+    {
+      "path": "exports/spritesheets/idle.json",
+      "bytes": 2779
+    },
+    {
+      "path": "exports/spritesheets/idle.png",
+      "bytes": 676223
+    },
+    {
+      "path": "exports/spritesheets/idle.webp",
+      "bytes": 465934
+    },
+    {
+      "path": "exports/spritesheets/jump.json",
+      "bytes": 2161
+    },
+    {
+      "path": "exports/spritesheets/jump.png",
+      "bytes": 466108
+    },
+    {
+      "path": "exports/spritesheets/jump.webp",
+      "bytes": 357588
+    },
+    {
+      "path": "exports/spritesheets/run.json",
+      "bytes": 1550
+    },
+    {
+      "path": "exports/spritesheets/run.png",
+      "bytes": 332164
+    },
+    {
+      "path": "exports/spritesheets/run.webp",
+      "bytes": 248670
+    },
+    {
+      "path": "exports/spritesheets/sad.json",
+      "bytes": 2163
+    },
+    {
+      "path": "exports/spritesheets/sad.png",
+      "bytes": 485046
+    },
+    {
+      "path": "exports/spritesheets/sad.webp",
+      "bytes": 330348
+    },
+    {
+      "path": "exports/spritesheets/surprised.json",
+      "bytes": 1570
+    },
+    {
+      "path": "exports/spritesheets/surprised.png",
+      "bytes": 367171
+    },
+    {
+      "path": "exports/spritesheets/surprised.webp",
+      "bytes": 268628
+    },
+    {
+      "path": "exports/spritesheets/walk.json",
+      "bytes": 2163
+    },
+    {
+      "path": "exports/spritesheets/walk.png",
+      "bytes": 493983
+    },
+    {
+      "path": "exports/spritesheets/walk.webp",
+      "bytes": 344856
+    },
+    {
+      "path": "exports/svg/badge_croq.svg",
+      "bytes": 20980
+    },
+    {
+      "path": "exports/svg/logo_horizontal.svg",
+      "bytes": 42725
+    },
+    {
+      "path": "exports/svg/mascot_flat.svg",
+      "bytes": 9715
+    },
+    {
+      "path": "exports/svg/mascot_icon.svg",
+      "bytes": 5298
+    },
+    {
+      "path": "exports/svg/palette.svg",
+      "bytes": 200870
+    },
+    {
+      "path": "exports/svg/pattern_gaufrier.svg",
+      "bytes": 2176
+    },
+    {
+      "path": "exports/web/concept/back_view_512.webp",
+      "bytes": 35102
+    },
+    {
+      "path": "exports/web/concept/back_view_640.png",
+      "bytes": 86330
+    },
+    {
+      "path": "exports/web/concept/back_view_640.webp",
+      "bytes": 48884
+    },
+    {
+      "path": "exports/web/concept/front_view_512.webp",
+      "bytes": 40064
+    },
+    {
+      "path": "exports/web/concept/front_view_640.png",
+      "bytes": 90995
+    },
+    {
+      "path": "exports/web/concept/front_view_640.webp",
+      "bytes": 58118
+    },
+    {
+      "path": "exports/web/concept/main_character_1024.png",
+      "bytes": 201286
+    },
+    {
+      "path": "exports/web/concept/main_character_1024.webp",
+      "bytes": 120726
+    },
+    {
+      "path": "exports/web/concept/main_character_512.webp",
+      "bytes": 46964
+    },
+    {
+      "path": "exports/web/concept/side_view_512.webp",
+      "bytes": 26016
+    },
+    {
+      "path": "exports/web/concept/side_view_640.png",
+      "bytes": 42816
+    },
+    {
+      "path": "exports/web/concept/side_view_640.webp",
+      "bytes": 38168
+    },
+    {
+      "path": "exports/web/expressions/angry.png",
+      "bytes": 64998
+    },
+    {
+      "path": "exports/web/expressions/angry.webp",
+      "bytes": 47512
+    },
+    {
+      "path": "exports/web/expressions/happy.png",
+      "bytes": 62568
+    },
+    {
+      "path": "exports/web/expressions/happy.webp",
+      "bytes": 40824
+    },
+    {
+      "path": "exports/web/expressions/in_love.png",
+      "bytes": 63928
+    },
+    {
+      "path": "exports/web/expressions/in_love.webp",
+      "bytes": 46792
+    },
+    {
+      "path": "exports/web/expressions/mischievous.png",
+      "bytes": 62619
+    },
+    {
+      "path": "exports/web/expressions/mischievous.webp",
+      "bytes": 40448
+    },
+    {
+      "path": "exports/web/expressions/proud.png",
+      "bytes": 65774
+    },
+    {
+      "path": "exports/web/expressions/proud.webp",
+      "bytes": 45794
+    },
+    {
+      "path": "exports/web/expressions/sad.png",
+      "bytes": 62816
+    },
+    {
+      "path": "exports/web/expressions/sad.webp",
+      "bytes": 41176
+    },
+    {
+      "path": "exports/web/expressions/surprised.png",
+      "bytes": 63134
+    },
+    {
+      "path": "exports/web/expressions/surprised.webp",
+      "bytes": 43176
+    },
+    {
+      "path": "exports/web/expressions/tired.png",
+      "bytes": 65931
+    },
+    {
+      "path": "exports/web/expressions/tired.webp",
+      "bytes": 45110
+    },
+    {
+      "path": "exports/web/expressions/very_enthusiastic.png",
+      "bytes": 65741
+    },
+    {
+      "path": "exports/web/expressions/very_enthusiastic.webp",
+      "bytes": 51626
+    },
+    {
+      "path": "exports/web/fonts/fredoka-latin-500-normal.woff2",
+      "bytes": 15800
+    },
+    {
+      "path": "exports/web/fonts/fredoka-latin-600-normal.woff2",
+      "bytes": 16012
+    },
+    {
+      "path": "exports/web/fonts/fredoka-latin-700-normal.woff2",
+      "bytes": 15456
+    },
+    {
+      "path": "exports/web/fonts/nunito-latin-400-normal.woff2",
+      "bytes": 16292
+    },
+    {
+      "path": "exports/web/fonts/nunito-latin-600-normal.woff2",
+      "bytes": 16540
+    },
+    {
+      "path": "exports/web/fonts/nunito-latin-700-normal.woff2",
+      "bytes": 16312
+    },
+    {
+      "path": "exports/web/index.html",
+      "bytes": 10982
+    },
+    {
+      "path": "exports/web/poses/dancing.png",
+      "bytes": 61119
+    },
+    {
+      "path": "exports/web/poses/dancing.webp",
+      "bytes": 47840
+    },
+    {
+      "path": "exports/web/poses/eating.png",
+      "bytes": 60704
+    },
+    {
+      "path": "exports/web/poses/eating.webp",
+      "bytes": 42788
+    },
+    {
+      "path": "exports/web/poses/jumping.png",
+      "bytes": 62230
+    },
+    {
+      "path": "exports/web/poses/jumping.webp",
+      "bytes": 45490
+    },
+    {
+      "path": "exports/web/poses/neutral.png",
+      "bytes": 58448
+    },
+    {
+      "path": "exports/web/poses/neutral.webp",
+      "bytes": 38168
+    },
+    {
+      "path": "exports/web/poses/presenting.png",
+      "bytes": 59071
+    },
+    {
+      "path": "exports/web/poses/presenting.webp",
+      "bytes": 45102
+    },
+    {
+      "path": "exports/web/poses/running.png",
+      "bytes": 61019
+    },
+    {
+      "path": "exports/web/poses/running.webp",
+      "bytes": 40872
+    },
+    {
+      "path": "exports/web/poses/sleeping.png",
+      "bytes": 65590
+    },
+    {
+      "path": "exports/web/poses/sleeping.webp",
+      "bytes": 43896
+    },
+    {
+      "path": "exports/web/poses/thumbs_up.png",
+      "bytes": 61339
+    },
+    {
+      "path": "exports/web/poses/thumbs_up.webp",
+      "bytes": 45334
+    },
+    {
+      "path": "exports/web/viewer.css",
+      "bytes": 17052
+    },
+    {
+      "path": "exports/web/viewer.js",
+      "bytes": 609632
+    },
+    {
+      "path": "expressions/angry.png",
+      "bytes": 187263
+    },
+    {
+      "path": "expressions/happy.png",
+      "bytes": 180323
+    },
+    {
+      "path": "expressions/in_love.png",
+      "bytes": 184213
+    },
+    {
+      "path": "expressions/mischievous.png",
+      "bytes": 185828
+    },
+    {
+      "path": "expressions/proud.png",
+      "bytes": 187244
+    },
+    {
+      "path": "expressions/sad.png",
+      "bytes": 184172
+    },
+    {
+      "path": "expressions/surprised.png",
+      "bytes": 183800
+    },
+    {
+      "path": "expressions/tired.png",
+      "bytes": 190936
+    },
+    {
+      "path": "expressions/very_enthusiastic.png",
+      "bytes": 187734
+    },
+    {
+      "path": "poses/dancing.png",
+      "bytes": 173437
+    },
+    {
+      "path": "poses/eating.png",
+      "bytes": 176558
+    },
+    {
+      "path": "poses/jumping.png",
+      "bytes": 176203
+    },
+    {
+      "path": "poses/neutral.png",
+      "bytes": 169632
+    },
+    {
+      "path": "poses/presenting.png",
+      "bytes": 165231
+    },
+    {
+      "path": "poses/running.png",
+      "bytes": 175051
+    },
+    {
+      "path": "poses/sleeping.png",
+      "bytes": 181363
+    },
+    {
+      "path": "poses/thumbs_up.png",
+      "bytes": 177554
+    },
+    {
+      "path": "README.md",
+      "bytes": 12058
+    }
+  ]
+}
