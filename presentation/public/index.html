@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbf0e1">
+<meta name="theme-color" content="#FFF6E9">
 <meta name="description" content="Croq’ Monsieur en 7 vignettes : le personnage, ses 9 expressions, ses 8 poses, ses 9 animations et tout ce que contient la bibliothèque d’assets.">
 <title>Croq’ Monsieur — la présentation</title>
 <link rel="icon" type="image/svg+xml" href="assets/svg/mascot_icon.svg">
@@ -12,6 +12,7 @@
 </head>
 <body>
 <main class="deck" id="deck">
+  <div class="deck-glow" aria-hidden="true"></div>
 
   <nav class="progress" id="progress" aria-label="Chapitres"></nav>
 
@@ -21,13 +22,28 @@
     <section class="slide slide-cover" data-title="Couverture">
       <div class="cover-top">
         <span class="eyebrow reveal" style="--d:0">Mascotte 3D · Croque-monsieur</span>
-        <h1 class="cover-title reveal" style="--d:1">Croq’<br>Monsieur<span class="dot">.</span></h1>
+        <div class="cover-title-wrap reveal" style="--d:1">
+          <span class="sticker sticker-cheese" aria-hidden="true">Fait maison</span>
+          <h1 class="cover-title">Croq’<br>Monsieur<span class="dot">.</span></h1>
+        </div>
       </div>
       <div class="cover-art reveal" style="--d:2">
-        <img src="assets/concept/main_character_1024.webp" alt="Croq’ Monsieur, clin d’œil et pouce levé" width="1024" height="1024" decoding="async">
+        <div class="cover-art-frame">
+          <span class="art-sparkle s1" aria-hidden="true">✦</span>
+          <span class="art-sparkle s2" aria-hidden="true">✦</span>
+          <span class="art-sparkle s3" aria-hidden="true">✦</span>
+          <img src="assets/concept/main_character_1024.webp" alt="Croq’ Monsieur, clin d’œil et pouce levé" width="1024" height="1024" decoding="async">
+          <span class="float-badge badge-ketchup" aria-hidden="true">100 % fromage</span>
+          <span class="float-badge badge-cheese" aria-hidden="true">Prêt à servir</span>
+        </div>
       </div>
       <p class="cover-tag reveal" style="--d:3">Un vrai croque-monsieur devenu mascotte.</p>
-      <p class="swipe-hint reveal" style="--d:4">Glissez pour découvrir <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      <div class="cover-chips reveal" style="--d:4" aria-label="Contenu de la présentation">
+        <span>9 expressions</span>
+        <span>8 poses</span>
+        <span>9 animations</span>
+      </div>
+      <p class="swipe-hint reveal" style="--d:5">Glissez pour découvrir <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
     </section>
 
     <!-- 2 · Le personnage -->
@@ -37,13 +53,16 @@
         <h2 class="reveal" style="--d:1">100 % croque-monsieur<span class="dot">.</span></h2>
       </header>
       <div class="char-art reveal" style="--d:2">
+        <span class="art-badge">Le héros</span>
+        <span class="art-sparkle s1" aria-hidden="true">✦</span>
+        <span class="art-sparkle s2" aria-hidden="true">✦</span>
         <img src="assets/concept/front_view_640.webp" alt="Croq’ Monsieur de face : pain de mie toasté, gants crème et baskets orange" width="640" height="640" decoding="async">
       </div>
       <ul class="facts">
-        <li class="reveal" style="--d:3"><i style="--c:#f7bf58"></i>Pain de mie à deux lobes, croûte dorée</li>
-        <li class="reveal" style="--d:4"><i style="--c:#c06a24"></i>Marques de gaufrier nettes, mais peu profondes</li>
-        <li class="reveal" style="--d:5"><i style="--c:#f58a8f"></i>Jambon rose et fromage qui coule</li>
-        <li class="reveal" style="--d:6"><i style="--c:#f5a03c"></i>Gants crème et baskets orange</li>
+        <li class="reveal" style="--d:3"><i style="--c:#F5A623"></i><span><b>Pain de mie</b> à deux lobes, croûte dorée</span></li>
+        <li class="reveal" style="--d:4"><i style="--c:#C06A24"></i><span><b>Marques de gaufrier</b> nettes, mais peu profondes</span></li>
+        <li class="reveal" style="--d:5"><i style="--c:#E5484D"></i><span><b>Jambon rose</b> et fromage qui coule</span></li>
+        <li class="reveal" style="--d:6"><i style="--c:#FFC83D"></i><span><b>Gants crème</b> et baskets orange</span></li>
       </ul>
       <p class="footnote reveal" style="--d:7">Un seul modèle 3D à l’origine de tous les visuels.</p>
     </section>
@@ -80,8 +99,8 @@
         <figure class="tile reveal" style="--d:5"><div class="tile-art"><img src="assets/poses/dancing.webp" alt="Pose en train de danser" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Danse</figcaption></figure>
         <figure class="tile reveal" style="--d:6"><div class="tile-art"><img src="assets/poses/thumbs_up.webp" alt="Pose pouce levé" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Pouce levé</figcaption></figure>
         <figure class="tile reveal" style="--d:7"><div class="tile-art"><img src="assets/poses/sleeping.webp" alt="Pose en train de dormir" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Dormir</figcaption></figure>
-        <figure class="tile reveal" style="--d:8"><div class="tile-art"><img src="assets/poses/presenting.webp" alt="Pose qui présente un croque-monsieur" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Présente</figcaption></figure>
-        <figure class="tile reveal" style="--d:9"><div class="tile-art"><img src="assets/poses/eating.webp" alt="Pose en train de manger" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Dégustation</figcaption></figure>
+        <figure class="tile reveal" style="--d:8"><div class="tile-art"><span class="tile-badge">Signature</span><img src="assets/poses/presenting.webp" alt="Pose qui présente un croque-monsieur" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Présente</figcaption></figure>
+        <figure class="tile reveal" style="--d:9"><div class="tile-art"><span class="tile-badge">Best-seller</span><img src="assets/poses/eating.webp" alt="Pose en train de manger" width="512" height="512" decoding="async" loading="lazy"></div><figcaption class="tile-name">Dégustation</figcaption></figure>
       </div>
     </section>
 
@@ -92,6 +111,7 @@
         <h2 class="reveal" style="--d:1">Ça bouge<span class="dot"> !</span></h2>
       </header>
       <div class="stage reveal" style="--d:2">
+        <span class="stage-badge">LIVE</span>
         <canvas id="animCanvas" width="256" height="256" role="img" aria-label="Aperçu de l’animation Respiration"></canvas>
       </div>
       <div class="anim-info reveal" style="--d:3">
@@ -128,14 +148,14 @@
       <div class="kit-card reveal" style="--d:7">
         <b>Palette</b>
         <div class="palette">
-          <span class="sw"><i style="--c:#f7bf58"></i><span>Pain doré</span></span>
-          <span class="sw"><i style="--c:#c06a24"></i><span>Croûte toastée</span></span>
-          <span class="sw"><i style="--c:#ffc83d"></i><span>Fromage fondu</span></span>
-          <span class="sw"><i style="--c:#f58a8f"></i><span>Jambon rose</span></span>
-          <span class="sw"><i style="--c:#fff1dd"></i><span>Gants crème</span></span>
-          <span class="sw"><i style="--c:#f5a03c"></i><span>Baskets orange</span></span>
-          <span class="sw"><i style="--c:#3a1c10"></i><span>Yeux &amp; cacao</span></span>
-          <span class="sw"><i style="--c:#ff8b66"></i><span>Joues pêche</span></span>
+          <span class="sw"><i style="--c:#F7BF58"></i><span>Pain doré</span></span>
+          <span class="sw"><i style="--c:#C06A24"></i><span>Croûte toastée</span></span>
+          <span class="sw"><i style="--c:#FFC83D"></i><span>Fromage fondu</span></span>
+          <span class="sw"><i style="--c:#F58A8F"></i><span>Jambon rose</span></span>
+          <span class="sw"><i style="--c:#FFF1DD"></i><span>Gants crème</span></span>
+          <span class="sw"><i style="--c:#F5A03C"></i><span>Baskets orange</span></span>
+          <span class="sw"><i style="--c:#3A1C10"></i><span>Yeux &amp; cacao</span></span>
+          <span class="sw"><i style="--c:#FF8B66"></i><span>Joues pêche</span></span>
         </div>
       </div>
       <div class="kit-card svg-card reveal" style="--d:8">
@@ -152,6 +172,9 @@
     <!-- 7 · Final -->
     <section class="slide slide-final" data-title="Prêt à servir">
       <div class="final-art reveal" style="--d:0">
+        <span class="art-sparkle s1" aria-hidden="true">✦</span>
+        <span class="art-sparkle s2" aria-hidden="true">✦</span>
+        <span class="art-sparkle s3" aria-hidden="true">✦</span>
         <img src="assets/expressions/very_enthusiastic.webp" alt="Croq’ Monsieur très enthousiaste" width="512" height="512" decoding="async">
       </div>
       <h2 class="final-title reveal" style="--d:1">Prêt à servir<span class="dot"> !</span></h2>
@@ -170,7 +193,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
     <span class="counter"><b id="cur">1</b> / <span id="total">7</span></span>
-    <button class="ctrl" id="btnPlay" type="button" aria-label="Mettre en pause">
+    <button class="ctrl ctrl-play" id="btnPlay" type="button" aria-label="Mettre en pause">
       <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.6" fill="currentColor"/></svg>
       <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z" fill="currentColor"/></svg>
     </button>
